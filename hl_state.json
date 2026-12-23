@@ -2,58 +2,58 @@
  "started": "2026-10-31T22:49+03:00",
  "snapshots": {
   "0x015354106478dda69c4aae3c0cf801290b738052": {
-   "equity": 11823013.808539,
+   "equity": 11822875.58061,
    "positions": {
     "BTC": {
      "szi": 234.95165,
      "entry": 45563.3,
      "lev": 2.0,
-     "liq": 4.1728483674,
+     "liq": 4.7686205172,
      "value": 11037088.7104,
      "iso": true,
-     "margin": 11036120.548011
+     "margin": 11035982.320082
     }
    }
   },
   "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d": {
-   "equity": 3309095.9427233296,
+   "equity": 3309092.8870353303,
    "positions": {
     "GMX": {
      "szi": 643.02,
      "entry": 6.2,
      "lev": 3.0,
      "liq": null,
-     "value": 4355.303064,
+     "value": 4357.10352,
      "iso": false,
-     "margin": 1451.767688
+     "margin": 1452.36784
     },
     "BSV": {
      "szi": 292.22,
      "entry": 12.7,
      "lev": 3.0,
      "liq": null,
-     "value": 4114.4576,
+     "value": 4110.95096,
      "iso": false,
-     "margin": 1371.485866
+     "margin": 1370.316986
     }
    }
   },
   "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4": {
-   "equity": 323614.62736643,
+   "equity": 323613.87942543,
    "positions": {
     "xyz:TSLA": {
      "szi": 60.0,
      "entry": 369.391,
      "lev": 3.0,
-     "liq": 253.9073098632,
-     "value": 23661.6,
+     "liq": 253.9098387692,
+     "value": 23661.0,
      "iso": true,
-     "margin": 8808.022373
+     "margin": 8807.274432
     }
    }
   },
   "0x69b05701f8175c276ecd0138387a197948e240bb": {
-   "equity": 452517.05354109994,
+   "equity": 451779.32023510017,
    "positions": {
     "BTC": {
      "szi": 7.0,
@@ -69,64 +69,64 @@
      "entry": 773.6315,
      "lev": 10.0,
      "liq": null,
-     "value": 155637.7034,
+     "value": 155337.995,
      "iso": false,
-     "margin": 15563.77034
+     "margin": 15533.7995
     },
     "xyz:ANT": {
      "szi": -657.46,
      "entry": 152.1,
      "lev": 10.0,
-     "liq": 789.3784069297,
-     "value": 101570.9954,
+     "liq": 788.9550278315,
+     "value": 101630.1668,
      "iso": false,
-     "margin": 10157.09954
+     "margin": 10163.01668
     }
    }
   },
   "0x5db22b067c3ec6a8435ec37555abeab44cd58a21": {
-   "equity": 946394.95002803,
+   "equity": 946361.8921900301,
    "positions": {
     "HYPE": {
      "szi": -1601.0,
      "entry": 64.1668,
      "lev": 3.0,
-     "liq": 656.5509658594,
-     "value": 108712.703,
+     "liq": 656.574766211,
+     "value": 108765.536,
      "iso": false,
-     "margin": 36237.567666
+     "margin": 36255.178666
     },
     "xyz:SPCX": {
      "szi": -1800.0,
      "entry": 136.028,
      "lev": 3.0,
-     "liq": 691.8196547469,
-     "value": 279864.0,
+     "liq": 691.7912725957,
+     "value": 279828.0,
      "iso": false,
-     "margin": 93288.0
+     "margin": 93276.0
     }
    }
   },
   "0xe79d69fd1ed52dd14d7f55155259519ea20d0534": {
-   "equity": 1473619.8725782798,
+   "equity": 1473692.44938328,
    "positions": {
     "SPX": {
      "szi": -318064.1,
      "entry": 0.28282,
      "lev": 5.0,
-     "liq": 4.7396377565,
-     "value": 79748.211793,
+     "liq": 4.7395414471,
+     "value": 79725.947306,
      "iso": false,
-     "margin": 15949.642358
+     "margin": 15945.189461
     },
     "xyz:NVDA": {
      "szi": 1195.956,
      "entry": 130.792,
      "lev": 10.0,
      "liq": null,
-     "value": 168306.88788,
+     "value": 168450.4026,
      "iso": false,
-     "margin": 16830.688788
+     "margin": 16845.04026
     },
     "xyz:META": {
      "szi": 265.661,
@@ -142,163 +142,163 @@
      "entry": 759.587,
      "lev": 10.0,
      "liq": null,
-     "value": 237836.25177,
+     "value": 237712.61537,
      "iso": false,
-     "margin": 23783.625177
+     "margin": 23771.261537
     },
     "xyz:SKHX": {
      "szi": 122.683,
      "entry": 915.649,
      "lev": 10.0,
      "liq": null,
-     "value": 110218.4072,
+     "value": 110207.36573,
      "iso": false,
-     "margin": 11021.84072
+     "margin": 11020.736573
     },
     "xyz:DRAM": {
      "szi": 1756.3,
      "entry": 36.88919,
      "lev": 20.0,
      "liq": null,
-     "value": 71892.3842,
+     "value": 71857.2582,
      "iso": false,
-     "margin": 3594.61921
+     "margin": 3592.86291
     },
     "xyz:SPCX": {
      "szi": -322.49,
      "entry": 155.04,
      "lev": 10.0,
-     "liq": 166.3817430346,
-     "value": 50140.7452,
+     "liq": 166.3826908999,
+     "value": 50134.2954,
      "iso": true,
-     "margin": 4857.114319
+     "margin": 4863.877438
     }
    }
   },
   "0x2396bc99feedc162af809314257571bb7ff07a36": {
-   "equity": 318359.71321072,
+   "equity": 318754.03470977,
    "positions": {
     "TRUMP": {
      "szi": -392384.7,
      "entry": 0.76272,
      "lev": 6.0,
-     "liq": 1.2791857691,
-     "value": 300590.223282,
+     "liq": 1.2791446091,
+     "value": 300162.523959,
      "iso": true,
-     "margin": 226439.347201
+     "margin": 226850.088421
     },
     "xyz:CRWV": {
      "szi": -2471.21,
      "entry": 46.9107,
      "lev": 5.0,
-     "liq": 66.378747892,
-     "value": 138301.26765,
+     "liq": 66.379081106,
+     "value": 138318.56612,
      "iso": true,
-     "margin": 33936.349207
+     "margin": 33919.915351
     }
    }
   },
   "0x9221a960277fe388b899f58117aa9bd298463002": {
-   "equity": 317014.64312813,
+   "equity": 316877.74550613,
    "positions": {
     "AAVE": {
      "szi": 0.01,
      "entry": 100.2606,
      "lev": 10.0,
      "liq": null,
-     "value": 0.91752,
+     "value": 0.9176,
      "iso": false,
-     "margin": 0.091752
+     "margin": 0.09176
     },
     "RUNE": {
      "szi": 39.6,
      "entry": 0.64389,
      "lev": 5.0,
      "liq": null,
-     "value": 18.215604,
+     "value": 18.264312,
      "iso": false,
-     "margin": 3.64312
+     "margin": 3.652862
     },
     "ZRO": {
      "szi": 0.1,
      "entry": 1.83434,
      "lev": 5.0,
      "liq": null,
-     "value": 0.061176,
+     "value": 0.061362,
      "iso": false,
-     "margin": 0.012235
+     "margin": 0.012272
     },
     "HYPE": {
      "szi": -873.03,
      "entry": 58.376,
      "lev": 10.0,
-     "liq": 313.8462184336,
-     "value": 59281.35609,
+     "liq": 313.8582068036,
+     "value": 59310.16608,
      "iso": false,
-     "margin": 5928.135609
+     "margin": 5931.016608
     },
     "KAITO": {
      "szi": -17.0,
      "entry": 0.864999,
      "lev": 5.0,
-     "liq": 12056.3446979679,
-     "value": 1.86133,
+     "liq": 12055.3146013904,
+     "value": 1.859664,
      "iso": false,
-     "margin": 0.372266
+     "margin": 0.371932
     },
     "XPL": {
      "szi": 1.0,
      "entry": 0.027861,
      "lev": 5.0,
      "liq": null,
-     "value": 0.024958,
+     "value": 0.024969,
      "iso": false,
-     "margin": 0.004991
+     "margin": 0.004993
     },
     "WLFI": {
      "szi": -1.0,
      "entry": 0.048806,
      "lev": 5.0,
-     "liq": 204956.00515,
-     "value": 0.006615,
+     "liq": 204938.4951718182,
+     "value": 0.006612,
      "iso": false,
-     "margin": 0.001323
+     "margin": 0.001322
     },
     "ZEC": {
      "szi": 0.01,
      "entry": 749.88,
      "lev": 10.0,
      "liq": null,
-     "value": 7.1663,
+     "value": 7.1525,
      "iso": false,
-     "margin": 0.71663
+     "margin": 0.71525
     },
     "LIT": {
      "szi": -1.0,
      "entry": 2.482664,
      "lev": 5.0,
-     "liq": 204958.2760354545,
-     "value": 2.2775,
+     "liq": 204940.77056,
+     "value": 2.282,
      "iso": false,
-     "margin": 0.4555
+     "margin": 0.4564
     },
     "xyz:XYZ100": {
      "szi": 0.0001,
      "entry": 26076.16,
      "lev": 20.0,
      "liq": null,
-     "value": 2.7898,
+     "value": 2.7908,
      "iso": false,
-     "margin": 0.13949
+     "margin": 0.13954
     },
     "xyz:NVDA": {
      "szi": 0.001,
      "entry": 207.559,
      "lev": 10.0,
      "liq": null,
-     "value": 0.14073,
+     "value": 0.14089,
      "iso": false,
-     "margin": 0.014073
+     "margin": 0.014089
     },
     "xyz:GOLD": {
      "szi": 28.2705,
@@ -314,9 +314,9 @@
      "entry": 54.6246,
      "lev": 10.0,
      "liq": null,
-     "value": 9.85694,
+     "value": 9.85065,
      "iso": false,
-     "margin": 0.985694
+     "margin": 0.985065
     },
     "xyz:META": {
      "szi": 0.005,
@@ -340,450 +340,450 @@
      "szi": 0.001,
      "entry": 451.744,
      "lev": 10.0,
-     "liq": 249.3473684211,
+     "liq": 249.3505263158,
      "value": 0.48709,
      "iso": true,
-     "margin": 0.25021
+     "margin": 0.250207
     },
     "xyz:MU": {
      "szi": 0.002,
      "entry": 666.35,
      "lev": 10.0,
      "liq": null,
-     "value": 1.53894,
+     "value": 1.5384,
      "iso": false,
-     "margin": 0.153894
+     "margin": 0.15384
     },
     "xyz:CRCL": {
      "szi": 55.011,
      "entry": 71.811,
      "lev": 1.0,
-     "liq": 3.2811148966,
-     "value": 2575.119921,
+     "liq": 3.2814231795,
+     "value": 2577.870471,
      "iso": true,
-     "margin": 2403.64738
+     "margin": 2406.381819
     },
     "xyz:SKHX": {
      "szi": 0.002,
      "entry": 870.789,
      "lev": 10.0,
      "liq": null,
-     "value": 1.7968,
+     "value": 1.79662,
      "iso": false,
-     "margin": 0.17968
+     "margin": 0.179662
     },
     "xyz:SMSN": {
      "szi": 148.787,
      "entry": 134.42,
      "lev": 10.0,
-     "liq": 91.9986342964,
-     "value": 20403.16131,
+     "liq": 92.0042271732,
+     "value": 20415.06427,
      "iso": true,
-     "margin": 7399.370549
+     "margin": 7410.482969
     },
     "xyz:EWY": {
      "szi": 7.007,
      "entry": 143.63,
      "lev": 7.0,
-     "liq": 84.8471317693,
-     "value": 894.30341,
+     "liq": 84.8499434631,
+     "value": 894.37348,
      "iso": true,
-     "margin": 314.642654
+     "margin": 314.693515
     },
     "xyz:SP500": {
      "szi": -0.001,
      "entry": 7202.121,
      "lev": 20.0,
-     "liq": 223226791.94554454,
-     "value": 7.3876,
+     "liq": 223207721.4752475,
+     "value": 7.3874,
      "iso": false,
-     "margin": 0.36938
+     "margin": 0.36937
     },
     "xyz:DRAM": {
      "szi": 0.1,
      "entry": 50.17275,
      "lev": 20.0,
      "liq": null,
-     "value": 4.0934,
+     "value": 4.0917,
      "iso": false,
-     "margin": 0.20467
+     "margin": 0.204585
     },
     "xyz:SPCX": {
      "szi": 1325.8,
      "entry": 129.7083,
      "lev": 5.0,
-     "liq": 95.4951505854,
-     "value": 206135.384,
+     "liq": 95.4961470593,
+     "value": 206108.868,
      "iso": true,
-     "margin": 82693.10012
+     "margin": 82665.296023
     },
     "xyz:NBIS": {
      "szi": 0.21,
      "entry": 91.1042,
      "lev": 10.0,
-     "liq": 58.6806566416,
-     "value": 20.09931,
+     "liq": 58.681283208,
+     "value": 20.11779,
      "iso": true,
-     "margin": 8.392519
+     "margin": 8.410874
     },
     "xyz:STRC": {
      "szi": -0.5,
      "entry": 98.72611,
      "lev": 10.0,
-     "liq": 102.9363638095,
-     "value": 49.179,
+     "liq": 102.92776,
+     "value": 49.176,
      "iso": true,
-     "margin": 4.862591
+     "margin": 4.861074
     },
     "xyz:SHAZ": {
      "szi": 0.01,
      "entry": 18.3542,
      "lev": 10.0,
-     "liq": 16.9990526316,
-     "value": 0.31347,
+     "liq": 16.9967368421,
+     "value": 0.31289,
      "iso": true,
-     "margin": 0.151979
+     "margin": 0.151421
     },
     "xyz:GEV": {
      "szi": -0.001,
      "entry": 893.326,
      "lev": 10.0,
-     "liq": 944.7828571429,
-     "value": 0.815,
+     "liq": 944.7876190476,
+     "value": 0.81424,
      "iso": true,
-     "margin": 0.177022
+     "margin": 0.177787
     },
     "xyz:ANT": {
      "szi": -491.13,
      "entry": 142.5211,
      "lev": 10.0,
-     "liq": 591.6773190184,
-     "value": 75874.6737,
+     "liq": 591.769968859,
+     "value": 75938.5206,
      "iso": false,
-     "margin": 7587.46737
+     "margin": 7593.85206
     }
    }
   },
   "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": {
-   "equity": 332133.31776500004,
+   "equity": 332377.208473,
    "positions": {
     "SOL": {
      "szi": 1644.71,
      "entry": 79.0403,
      "lev": 2.0,
      "liq": null,
-     "value": 96661.25141,
+     "value": 96761.57872,
      "iso": false,
-     "margin": 48330.625705
+     "margin": 48380.78936
     },
     "HYPE": {
      "szi": 2004.67,
      "entry": 74.825,
      "lev": 2.0,
      "liq": null,
-     "value": 136123.10701,
+     "value": 136189.26112,
      "iso": false,
-     "margin": 68061.553505
+     "margin": 68094.63056
     }
    }
   },
   "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": {
-   "equity": 370452.79403039,
+   "equity": 370649.06519939,
    "positions": {
     "BTC": {
      "szi": 4.62071,
      "entry": 64941.8,
      "lev": 1.0,
-     "liq": 100.5003510749,
+     "liq": 101.0961231806,
      "value": 217062.47296,
      "iso": true,
-     "margin": 216603.89477
+     "margin": 216601.176291
     },
     "SOL": {
      "szi": 3302.01,
      "entry": 60.5621,
      "lev": 2.0,
-     "liq": 31.0885744933,
-     "value": 194062.42971,
+     "liq": 31.0893301983,
+     "value": 194263.85232,
      "iso": true,
-     "margin": 93974.015444
+     "margin": 94173.005092
     }
    }
   },
   "0x708f713637e28c014705fec1bab002992f53d4ea": {
-   "equity": 2067467.783494,
+   "equity": 2066760.265082,
    "positions": {
     "xyz:TSLA": {
      "szi": -0.503,
      "entry": 377.711,
      "lev": 2.0,
-     "liq": 800.7251748048,
-     "value": 198.36308,
+     "liq": 800.7275798865,
+     "value": 198.37817,
      "iso": true,
-     "margin": 214.470802
+     "margin": 214.456952
     },
     "xyz:NVDA": {
      "szi": -2078.608,
      "entry": 136.214,
      "lev": 2.0,
-     "liq": 203.0286947533,
-     "value": 292522.50384,
+     "liq": 203.029533265,
+     "value": 292855.08112,
      "iso": true,
-     "margin": 150595.418761
+     "margin": 150264.671565
     },
     "xyz:INTC": {
      "szi": -2684.23,
      "entry": 55.8981,
      "lev": 2.0,
-     "liq": 83.9764954845,
-     "value": 155637.02386,
+     "liq": 83.9768560671,
+     "value": 155537.70735,
      "iso": true,
-     "margin": 81045.816038
+     "margin": 81146.148829
     },
     "xyz:GOOGL": {
      "szi": -371.128,
      "entry": 291.365,
      "lev": 2.0,
-     "liq": 432.9556628493,
+     "liq": 432.9604585651,
      "value": 107664.2328,
      "iso": true,
-     "margin": 57034.785673
+     "margin": 57036.609993
     },
     "xyz:MU": {
      "szi": -262.0,
      "entry": 763.148,
      "lev": 2.0,
-     "liq": 1170.5995141512,
-     "value": 201601.14,
+     "liq": 1170.6090962959,
+     "value": 201530.4,
      "iso": true,
-     "margin": 120430.786343
+     "margin": 120504.162391
     },
     "xyz:MSTR": {
      "szi": -6.054,
      "entry": 140.079,
      "lev": 2.0,
-     "liq": 203.8150886466,
-     "value": 370.977012,
+     "liq": 203.8154544024,
+     "value": 371.249442,
      "iso": true,
-     "margin": 924.614362
+     "margin": 924.344257
     },
     "xyz:CRCL": {
      "szi": -9.497,
      "entry": 75.506,
      "lev": 2.0,
-     "liq": 108.2536289655,
-     "value": 444.564067,
+     "liq": 108.2539078506,
+     "value": 445.038917,
      "iso": true,
-     "margin": 634.924883
+     "margin": 634.452814
     },
     "xyz:SKHX": {
      "szi": -403.66,
      "entry": 1201.705,
      "lev": 3.0,
-     "liq": 2024.2172606531,
-     "value": 362648.144,
+     "liq": 2024.2374835776,
+     "value": 362611.8146,
      "iso": false,
-     "margin": 120882.714666
+     "margin": 120870.604866
     },
     "xyz:BABA": {
      "szi": -707.142,
      "entry": 107.839,
      "lev": 2.0,
-     "liq": 138.4132427918,
-     "value": 60374.369676,
+     "liq": 138.4137510052,
+     "value": 60375.78396,
      "iso": true,
-     "margin": 42397.338525
+     "margin": 42396.301589
     },
     "xyz:SMSN": {
      "szi": -1910.41,
      "entry": 131.034,
      "lev": 2.0,
-     "liq": 226.4571630991,
-     "value": 261974.5233,
+     "liq": 226.4622233238,
+     "value": 262127.3561,
      "iso": true,
-     "margin": 192282.807104
+     "margin": 192140.124763
     },
     "xyz:URNM": {
      "szi": -34.35,
      "entry": 45.8665,
      "lev": 2.0,
-     "liq": 54.7649437028,
-     "value": 1306.5366,
+     "liq": 54.7648516254,
+     "value": 1306.36485,
      "iso": true,
-     "margin": 668.698007
+     "margin": 668.866436
     },
     "xyz:SOFTBANK": {
      "szi": -2992.4,
      "entry": 28.007,
      "lev": 2.0,
-     "liq": 40.0837333948,
-     "value": 83694.4356,
+     "liq": 40.0843981426,
+     "value": 83688.4508,
      "iso": true,
-     "margin": 42249.456401
+     "margin": 42257.529852
     },
     "xyz:LITE": {
      "szi": -0.903,
      "entry": 878.439,
      "lev": 2.0,
-     "liq": 1501.2417022623,
-     "value": 583.50957,
+     "liq": 1501.2455508095,
+     "value": 583.46442,
      "iso": true,
-     "margin": 839.89275
+     "margin": 839.941549
     },
     "xyz:PURRDAT": {
      "szi": -5921.0,
      "entry": 7.692663,
      "lev": 2.0,
-     "liq": 11.7809303675,
-     "value": 49346.7982,
+     "liq": 11.7807714927,
+     "value": 49391.2057,
      "iso": true,
-     "margin": 23895.834941
+     "margin": 23850.439709
     },
     "xyz:DRAM": {
      "szi": -5046.1,
      "entry": 41.38939,
      "lev": 2.0,
-     "liq": 60.602777492,
-     "value": 206557.0574,
+     "liq": 60.6032554244,
+     "value": 206471.2737,
      "iso": true,
-     "margin": 106895.80999
+     "margin": 106984.065677
     },
     "xyz:CBRS": {
      "szi": -7.96,
      "entry": 142.6878,
      "lev": 2.0,
-     "liq": 206.0325815985,
-     "value": 1042.362,
+     "liq": 206.0293025844,
+     "value": 1042.6804,
      "iso": true,
-     "margin": 679.658317
+     "margin": 679.312511
     },
     "xyz:SPCX": {
      "szi": -16.81,
      "entry": 154.3059,
      "lev": 2.0,
-     "liq": 225.8148987972,
-     "value": 2613.6188,
+     "liq": 225.815846607,
+     "value": 2613.2826,
      "iso": true,
-     "margin": 1277.22836
+     "margin": 1277.580891
     },
     "xyz:AVGO": {
      "szi": -127.02,
      "entry": 331.9185,
      "lev": 2.0,
-     "liq": 552.1248886415,
-     "value": 50917.2372,
+     "liq": 552.1370665287,
+     "value": 50945.1816,
      "iso": true,
-     "margin": 22720.211323
+     "margin": 22693.8911
     },
     "xyz:NBIS": {
      "szi": -2173.46,
      "entry": 94.0426,
      "lev": 2.0,
-     "liq": 148.9713243382,
-     "value": 208024.03006,
+     "liq": 148.9718948142,
+     "value": 208215.29454,
      "iso": true,
-     "margin": 131948.345266
+     "margin": 131758.382688
     },
     "xyz:ZHIPU": {
      "szi": -7200.001,
      "entry": 69.659,
      "lev": 2.0,
-     "liq": 102.1833764994,
-     "value": 433252.860174,
+     "liq": 102.189111817,
+     "value": 433555.260216,
      "iso": true,
-     "margin": 339253.573454
+     "margin": 338994.532419
     },
     "xyz:BOT": {
      "szi": -6158.62,
      "entry": 20.1957,
      "lev": 2.0,
-     "liq": 33.5297083441,
-     "value": 143705.23908,
+     "liq": 33.5278204389,
+     "value": 143779.14252,
      "iso": true,
-     "margin": 73116.329942
+     "margin": 73030.218267
     },
     "xyz:SKHY": {
      "szi": 0.38,
      "entry": 117.8659,
      "lev": 2.0,
-     "liq": 61.6495124654,
-     "value": 48.45,
+     "liq": 61.6503518006,
+     "value": 48.4386,
      "iso": true,
-     "margin": 26.194526
+     "margin": 26.182823
     },
     "xyz:KORU": {
      "szi": 2.0,
      "entry": 5.5945,
      "lev": 2.0,
-     "liq": 2.9220078947,
-     "value": 13.5492,
+     "liq": 2.9210852632,
+     "value": 13.5514,
      "iso": true,
-     "margin": 7.997385
+     "margin": 8.001338
     },
     "xyz:SOXL": {
      "szi": -3212.14,
      "entry": 33.9646,
      "lev": 2.0,
-     "liq": 67.3191266926,
-     "value": 129481.3634,
+     "liq": 67.3179887694,
+     "value": 129384.9992,
      "iso": true,
-     "margin": 97569.019195
+     "margin": 97661.545468
     },
     "xyz:IREN": {
      "szi": 1.0,
      "entry": 14.087,
      "lev": 2.0,
      "liq": null,
-     "value": 12.68,
+     "value": 12.675,
      "iso": true,
-     "margin": 13.552789
+     "margin": 13.54771
     },
     "xyz:NET": {
      "szi": -443.38,
      "entry": 363.0971,
      "lev": 2.0,
-     "liq": 559.6009031724,
-     "value": 175188.3056,
+     "liq": 559.6020237633,
+     "value": 175223.776,
      "iso": true,
-     "margin": 85333.335271
+     "margin": 85298.386561
     },
     "xyz:TQQQ": {
      "szi": 0.3,
      "entry": 44.885,
      "lev": 2.0,
-     "liq": 23.5399298246,
-     "value": 16.2327,
+     "liq": 23.5402842105,
+     "value": 16.2159,
      "iso": true,
-     "margin": 9.52382
+     "margin": 9.506919
     }
    }
   },
   "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": {
-   "equity": 12252091.60754095,
+   "equity": 12239999.02125795,
    "positions": {
     "xyz:XYZ100": {
      "szi": 333.0845,
      "entry": 27337.21,
      "lev": 6.0,
      "liq": null,
-     "value": 9292391.381,
+     "value": 9295722.226,
      "iso": false,
-     "margin": 1548731.896833
+     "margin": 1549287.037666
     },
     "xyz:NVDA": {
      "szi": -57999.68,
      "entry": 138.304,
      "lev": 5.0,
-     "liq": 321.75964514,
-     "value": 8162294.9664,
+     "liq": 321.8385921571,
+     "value": 8171574.9152,
      "iso": false,
-     "margin": 1632458.99328
+     "margin": 1634314.98304
     },
     "xyz:GOLD": {
      "szi": -587.9403,
      "entry": 3851.74,
      "lev": 4.0,
-     "liq": 22007.026810115,
+     "liq": 21998.7958499992,
      "value": 2130342.88302,
      "iso": false,
      "margin": 532585.720755
@@ -792,7 +792,7 @@
      "szi": -50.0,
      "entry": 728.028,
      "lev": 4.0,
-     "liq": 215845.6058646635,
+     "liq": 215749.2917295805,
      "value": 36529.5,
      "iso": false,
      "margin": 9132.375
@@ -802,15 +802,15 @@
      "entry": 344.195,
      "lev": 4.0,
      "liq": null,
-     "value": 6511680.0,
+     "value": 6514150.0,
      "iso": false,
-     "margin": 1627920.0
+     "margin": 1628537.5
     },
     "xyz:GOOGL": {
      "szi": -42500.0,
      "entry": 293.101,
      "lev": 5.0,
-     "liq": 543.1764892525,
+     "liq": 543.0631785054,
      "value": 12329250.0,
      "iso": false,
      "margin": 2465850.0
@@ -819,83 +819,83 @@
      "szi": -250.0,
      "entry": 272.451,
      "lev": 4.0,
-     "liq": 43296.3531729327,
-     "value": 68337.5,
+     "liq": 43277.1503459161,
+     "value": 68352.5,
      "iso": false,
-     "margin": 17084.375
+     "margin": 17088.125
     },
     "xyz:SILVER": {
      "szi": -79685.76,
      "entry": 56.8349,
      "lev": 3.0,
-     "liq": 177.6987271933,
-     "value": 3351583.0656,
+     "liq": 177.6349972315,
+     "value": 3351344.00832,
      "iso": false,
-     "margin": 1117194.3552
+     "margin": 1117114.66944
     },
     "xyz:SP500": {
      "szi": 532.602,
      "entry": 7291.003,
      "lev": 8.0,
      "liq": null,
-     "value": 3934650.5352,
+     "value": 3934544.0148,
      "iso": false,
-     "margin": 491831.3169
+     "margin": 491818.00185
     },
     "xyz:ANT": {
      "szi": -8319.0,
      "entry": 139.0117,
      "lev": 2.0,
-     "liq": 1416.6202426532,
-     "value": 1285202.31,
+     "liq": 1416.185145037,
+     "value": 1286283.78,
      "iso": false,
-     "margin": 642601.155
+     "margin": 643141.89
     }
    }
   },
   "0xd487e26c62ed8c28ce3cc70b5791e501c2934982": {
-   "equity": 1358843.2120466898,
+   "equity": 1360058.33283069,
    "positions": {
     "ZEC": {
      "szi": -2.1,
      "entry": 1357.4857,
      "lev": 10.0,
-     "liq": 603394.1212408163,
-     "value": 1504.923,
+     "liq": 603674.1671328798,
+     "value": 1502.025,
      "iso": false,
-     "margin": 150.4923
+     "margin": 150.2025
     },
     "xyz:NVDA": {
      "szi": -1.0,
      "entry": 153.79,
      "lev": 5.0,
-     "liq": 1265775.6758914285,
-     "value": 140.74,
+     "liq": 1266354.6159790475,
+     "value": 140.89,
      "iso": false,
-     "margin": 28.148
+     "margin": 28.178
     },
     "xyz:DRAM": {
      "szi": -25000.0,
      "entry": 39.22969,
      "lev": 20.0,
-     "liq": 92.7941632268,
-     "value": 1023350.0,
+     "liq": 92.8008795035,
+     "value": 1022925.0,
      "iso": false,
-     "margin": 51167.5
+     "margin": 51146.25
     },
     "xyz:ANT": {
      "szi": 1350.0,
      "entry": 153.2066,
      "lev": 10.0,
      "liq": null,
-     "value": 208575.0,
+     "value": 208737.0,
      "iso": false,
-     "margin": 20857.5
+     "margin": 20873.7
     }
    }
   },
   "0xda744273f80b22412417f7cfe0503f3d721f987d": {
-   "equity": 2198822.67124659,
+   "equity": 2198884.1130105895,
    "positions": {
     "BTC": {
      "szi": 40.33332,
@@ -909,16 +909,16 @@
    }
   },
   "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": {
-   "equity": 6031873.262278,
+   "equity": 6069507.226249,
    "positions": {
     "SOL": {
      "szi": 383265.08,
      "entry": 70.4929,
      "lev": 3.0,
-     "liq": 34.6938154187,
-     "value": 22524872.01668,
+     "liq": 34.6945711239,
+     "value": 22548251.18656,
      "iso": false,
-     "margin": 7508290.672226
+     "margin": 7516083.728853
     }
    }
   },
@@ -927,7 +927,7 @@
    "positions": {}
   },
   "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688": {
-   "equity": 847787.14412825,
+   "equity": 844697.9275532501,
    "positions": {
     "BTC": {
      "szi": 10.0,
@@ -943,635 +943,635 @@
      "entry": 1529.45,
      "lev": 20.0,
      "liq": null,
-     "value": 326133.5,
+     "value": 326112.0,
      "iso": false,
-     "margin": 16306.675
+     "margin": 16305.6
     },
     "SOL": {
      "szi": 700.0,
      "entry": 76.3661,
      "lev": 20.0,
      "liq": null,
-     "value": 41139.7,
+     "value": 41182.4,
      "iso": false,
-     "margin": 2056.985
+     "margin": 2059.12
     },
     "AVAX": {
      "szi": 500.0,
      "entry": 7.2773,
      "lev": 10.0,
      "liq": null,
-     "value": 2905.8,
+     "value": 2903.5,
      "iso": false,
-     "margin": 290.58
+     "margin": 290.35
     },
     "ARB": {
      "szi": 70000.0,
      "entry": 0.13362,
      "lev": 10.0,
      "liq": null,
-     "value": 7515.9,
+     "value": 7511.0,
      "iso": false,
-     "margin": 751.59
+     "margin": 751.1
     },
     "SUI": {
      "szi": 10000.0,
      "entry": 0.76728,
      "lev": 10.0,
      "liq": null,
-     "value": 5694.1,
+     "value": 5695.1,
      "iso": false,
-     "margin": 569.41
+     "margin": 569.51
     },
     "LINK": {
      "szi": 1100.0,
      "entry": 9.47771,
      "lev": 10.0,
      "liq": null,
-     "value": 8431.28,
+     "value": 8442.126,
      "iso": false,
-     "margin": 843.128
+     "margin": 844.2126
     },
     "XRP": {
      "szi": 50000.0,
      "entry": 1.030818,
      "lev": 20.0,
      "liq": null,
-     "value": 38582.0,
+     "value": 38583.0,
      "iso": false,
-     "margin": 1929.1
+     "margin": 1929.15
     },
     "AAVE": {
      "szi": 150.0,
      "entry": 102.7076,
      "lev": 10.0,
      "liq": null,
-     "value": 13762.8,
+     "value": 13764.0,
      "iso": false,
-     "margin": 1376.28
+     "margin": 1376.4
     },
     "WLD": {
      "szi": 50000.0,
      "entry": 0.28765,
      "lev": 10.0,
      "liq": null,
-     "value": 12815.0,
+     "value": 12803.0,
      "iso": false,
-     "margin": 1281.5
+     "margin": 1280.3
     },
     "UNI": {
      "szi": 6000.0,
      "entry": 5.25955,
      "lev": 10.0,
      "liq": null,
-     "value": 25980.6,
+     "value": 25950.6,
      "iso": false,
-     "margin": 2598.06
+     "margin": 2595.06
     },
     "ZRO": {
      "szi": 90000.0,
      "entry": 0.68361,
      "lev": 5.0,
      "liq": null,
-     "value": 55058.4,
+     "value": 55225.8,
      "iso": false,
-     "margin": 11011.68
+     "margin": 11045.16
     },
     "NEAR": {
      "szi": 5000.0,
      "entry": 3.09659,
      "lev": 10.0,
      "liq": null,
-     "value": 10998.0,
+     "value": 11009.0,
      "iso": false,
-     "margin": 1099.8
+     "margin": 1100.9
     },
     "JUP": {
      "szi": 5000.0,
      "entry": 0.22895,
      "lev": 10.0,
      "liq": null,
-     "value": 961.5,
+     "value": 961.85,
      "iso": false,
-     "margin": 96.15
+     "margin": 96.185
     },
     "ETC": {
      "szi": 2500.0,
      "entry": 5.9886,
      "lev": 5.0,
      "liq": null,
-     "value": 12249.25,
+     "value": 12258.75,
      "iso": false,
-     "margin": 2449.85
+     "margin": 2451.75
     },
     "ONDO": {
      "szi": 10000.0,
      "entry": 0.239141,
      "lev": 10.0,
      "liq": null,
-     "value": 1602.5,
+     "value": 1605.0,
      "iso": false,
-     "margin": 160.25
+     "margin": 160.5
     },
     "ETHFI": {
      "szi": 2000.0,
      "entry": 0.5,
      "lev": 5.0,
      "liq": null,
-     "value": 713.84,
+     "value": 714.14,
      "iso": false,
-     "margin": 142.768
+     "margin": 142.828
     },
     "MNT": {
      "szi": 120000.0,
      "entry": 0.2482,
      "lev": 5.0,
      "liq": null,
-     "value": 23053.2,
+     "value": 23067.6,
      "iso": false,
-     "margin": 4610.64
+     "margin": 4613.52
     },
     "HYPE": {
      "szi": 1500.0,
      "entry": 72.1937,
      "lev": 3.0,
      "liq": null,
-     "value": 101854.5,
+     "value": 101904.0,
      "iso": false,
-     "margin": 33951.5
+     "margin": 33968.0
     },
     "PUMP": {
      "szi": 7000000.0,
      "entry": 0.003432,
      "lev": 3.0,
      "liq": null,
-     "value": 19369.0,
+     "value": 19467.0,
      "iso": false,
-     "margin": 6456.333333
+     "margin": 6489.0
     },
     "XPL": {
      "szi": 1000000.0,
      "entry": 0.029398,
      "lev": 5.0,
      "liq": null,
-     "value": 24958.0,
+     "value": 24969.0,
      "iso": false,
-     "margin": 4991.6
+     "margin": 4993.8
     },
     "WLFI": {
      "szi": 600000.0,
      "entry": 0.00803,
      "lev": 5.0,
      "liq": null,
-     "value": 3969.0,
+     "value": 3967.2,
      "iso": false,
-     "margin": 793.8
+     "margin": 793.44
     },
     "ASTER": {
      "szi": 90000.0,
      "entry": 0.585249,
      "lev": 3.0,
      "liq": null,
-     "value": 36313.2,
+     "value": 36299.7,
      "iso": false,
-     "margin": 12104.4
+     "margin": 12099.9
     },
     "ZEC": {
      "szi": 40.0,
      "entry": 762.717,
      "lev": 5.0,
      "liq": null,
-     "value": 28665.2,
+     "value": 28610.0,
      "iso": false,
-     "margin": 5733.04
+     "margin": 5722.0
     },
     "AERO": {
      "szi": 20000.0,
      "entry": 0.493896,
      "lev": 3.0,
      "liq": null,
-     "value": 7548.2,
+     "value": 7562.0,
      "iso": false,
-     "margin": 2516.066666
+     "margin": 2520.666666
     },
     "CHIP": {
      "szi": 50000.0,
      "entry": 0.020554,
      "lev": 3.0,
      "liq": null,
-     "value": 877.8,
+     "value": 877.7,
      "iso": false,
-     "margin": 292.6
+     "margin": 292.566666
     },
     "xyz:XYZ100": {
      "szi": 0.3,
      "entry": 27305.46,
      "lev": 7.0,
      "liq": null,
-     "value": 8369.7,
+     "value": 8372.4,
      "iso": false,
-     "margin": 1195.671428
+     "margin": 1196.057142
     },
     "xyz:NVDA": {
      "szi": 250.0,
      "entry": 148.621,
      "lev": 10.0,
      "liq": null,
-     "value": 35185.0,
+     "value": 35222.5,
      "iso": false,
-     "margin": 3518.5
+     "margin": 3522.25
     },
     "xyz:GOLD": {
      "szi": 13.0,
      "entry": 3655.22,
      "lev": 4.0,
-     "liq": 2824.1251909733,
+     "liq": 2824.1483076138,
      "value": 47104.2,
      "iso": true,
-     "margin": 11124.845067
+     "margin": 11124.550561
     },
     "xyz:COIN": {
      "szi": 150.0,
      "entry": 114.939,
      "lev": 10.0,
-     "liq": 72.885109586,
-     "value": 14738.1,
+     "liq": 72.8866271789,
+     "value": 14733.3,
      "iso": true,
-     "margin": 4351.971884
+     "margin": 4346.955627
     },
     "xyz:SNDK": {
      "szi": 100.0,
      "entry": 87.787,
      "lev": 3.0,
      "liq": null,
-     "value": 8730.0,
+     "value": 8726.6,
      "iso": false,
-     "margin": 2910.0
+     "margin": 2908.866666
     },
     "xyz:CRCL": {
      "szi": 200.0,
      "entry": 51.402,
      "lev": 10.0,
      "liq": null,
-     "value": 9362.8,
+     "value": 9372.2,
      "iso": false,
-     "margin": 936.28
+     "margin": 937.22
     },
     "xyz:SILVER": {
      "szi": 500.0,
      "entry": 44.3176,
      "lev": 3.0,
      "liq": null,
-     "value": 21030.0,
+     "value": 21028.5,
      "iso": false,
-     "margin": 7010.0
+     "margin": 7009.5
     }
    }
   },
   "0x9db82c502472d76742fdd69609dfcc6e01327401": {
-   "equity": 486977.3123042501,
+   "equity": 487041.28686125006,
    "positions": {
     "ETH": {
      "szi": 7.5327,
      "entry": 1539.34,
      "lev": 5.0,
      "liq": null,
-     "value": 11426.35263,
+     "value": 11425.59936,
      "iso": false,
-     "margin": 2285.270526
+     "margin": 2285.119872
     },
     "LDO": {
      "szi": 27845.8,
      "entry": 0.27804,
      "lev": 5.0,
      "liq": null,
-     "value": 5892.449738,
+     "value": 5918.346332,
      "iso": false,
-     "margin": 1178.489947
+     "margin": 1183.669266
     },
     "NEAR": {
      "szi": 13.1,
      "entry": 3.86967,
      "lev": 10.0,
      "liq": null,
-     "value": 28.81476,
+     "value": 28.84358,
      "iso": false,
-     "margin": 2.881476
+     "margin": 2.884358
     },
     "TAO": {
      "szi": 0.034,
      "entry": 247.548,
      "lev": 5.0,
      "liq": null,
-     "value": 5.72492,
+     "value": 5.712,
      "iso": false,
-     "margin": 1.144984
+     "margin": 1.1424
     },
     "ENA": {
      "szi": 470.0,
      "entry": 0.20885,
      "lev": 5.0,
      "liq": null,
-     "value": 59.0649,
+     "value": 59.1072,
      "iso": false,
-     "margin": 11.81298
+     "margin": 11.82144
     },
     "MNT": {
      "szi": 71150.7,
      "entry": 0.37576,
      "lev": 5.0,
      "liq": null,
-     "value": 13668.760977,
+     "value": 13677.299061,
      "iso": false,
-     "margin": 2733.752195
+     "margin": 2735.459812
     },
     "GRASS": {
      "szi": 3620.9,
      "entry": 0.26901,
      "lev": 3.0,
      "liq": null,
-     "value": 1118.459801,
+     "value": 1119.871952,
      "iso": false,
-     "margin": 372.819933
+     "margin": 373.29065
     },
     "HYPE": {
      "szi": 0.19,
      "entry": 56.174,
      "lev": 3.0,
      "liq": null,
-     "value": 12.90157,
+     "value": 12.90784,
      "iso": false,
-     "margin": 4.300523
+     "margin": 4.302613
     },
     "TRUMP": {
      "szi": 450.2,
      "entry": 0.90727,
      "lev": 3.0,
      "liq": null,
-     "value": 344.880212,
+     "value": 344.389494,
      "iso": false,
-     "margin": 114.96007
+     "margin": 114.796498
     },
     "VVV": {
      "szi": 1.85,
      "entry": 21.6969,
      "lev": 3.0,
      "liq": null,
-     "value": 59.232745,
+     "value": 59.0446,
      "iso": false,
-     "margin": 19.744248
+     "margin": 19.681533
     },
     "XPL": {
      "szi": 434.0,
      "entry": 0.066578,
      "lev": 1.0,
-     "liq": 0.0005956391,
-     "value": 10.831772,
+     "liq": 0.0005959665,
+     "value": 10.836546,
      "iso": true,
-     "margin": 10.58619
+     "margin": 10.590829
     },
     "ZEC": {
      "szi": 14.03,
      "entry": 641.3755,
      "lev": 5.0,
      "liq": null,
-     "value": 10054.3189,
+     "value": 10034.9575,
      "iso": false,
-     "margin": 2010.86378
+     "margin": 2006.9915
     },
     "xyz:NVDA": {
      "szi": 58.549,
      "entry": 137.18,
      "lev": 2.0,
-     "liq": 61.8483280671,
-     "value": 8240.18626,
+     "liq": 61.8492548302,
+     "value": 8248.96861,
      "iso": true,
-     "margin": 4800.086388
+     "margin": 4808.81719
     },
     "xyz:INTC": {
      "szi": 8.69,
      "entry": 58.1257,
      "lev": 1.0,
-     "liq": 0.2969690509,
-     "value": 503.86358,
+     "liq": 0.2973675731,
+     "value": 503.54205,
      "iso": true,
-     "margin": 501.411952
+     "margin": 501.087132
     },
     "xyz:MU": {
      "szi": 0.044,
      "entry": 867.841,
      "lev": 1.0,
-     "liq": 25.97784689,
-     "value": 33.8558,
+     "liq": 25.9884210526,
+     "value": 33.8448,
      "iso": true,
-     "margin": 32.769926
+     "margin": 32.758484
     },
     "xyz:SKHX": {
      "szi": 1.1,
      "entry": 916.129,
      "lev": 2.0,
-     "liq": 490.200538756,
-     "value": 988.328,
+     "liq": 490.2228899522,
+     "value": 988.141,
      "iso": true,
-     "margin": 476.068437
+     "margin": 475.85808
     },
     "xyz:BABA": {
      "szi": 41.943,
      "entry": 85.738,
      "lev": 2.0,
-     "liq": 45.4445433339,
-     "value": 3581.051397,
+     "liq": 45.4451050235,
+     "value": 3581.09334,
      "iso": true,
-     "margin": 1770.27494
+     "margin": 1770.294502
     },
     "xyz:CL": {
      "szi": -0.271,
      "entry": 96.652,
      "lev": 1.0,
-     "liq": 185.5230456305,
-     "value": 21.980539,
+     "liq": 185.5231824318,
+     "value": 21.982707,
      "iso": true,
-     "margin": 29.553125
+     "margin": 29.550995
     },
     "xyz:USAR": {
      "szi": 1974.88,
      "entry": 5.8508,
      "lev": 1.0,
-     "liq": 0.0229013856,
-     "value": 10618.139808,
+     "liq": 0.0233270152,
+     "value": 10639.666,
      "iso": true,
-     "margin": 10575.173694
+     "margin": 10595.901347
     },
     "xyz:CRWV": {
      "szi": 100.81,
      "entry": 55.8154,
      "lev": 2.0,
-     "liq": 29.2006834535,
-     "value": 5641.83165,
+     "liq": 29.2010517336,
+     "value": 5642.53732,
      "iso": true,
-     "margin": 2845.296796
+     "margin": 2845.967196
     },
     "xyz:HIMS": {
      "szi": 843.55,
      "entry": 13.8969,
      "lev": 2.0,
-     "liq": 4.153629004,
-     "value": 11296.8216,
+     "liq": 4.1536623955,
+     "value": 11297.66515,
      "iso": true,
-     "margin": 7968.217541
+     "margin": 7969.034332
     },
     "xyz:SP500": {
      "szi": -0.164,
      "entry": 7336.31,
      "lev": 2.0,
-     "liq": 11069.2710697899,
-     "value": 1211.5664,
+     "liq": 11069.3167833857,
+     "value": 1211.5336,
      "iso": true,
-     "margin": 621.94766
+     "margin": 621.988032
     },
     "xyz:PURRDAT": {
      "szi": 1.0,
      "entry": 6.716097,
      "lev": 2.0,
-     "liq": 4.0218957895,
-     "value": 8.3365,
+     "liq": 4.0217210526,
+     "value": 8.3417,
      "iso": true,
-     "margin": 4.515699
+     "margin": 4.521065
     },
     "xyz:CBRS": {
      "szi": 0.35,
      "entry": 115.3926,
      "lev": 2.0,
-     "liq": 39.9043849624,
-     "value": 45.8325,
+     "liq": 39.9007609023,
+     "value": 45.8465,
      "iso": true,
-     "margin": 32.564292
+     "margin": 32.579497
     },
     "xyz:SPCX": {
      "szi": 2.21,
      "entry": 120.7171,
      "lev": 2.0,
-     "liq": 62.3189479058,
-     "value": 343.6108,
+     "liq": 62.3199443091,
+     "value": 343.5666,
      "iso": true,
-     "margin": 209.329047
+     "margin": 209.2827
     },
     "xyz:QNT": {
      "szi": 0.13,
      "entry": 59.6973,
      "lev": 1.0,
-     "liq": 1.1097327935,
-     "value": 8.17141,
+     "liq": 1.1060809717,
+     "value": 8.17583,
      "iso": true,
-     "margin": 8.034358
+     "margin": 8.039229
     },
     "xyz:NBIS": {
      "szi": 0.18,
      "entry": 79.288,
      "lev": 2.0,
-     "liq": 42.5897192982,
-     "value": 17.22996,
+     "liq": 42.5903450292,
+     "value": 17.24382,
      "iso": true,
-     "margin": 9.947118
+     "margin": 9.960871
     },
     "xyz:BOT": {
      "szi": 325.08,
      "entry": 22.5368,
      "lev": 2.0,
-     "liq": 11.7686560717,
-     "value": 7585.41672,
+     "liq": 11.7665694404,
+     "value": 7589.31768,
      "iso": true,
-     "margin": 3950.94974
+     "margin": 3955.495106
     },
     "xyz:SHAZ": {
      "szi": 1.4,
      "entry": 17.1404,
      "lev": 1.0,
      "liq": null,
-     "value": 43.8844,
+     "value": 43.8046,
      "iso": true,
-     "margin": 44.353617
+     "margin": 44.276915
     },
     "xyz:KORU": {
      "szi": 557.3,
      "entry": 5.70534,
      "lev": 1.0,
      "liq": null,
-     "value": 3777.04502,
+     "value": 3776.09761,
      "iso": true,
-     "margin": 3792.695454
+     "margin": 3792.236739
     },
     "xyz:IREN": {
      "szi": 361.2,
      "entry": 11.7986,
      "lev": 1.0,
-     "liq": 0.0324654747,
-     "value": 4580.016,
+     "liq": 0.0325489596,
+     "value": 4578.21,
      "iso": true,
-     "margin": 4568.875797
+     "margin": 4567.04115
     },
     "xyz:MRNA": {
      "szi": -0.04,
      "entry": 178.9301,
      "lev": 1.0,
-     "liq": 342.4871428571,
-     "value": 10.0284,
+     "liq": 342.4886190476,
+     "value": 10.0288,
      "iso": true,
-     "margin": 4.35606
+     "margin": 4.355722
     },
     "xyz:SNXX": {
      "szi": 260.2,
      "entry": 14.51572,
      "lev": 1.0,
-     "liq": 0.0037487115,
-     "value": 3857.465,
+     "liq": 0.0038464056,
+     "value": 3858.5058,
      "iso": true,
-     "margin": 3856.538356
+     "margin": 3857.555007
     },
     "xyz:ANT": {
      "szi": 10.06,
      "entry": 138.2684,
      "lev": 1.0,
      "liq": null,
-     "value": 1554.27,
+     "value": 1555.4772,
      "iso": false,
-     "margin": 1554.27
+     "margin": 1555.4772
     }
    }
   },
   "0x166866a2845506f6b4c817482fe53b4985882ea6": {
-   "equity": 508980.02888296,
+   "equity": 509088.25635656,
    "positions": {}
   },
   "0x649156ebf0a350deb18a1e4835873defd4dc5349": {
-   "equity": 898866.83655784,
+   "equity": 900544.3162158399,
    "positions": {
     "xyz:NVDA": {
      "szi": 7000.0,
      "entry": 166.495,
      "lev": 10.0,
-     "liq": 41.2379850499,
-     "value": 985180.0,
+     "liq": 41.2450121214,
+     "value": 986230.0,
      "iso": false,
-     "margin": 98518.0
+     "margin": 98623.0
     },
     "xyz:SKHX": {
      "szi": 222.0,
      "entry": 896.074,
      "lev": 10.0,
      "liq": null,
-     "value": 199462.56,
+     "value": 199424.82,
      "iso": false,
-     "margin": 19946.256
+     "margin": 19942.482
     },
     "xyz:SMSN": {
      "szi": -3000.0,
      "entry": 134.632,
      "lev": 3.0,
-     "liq": 170.9145001816,
-     "value": 411390.0,
+     "liq": 170.9195604063,
+     "value": 411630.0,
      "iso": true,
-     "margin": 126990.675572
+     "margin": 126766.61528
     }
    }
   },
@@ -1580,16 +1580,16 @@
    "positions": {}
   },
   "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802": {
-   "equity": 176186.006235,
+   "equity": 176335.284991,
    "positions": {
     "PAXG": {
      "szi": 53.162,
      "entry": 3761.845,
      "lev": 2.0,
-     "liq": 299.8607649904,
-     "value": 191330.144324,
+     "liq": 299.9081361835,
+     "value": 191481.81551,
      "iso": false,
-     "margin": 95665.072162
+     "margin": 95740.907755
     }
    }
   },
@@ -1598,353 +1598,353 @@
    "positions": {}
   },
   "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9": {
-   "equity": 678911.2526355,
+   "equity": 678620.3621525001,
    "positions": {
     "xyz:NVDA": {
      "szi": -1004.651,
      "entry": 210.0,
      "lev": 10.0,
-     "liq": 511.8752754956,
-     "value": 141394.58174,
+     "liq": 511.9604054809,
+     "value": 141545.27939,
      "iso": false,
-     "margin": 14139.458174
+     "margin": 14154.527939
     },
     "xyz:CRWV": {
      "szi": -3000.0,
      "entry": 50.5418,
      "lev": 2.0,
-     "liq": 88.1797644473,
-     "value": 167895.0,
+     "liq": 88.1800976616,
+     "value": 167916.0,
      "iso": true,
-     "margin": 109871.258009
+     "margin": 109851.307634
     },
     "xyz:SPCX": {
      "szi": -2000.0,
      "entry": 140.8769,
      "lev": 3.0,
-     "liq": 208.8772745688,
-     "value": 310960.0,
+     "liq": 208.8782224346,
+     "value": 310920.0,
      "iso": true,
-     "margin": 117238.412866
+     "margin": 117280.355991
     },
     "xyz:BE": {
      "szi": -300.0,
      "entry": 227.0533,
      "lev": 2.0,
-     "liq": 324.9515103175,
-     "value": 65073.0,
+     "liq": 324.9530161619,
+     "value": 65178.0,
      "iso": true,
-     "margin": 37286.72575
+     "margin": 37182.200091
     },
     "xyz:AAOI": {
      "szi": -2000.0,
      "entry": 44.12,
      "lev": 2.0,
-     "liq": 82.2752093957,
-     "value": 64908.0,
+     "liq": 82.2754027886,
+     "value": 64920.0,
      "iso": true,
-     "margin": 107869.939731
+     "margin": 107858.345856
     },
     "xyz:ANT": {
      "szi": 1.0,
      "entry": 84.994,
      "lev": 2.0,
-     "liq": 43.3832147368,
-     "value": 154.5,
+     "liq": 43.3808347368,
+     "value": 154.62,
      "iso": true,
-     "margin": 113.285946
+     "margin": 113.408207
     }
    }
   },
   "0xcefd7652228a8619d0af5b95389cd49387cd30e0": {
-   "equity": 1110908.59661807,
+   "equity": 1110898.63997249,
    "positions": {}
   },
   "0xac5c66fbad98b49979cd1cbaa800ace76e947866": {
-   "equity": 117207.29840946,
+   "equity": 117113.96822646,
    "positions": {
     "ZEC": {
      "szi": 71.03,
      "entry": 738.4286,
      "lev": 1.0,
-     "liq": 0.7378882311,
-     "value": 50906.84585,
+     "liq": 0.7473139444,
+     "value": 50814.1517,
      "iso": true,
-     "margin": 50857.054259
+     "margin": 50763.724076
     }
    }
   },
   "0x3f96c4df1e76902985d3dbd979af54b487f29671": {
-   "equity": 97003.2837068,
+   "equity": 97003.2835238,
    "positions": {
     "PUMP": {
      "szi": 2.0,
      "entry": 0.003387,
      "lev": 1.0,
      "liq": 7.3684e-06,
-     "value": 0.005536,
+     "value": 0.005562,
      "iso": true,
-     "margin": 0.005522
+     "margin": 0.005548
     },
     "xyz:SPCX": {
      "szi": 0.01,
      "entry": 179.0699,
      "lev": 1.0,
-     "liq": 3.7201025641,
-     "value": 1.5548,
+     "liq": 3.721025641,
+     "value": 1.5546,
      "iso": true,
-     "margin": 1.518529
+     "margin": 1.51832
     }
    }
   },
   "0xdd73867db0b7cf9e5b075a6f98bd260e2389a538": {
-   "equity": 164881.4156299,
+   "equity": 164831.9192809,
    "positions": {
     "BTC": {
      "szi": 0.44449,
      "entry": 44993.0,
      "lev": 3.0,
-     "liq": 30418.0720068598,
-     "value": 20880.80673,
+     "liq": 30418.667777692,
+     "value": 20881.69571,
      "iso": true,
-     "margin": 7529.284514
+     "margin": 7529.91199
     },
     "INJ": {
      "szi": 4078.8,
      "entry": 4.90799,
      "lev": 3.0,
-     "liq": 3.639974371,
-     "value": 20202.70428,
+     "liq": 3.6400433085,
+     "value": 20214.12492,
      "iso": true,
-     "margin": 6840.649562
+     "margin": 6851.817138
     },
     "AAVE": {
      "szi": 217.31,
      "entry": 92.0267,
      "lev": 3.0,
-     "liq": 64.5110252053,
-     "value": 19942.5387,
+     "liq": 64.5115073494,
+     "value": 19942.75601,
      "iso": true,
-     "margin": 6624.592357
+     "margin": 6624.710131
     },
     "UNI": {
      "szi": 3629.7,
      "entry": 3.85897,
      "lev": 3.0,
-     "liq": 2.7126673157,
-     "value": 15717.68991,
+     "liq": 2.7127243156,
+     "value": 15701.35626,
      "iso": true,
-     "margin": 6363.829782
+     "margin": 6347.299584
     },
     "TAO": {
      "szi": 122.399,
      "entry": 163.468,
      "lev": 3.0,
-     "liq": 121.1452263408,
-     "value": 20609.54362,
+     "liq": 121.1475679994,
+     "value": 20563.032,
      "iso": true,
-     "margin": 7264.294517
+     "margin": 7217.524942
     },
     "VVV": {
      "szi": 656.18,
      "entry": 30.5062,
      "lev": 3.0,
-     "liq": 24.4075315523,
-     "value": 21001.0409,
+     "liq": 24.408011086,
+     "value": 20946.57796,
      "iso": true,
-     "margin": 7654.595855
+     "margin": 7599.870698
     },
     "PUMP": {
      "szi": 7194244.0,
      "entry": 0.002785,
      "lev": 3.0,
-     "liq": 0.0019550603,
-     "value": 19913.667392,
+     "liq": 0.0019550969,
+     "value": 20007.192564,
      "iso": true,
-     "margin": 6551.74569
+     "margin": 6645.020773
     },
     "ZEC": {
      "szi": 27.9,
      "entry": 716.7561,
      "lev": 3.0,
-     "liq": 503.4118886625,
-     "value": 19995.7905,
+     "liq": 503.4213143558,
+     "value": 19959.381,
      "iso": true,
-     "margin": 6652.858391
+     "margin": 6616.199063
     }
    }
   },
   "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f": {
-   "equity": 137385.76272816,
+   "equity": 137193.37107216,
    "positions": {
     "xyz:ANT": {
      "szi": -750.0,
      "entry": 98.9736,
      "lev": 10.0,
-     "liq": 488.7461552965,
-     "value": 115875.0,
+     "liq": 488.7440018641,
+     "value": 115965.0,
      "iso": false,
-     "margin": 11587.5
+     "margin": 11596.5
     }
    }
   },
   "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": {
-   "equity": 156262.77518166,
+   "equity": 156202.96962466,
    "positions": {
     "HYPE": {
      "szi": 12331.17,
      "entry": 65.298,
      "lev": 10.0,
-     "liq": 58.1395427422,
-     "value": 837335.76768,
+     "liq": 58.1404374264,
+     "value": 837286.443,
      "iso": true,
-     "margin": 156253.611667
+     "margin": 156193.80611
     }
    }
   },
   "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": {
-   "equity": 1768218.9328696001,
+   "equity": 1766884.0572046,
    "positions": {
     "BTC": {
      "szi": 110.46743,
      "entry": 46839.6,
      "lev": 20.0,
-     "liq": 32943.7915625138,
-     "value": 5189428.45911,
+     "liq": 32952.3380082737,
+     "value": 5189649.39397,
      "iso": false,
-     "margin": 259471.422955
+     "margin": 259482.469698
     },
     "xyz:NBIS": {
      "szi": 1968.89,
      "entry": 102.0243,
      "lev": 10.0,
-     "liq": 69.9864244647,
-     "value": 188466.08858,
+     "liq": 69.9870549909,
+     "value": 188617.69311,
      "iso": true,
-     "margin": 57560.295879
+     "margin": 57710.721044
     },
     "xyz:NET": {
      "szi": -513.45,
      "entry": 389.6703,
      "lev": 10.0,
-     "liq": 408.4565091069,
-     "value": 202874.364,
+     "liq": 408.4576296983,
+     "value": 202915.44,
      "iso": true,
-     "margin": 17333.730331
+     "margin": 17293.258467
     },
     "xyz:ANT": {
      "szi": -6762.08,
      "entry": 135.2348,
      "lev": 10.0,
-     "liq": 370.1049497957,
-     "value": 1044741.36,
+     "liq": 370.1243707929,
+     "value": 1045552.8096,
      "iso": false,
-     "margin": 104474.136
+     "margin": 104555.28096
     }
    }
   },
   "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": {
-   "equity": 99873.501361,
+   "equity": 99891.549049,
    "positions": {
     "ETH": {
      "szi": -14.6648,
      "entry": 1363.8,
      "lev": 25.0,
-     "liq": 7560.794985204,
-     "value": 22245.03512,
+     "liq": 7561.6192217913,
+     "value": 22244.595176,
      "iso": false,
-     "margin": 889.801404
+     "margin": 889.783807
     },
     "NEAR": {
      "szi": 3043.5,
      "entry": 3.28675,
      "lev": 10.0,
      "liq": null,
-     "value": 6695.0913,
+     "value": 6701.1783,
      "iso": false,
-     "margin": 669.50913
+     "margin": 670.11783
     },
     "HYPE": {
      "szi": 696.52,
      "entry": 73.8553,
      "lev": 10.0,
      "liq": null,
-     "value": 47296.49408,
+     "value": 47293.708,
      "iso": false,
-     "margin": 4729.649408
+     "margin": 4729.3708
     },
     "ZEC": {
      "szi": 54.25,
      "entry": 828.793,
      "lev": 10.0,
      "liq": null,
-     "value": 38880.70375,
+     "value": 38809.9075,
      "iso": false,
-     "margin": 3888.070375
+     "margin": 3880.99075
     },
     "LIT": {
      "szi": 19230.0,
      "entry": 3.53804,
      "lev": 5.0,
      "liq": null,
-     "value": 43798.248,
+     "value": 43884.783,
      "iso": false,
-     "margin": 8759.6496
+     "margin": 8776.9566
     }
    }
   },
   "0x782e432267376f377585fc78092d998f8442ab83": {
-   "equity": 180518.37171092,
+   "equity": 180525.94614692,
    "positions": {
     "ETH": {
      "szi": -75.0,
      "entry": 2520.92,
      "lev": 20.0,
-     "liq": 3799.6300822484,
-     "value": 113767.5,
+     "liq": 3799.6487060131,
+     "value": 113765.25,
      "iso": false,
-     "margin": 5688.375
+     "margin": 5688.2625
     }
    }
   },
   "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290": {
-   "equity": 196787.41803271003,
+   "equity": 196822.44608071,
    "positions": {
     "BTC": {
      "szi": 0.02,
      "entry": 46800.0,
      "lev": 20.0,
      "liq": null,
-     "value": 939.54,
+     "value": 939.58,
      "iso": false,
-     "margin": 46.977
+     "margin": 46.979
     },
     "ETH": {
      "szi": 0.7,
      "entry": 1506.28,
      "lev": 10.0,
      "liq": null,
-     "value": 1061.83,
+     "value": 1061.809,
      "iso": false,
-     "margin": 106.183
+     "margin": 106.1809
     },
     "ATOM": {
      "szi": 3500.0,
      "entry": 1.5091,
      "lev": 5.0,
      "liq": null,
-     "value": 3322.9,
+     "value": 3321.15,
      "iso": false,
-     "margin": 664.58
+     "margin": 664.23
     },
     "BNB": {
      "szi": 2.0,
      "entry": 450.0,
      "lev": 10.0,
      "liq": null,
-     "value": 906.28,
+     "value": 906.56,
      "iso": false,
-     "margin": 90.628
+     "margin": 90.656
     },
     "OP": {
      "szi": 40000.0,
@@ -1969,36 +1969,36 @@
      "entry": 87.388,
      "lev": 10.0,
      "liq": null,
-     "value": 458.85,
+     "value": 458.855,
      "iso": false,
-     "margin": 45.885
+     "margin": 45.8855
     },
     "COMP": {
      "szi": -110.0,
      "entry": 11.6347,
      "lev": 5.0,
-     "liq": 1475.3584723223,
-     "value": 1081.982,
+     "liq": 1475.5122125537,
+     "value": 1083.489,
      "iso": false,
-     "margin": 216.3964
+     "margin": 216.6978
     },
     "RUNE": {
      "szi": 500.0,
      "entry": 0.47107,
      "lev": 5.0,
      "liq": null,
-     "value": 230.025,
+     "value": 230.61,
      "iso": false,
-     "margin": 46.005
+     "margin": 46.122
     },
     "TRB": {
      "szi": 100.0,
      "entry": 11.3434,
      "lev": 3.0,
      "liq": null,
-     "value": 1185.25,
+     "value": 1184.3,
      "iso": false,
-     "margin": 395.083333
+     "margin": 394.766666
     },
     "BIGTIME": {
      "szi": 300000.0,
@@ -2013,343 +2013,343 @@
      "szi": -5000.0,
      "entry": 0.125984,
      "lev": 10.0,
-     "liq": 33.9038590383,
-     "value": 635.3,
+     "liq": 33.9071366322,
+     "value": 635.55,
      "iso": false,
-     "margin": 63.53
+     "margin": 63.555
     },
     "GAS": {
      "szi": 100.0,
      "entry": 1.0409,
      "lev": 3.0,
      "liq": null,
-     "value": 87.244,
+     "value": 87.177,
      "iso": false,
-     "margin": 29.081333
+     "margin": 29.059
     },
     "NEAR": {
      "szi": 30.0,
      "entry": 4.63,
      "lev": 10.0,
      "liq": null,
-     "value": 65.994,
+     "value": 66.054,
      "iso": false,
-     "margin": 6.5994
+     "margin": 6.6054
     },
     "MEME": {
      "szi": 4600000.0,
      "entry": 0.000383,
      "lev": 3.0,
      "liq": null,
-     "value": 1679.0,
+     "value": 1683.6,
      "iso": false,
-     "margin": 559.666666
+     "margin": 561.2
     },
     "CAKE": {
      "szi": 1300.0,
      "entry": 1.40976,
      "lev": 3.0,
      "liq": null,
-     "value": 1891.37,
+     "value": 1891.11,
      "iso": false,
-     "margin": 630.456666
+     "margin": 630.37
     },
     "ETHFI": {
      "szi": -8000.0,
      "entry": 0.5906,
      "lev": 5.0,
-     "liq": 20.5078912444,
-     "value": 2855.68,
+     "liq": 20.5099067976,
+     "value": 2856.4,
      "iso": false,
-     "margin": 571.136
+     "margin": 571.28
     },
     "MNT": {
      "szi": -1500.0,
      "entry": 0.2745,
      "lev": 5.0,
-     "liq": 107.6637433036,
-     "value": 288.165,
+     "liq": 107.6741329206,
+     "value": 288.345,
      "iso": false,
-     "margin": 57.633
+     "margin": 57.669
     },
     "TNSR": {
      "szi": 12500.0,
      "entry": 0.05729,
      "lev": 3.0,
      "liq": null,
-     "value": 170.625,
+     "value": 170.75,
      "iso": false,
-     "margin": 56.875
+     "margin": 56.916666
     },
     "SAGA": {
      "szi": -60000.0,
      "entry": 0.017,
      "lev": 3.0,
-     "liq": 2.5455199279,
-     "value": 735.6,
+     "liq": 2.5457719974,
+     "value": 736.2,
      "iso": false,
-     "margin": 245.2
+     "margin": 245.4
     },
     "MERL": {
      "szi": 90000.0,
      "entry": 0.02617,
      "lev": 3.0,
      "liq": null,
-     "value": 2328.75,
+     "value": 2328.66,
      "iso": false,
-     "margin": 776.25
+     "margin": 776.22
     },
     "GOAT": {
      "szi": -328000.0,
      "entry": 0.015107,
      "lev": 3.0,
-     "liq": 0.4730852063,
-     "value": 3176.352,
+     "liq": 0.4731414873,
+     "value": 3180.288,
      "iso": false,
-     "margin": 1058.784
+     "margin": 1060.096
     },
     "GRASS": {
      "szi": -15000.0,
      "entry": 0.45661,
      "lev": 3.0,
-     "liq": 10.4419297115,
-     "value": 4633.35,
+     "liq": 10.4432879897,
+     "value": 4639.2,
      "iso": false,
-     "margin": 1544.45
+     "margin": 1546.4
     },
     "PURR": {
      "szi": -54000.0,
      "entry": 0.082092,
      "lev": 3.0,
-     "liq": 2.8865442532,
-     "value": 3877.794,
+     "liq": 2.8867472193,
+     "value": 3874.23,
      "iso": false,
-     "margin": 1292.598
+     "margin": 1291.41
     },
     "BIO": {
      "szi": -108000.0,
      "entry": 0.029048,
      "lev": 3.0,
-     "liq": 1.4204846266,
-     "value": 1416.744,
+     "liq": 1.4206061097,
+     "value": 1415.34,
      "iso": false,
-     "margin": 472.248
+     "margin": 471.78
     },
     "MELANIA": {
      "szi": 2000.0,
      "entry": 0.14051,
      "lev": 3.0,
      "liq": null,
-     "value": 84.1,
+     "value": 84.06,
      "iso": false,
-     "margin": 28.033333
+     "margin": 28.02
     },
     "NIL": {
      "szi": 3000.0,
      "entry": 0.032043,
      "lev": 3.0,
      "liq": null,
-     "value": 102.465,
+     "value": 102.6,
      "iso": false,
-     "margin": 34.155
+     "margin": 34.2
     },
     "INIT": {
      "szi": 4000.0,
      "entry": 0.179841,
      "lev": 3.0,
      "liq": null,
-     "value": 813.14,
+     "value": 818.456,
      "iso": false,
-     "margin": 271.046666
+     "margin": 272.818666
     },
     "SYRUP": {
      "szi": -25000.0,
      "entry": 0.229437,
      "lev": 3.0,
-     "liq": 6.1454708269,
-     "value": 1641.175,
+     "liq": 6.1460717938,
+     "value": 1641.675,
      "iso": false,
-     "margin": 547.058333
+     "margin": 547.225
     },
     "WLFI": {
      "szi": -208000.0,
      "entry": 0.007011,
      "lev": 3.0,
-     "liq": 0.0084573796,
-     "value": 1375.92,
+     "liq": 0.0084565948,
+     "value": 1375.296,
      "iso": true,
-     "margin": 559.128448
+     "margin": 559.572895
     },
     "AVNT": {
      "szi": -36000.0,
      "entry": 0.055591,
      "lev": 5.0,
-     "liq": 4.529749721,
-     "value": 1863.54,
+     "liq": 4.5301916217,
+     "value": 1864.044,
      "iso": false,
-     "margin": 372.708
+     "margin": 372.8088
     },
     "STBL": {
      "szi": -359981.0,
      "entry": 0.042732,
      "lev": 3.0,
-     "liq": 0.4360572725,
-     "value": 4976.737325,
+     "liq": 0.4360946195,
+     "value": 4975.657382,
      "iso": false,
-     "margin": 1658.912441
+     "margin": 1658.55246
     },
     "2Z": {
      "szi": 6000.0,
      "entry": 0.028463,
      "lev": 3.0,
      "liq": null,
-     "value": 79.17,
+     "value": 79.152,
      "iso": false,
-     "margin": 26.39
+     "margin": 26.384
     },
     "MON": {
      "szi": -152000.0,
      "entry": 0.02738,
      "lev": 3.0,
-     "liq": 1.0689283287,
-     "value": 1269.656,
+     "liq": 1.0690496736,
+     "value": 1272.696,
      "iso": false,
-     "margin": 423.218666
+     "margin": 424.232
     },
     "MEGA": {
      "szi": -130000.0,
      "entry": 0.043021,
      "lev": 3.0,
-     "liq": 1.2077648898,
-     "value": 5013.84,
+     "liq": 1.2078376142,
+     "value": 5008.77,
      "iso": false,
-     "margin": 1671.28
+     "margin": 1669.59
     },
     "CC": {
      "szi": -57800.0,
      "entry": 0.068156,
      "lev": 3.0,
-     "liq": 2.708301586,
-     "value": 4544.236,
+     "liq": 2.7085788693,
+     "value": 4545.7388,
      "iso": false,
-     "margin": 1514.745333
+     "margin": 1515.246266
     },
     "STABLE": {
      "szi": 110000.0,
      "entry": 0.016378,
      "lev": 3.0,
      "liq": null,
-     "value": 1321.87,
+     "value": 1322.86,
      "iso": false,
-     "margin": 440.623333
+     "margin": 440.953333
     },
     "FOGO": {
      "szi": 500000.0,
      "entry": 0.006331,
      "lev": 3.0,
      "liq": null,
-     "value": 640.0,
+     "value": 642.5,
      "iso": false,
-     "margin": 213.333333
+     "margin": 214.166666
     },
     "CHIP": {
      "szi": 60000.0,
      "entry": 0.019511,
      "lev": 3.0,
      "liq": null,
-     "value": 1053.36,
+     "value": 1053.24,
      "iso": false,
-     "margin": 351.12
+     "margin": 351.08
     },
     "GRAM": {
      "szi": 2200.0,
      "entry": 0.915779,
      "lev": 5.0,
      "liq": null,
-     "value": 1590.9322,
+     "value": 1592.25,
      "iso": false,
-     "margin": 318.18644
+     "margin": 318.45
     },
     "CASHCAT": {
      "szi": -89000.0,
      "entry": 0.049558,
      "lev": 3.0,
-     "liq": 1.7540576817,
-     "value": 4115.538,
+     "liq": 1.7542138747,
+     "value": 4114.915,
      "iso": false,
-     "margin": 1371.846
+     "margin": 1371.638333
     },
     "PONS": {
      "szi": -20000.0,
      "entry": 0.426523,
      "lev": 3.0,
-     "liq": 7.7352597836,
-     "value": 2709.6,
+     "liq": 7.7358259922,
+     "value": 2706.4,
      "iso": false,
-     "margin": 903.2
+     "margin": 902.133333
     },
     "xyz:SNDK": {
      "szi": -20.0,
      "entry": 88.2,
      "lev": 10.0,
-     "liq": 8531.4997595714,
-     "value": 1746.0,
+     "liq": 8532.2726580476,
+     "value": 1745.32,
      "iso": false,
-     "margin": 174.6
+     "margin": 174.532
     },
     "xyz:CRCL": {
      "szi": 83.0,
      "entry": 45.241,
      "lev": 10.0,
      "liq": null,
-     "value": 3885.562,
+     "value": 3889.463,
      "iso": false,
-     "margin": 388.5562
+     "margin": 388.9463
     },
     "xyz:NATGAS": {
      "szi": 30.0,
      "entry": 3.4962,
      "lev": 10.0,
      "liq": null,
-     "value": 95.337,
+     "value": 95.55,
      "iso": true,
-     "margin": 202.898109
+     "margin": 203.110513
     },
     "xyz:EWT": {
      "szi": -15.0,
      "entry": 73.2736,
      "lev": 10.0,
-     "liq": 272.8004469593,
-     "value": 1122.51,
+     "liq": 272.805112,
+     "value": 1122.675,
      "iso": true,
-     "margin": 3071.796872
+     "margin": 3071.703597
     },
     "xyz:ZHIPU": {
      "szi": 60.0,
      "entry": 58.588,
      "lev": 10.0,
-     "liq": 2.8958626316,
-     "value": 3610.5,
+     "liq": 2.9022016667,
+     "value": 3612.96,
      "iso": true,
-     "margin": 3445.43583
+     "margin": 3447.534505
     },
     "xyz:GIGADEV": {
      "szi": 39.0,
      "entry": 32.1776,
      "lev": 10.0,
-     "liq": 3.3344619703,
-     "value": 1224.717,
+     "liq": 3.3426022672,
+     "value": 1224.756,
      "iso": true,
-     "margin": 1101.175184
+     "margin": 1100.912586
     },
     "xyz:KORU": {
      "szi": 300.0,
      "entry": 6.66781,
      "lev": 10.0,
-     "liq": 1.0170879649,
-     "value": 2033.22,
+     "liq": 1.0161649158,
+     "value": 2032.71,
      "iso": true,
-     "margin": 1743.34993
+     "margin": 1743.102999
     }
    }
   },
@@ -2358,71 +2358,71 @@
    "positions": {}
   },
   "0xa080a84c8eeb300316732bea69318bc2c3f258e3": {
-   "equity": 116689.58068926,
+   "equity": 116689.60912334,
    "positions": {}
   },
   "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352": {
-   "equity": 1691174.3858499997,
+   "equity": 1690542.0867770002,
    "positions": {
     "BTC": {
      "szi": -32.80026,
      "entry": 47746.6,
      "lev": 6.0,
-     "liq": 91372.2647888677,
-     "value": 1540857.81402,
+     "liq": 91364.2154806466,
+     "value": 1540923.41454,
      "iso": false,
-     "margin": 256809.63567
+     "margin": 256820.56909
     },
     "ENA": {
      "szi": -490000.0,
      "entry": 0.09,
      "lev": 2.0,
-     "liq": 2.9913529265,
-     "value": 61593.0,
+     "liq": 2.9907632576,
+     "value": 61621.91,
      "iso": false,
-     "margin": 30796.5
+     "margin": 30810.955
     },
     "GRASS": {
      "szi": 504457.5,
      "entry": 0.37544,
      "lev": 3.0,
      "liq": null,
-     "value": 155821.877175,
+     "value": 156018.6156,
      "iso": false,
-     "margin": 51940.625725
+     "margin": 52006.2052
     },
     "ZEC": {
      "szi": 280.0,
      "entry": 675.0,
      "lev": 2.0,
      "liq": null,
-     "value": 200674.6,
+     "value": 200309.2,
      "iso": false,
-     "margin": 100337.3
+     "margin": 100154.6
     },
     "LIT": {
      "szi": -21000.0,
      "entry": 2.05,
      "lev": 1.0,
-     "liq": 66.1035060906,
-     "value": 47829.6,
+     "liq": 66.0935584641,
+     "value": 47924.1,
      "iso": false,
-     "margin": 47829.6
+     "margin": 47924.1
     },
     "xyz:HOOD": {
      "szi": 1500.0,
      "entry": 88.66,
      "lev": 1.0,
      "liq": null,
-     "value": 113842.5,
+     "value": 113827.5,
      "iso": true,
-     "margin": 132507.614327
+     "margin": 132491.391184
     },
     "xyz:GOOGL": {
      "szi": -850.0,
      "entry": 290.75,
      "lev": 8.0,
-     "liq": 1982.356448427,
+     "liq": 1981.9733894072,
      "value": 246585.0,
      "iso": false,
      "margin": 30823.125
@@ -2431,146 +2431,146 @@
      "szi": -120.0,
      "entry": 7490.75,
      "lev": 11.0,
-     "liq": 19552.4385370627,
-     "value": 886512.0,
+     "liq": 19549.4849052888,
+     "value": 886488.0,
      "iso": false,
-     "margin": 80592.0
+     "margin": 80589.818181
     }
    }
   },
   "0xed48b856556a69c7c40229c9c4c829b909257c9b": {
-   "equity": 481439.68310309004,
+   "equity": 476103.95436608995,
    "positions": {
     "xyz:XYZ100": {
      "szi": -294.7721,
      "entry": 27290.17,
      "lev": 20.0,
-     "liq": 29468.1964671957,
-     "value": 8223846.8179,
+     "liq": 29468.3680081785,
+     "value": 8226499.7668,
      "iso": false,
-     "margin": 411192.340895
+     "margin": 411324.98834
     }
    }
   },
   "0x643430283b19fa5bd70a1138b495c2b43523cdd5": {
-   "equity": 610127.17543847,
+   "equity": 609830.75387747,
    "positions": {
     "DYDX": {
      "szi": -500000.0,
      "entry": 0.11642,
      "lev": 5.0,
-     "liq": 1.0865827061,
-     "value": 26800.0,
+     "liq": 1.0863061289,
+     "value": 26790.0,
      "iso": false,
-     "margin": 5360.0
+     "margin": 5358.0
     },
     "GMX": {
      "szi": 1500.0,
      "entry": 6.8289,
      "lev": 3.0,
      "liq": null,
-     "value": 10159.8,
+     "value": 10165.5,
      "iso": false,
-     "margin": 3386.6
+     "margin": 3388.5
     },
     "ZRO": {
      "szi": -50000.0,
      "entry": 1.12106,
      "lev": 5.0,
-     "liq": 10.942007061,
-     "value": 30609.0,
+     "liq": 10.9409012893,
+     "value": 30682.0,
      "iso": false,
-     "margin": 6121.8
+     "margin": 6136.4
     },
     "TAO": {
      "szi": -300.0,
      "entry": 278.041,
      "lev": 5.0,
-     "liq": 1890.017843503,
-     "value": 50514.0,
+     "liq": 1889.2102148758,
+     "value": 50400.0,
      "iso": false,
-     "margin": 10102.8
+     "margin": 10080.0
     },
     "HYPE": {
      "szi": -1300.0,
      "entry": 83.3645,
      "lev": 3.0,
-     "liq": 484.1241379897,
-     "value": 88275.2,
+     "liq": 484.0167552447,
+     "value": 88270.0,
      "iso": false,
-     "margin": 29425.066666
+     "margin": 29423.333333
     },
     "XPL": {
      "szi": -500000.0,
      "entry": 0.102909,
      "lev": 3.0,
-     "liq": 1.0579457061,
-     "value": 12481.5,
+     "liq": 1.0576951289,
+     "value": 12484.5,
      "iso": false,
-     "margin": 4160.5
+     "margin": 4161.5
     },
     "LIT": {
      "szi": -25000.0,
      "entry": 3.386013,
      "lev": 3.0,
-     "liq": 22.937254122,
-     "value": 56940.0,
+     "liq": 22.9366225785,
+     "value": 57052.5,
      "iso": false,
-     "margin": 18980.0
+     "margin": 19017.5
     },
     "XMR": {
      "szi": -50.0,
      "entry": 601.083,
      "lev": 5.0,
-     "liq": 10699.9370610182,
-     "value": 18505.5,
+     "liq": 10699.3412892545,
+     "value": 18604.0,
      "iso": false,
-     "margin": 3701.1
+     "margin": 3720.8
     },
     "xyz:META": {
      "szi": -100.0,
      "entry": 671.426,
      "lev": 20.0,
-     "liq": 6273.4340327415,
-     "value": 73060.0,
+     "liq": 6272.047277161,
+     "value": 73059.0,
      "iso": false,
-     "margin": 3653.0
+     "margin": 3652.95
     },
     "xyz:AAPL": {
      "szi": 250.0,
      "entry": 319.028,
      "lev": 20.0,
      "liq": null,
-     "value": 85680.0,
+     "value": 85712.5,
      "iso": false,
-     "margin": 4284.0
+     "margin": 4285.625
     },
     "xyz:SKHX": {
      "szi": 30.0,
      "entry": 1072.005,
      "lev": 10.0,
      "liq": null,
-     "value": 26954.4,
+     "value": 26949.3,
      "iso": false,
-     "margin": 2695.44
+     "margin": 2694.93
     },
     "xyz:DRAM": {
      "szi": -500.0,
      "entry": 57.56497,
      "lev": 20.0,
-     "liq": 1149.5008065483,
-     "value": 20467.0,
+     "liq": 1149.2084554322,
+     "value": 20458.5,
      "iso": false,
-     "margin": 1023.35
+     "margin": 1022.925
     },
     "xyz:SKHY": {
      "szi": 350.0,
      "entry": 120.7163,
      "lev": 10.0,
      "liq": null,
-     "value": 44625.0,
+     "value": 44614.5,
      "iso": false,
-     "margin": 4462.5
+     "margin": 4461.45
     }
    }
   },
@@ -2579,102 +2579,102 @@
    "positions": {}
   },
   "0x3f94463f2921e15350550c5664028711d40d5846": {
-   "equity": 357380.74829666,
+   "equity": 356995.3467646599,
    "positions": {
     "xyz:ANT": {
      "szi": -1454.8,
      "entry": 124.2057,
      "lev": 10.0,
-     "liq": 353.1481584718,
-     "value": 224766.6,
+     "liq": 353.1460050388,
+     "value": 224941.176,
      "iso": false,
-     "margin": 22476.66
+     "margin": 22494.1176
     },
     "xyz:PANW": {
      "szi": -158.74,
      "entry": 440.4373,
      "lev": 10.0,
-     "liq": 730.1720748034,
-     "value": 78881.0808,
+     "liq": 730.1750331359,
+     "value": 78893.78,
      "iso": true,
-     "margin": 42821.810112
+     "margin": 42809.603998
     },
     "xyz:RBLX": {
      "szi": 14.4,
      "entry": 69.64683,
      "lev": 10.0,
-     "liq": 28.9179976608,
+     "liq": 28.9185026316,
      "value": 1105.344,
      "iso": true,
-     "margin": 709.745792
+     "margin": 709.738884
     }
    }
   },
   "0x24555b39d91e53c4c7811219ece75b15fd9eabc3": {
-   "equity": 132762.70764639002,
+   "equity": 133102.60575032997,
    "positions": {
     "BTC": {
      "szi": 4.49915,
      "entry": 50581.8,
      "lev": 20.0,
-     "liq": 24716.0459679515,
-     "value": 211356.56955,
+     "liq": 24681.2104634673,
+     "value": 211365.56785,
      "iso": false,
-     "margin": 10567.828477
+     "margin": 10568.278392
     },
     "RUNE": {
      "szi": 16555.9,
      "entry": 0.5921,
      "lev": 5.0,
      "liq": null,
-     "value": 7616.541795,
+     "value": 7635.912198,
      "iso": false,
-     "margin": 1523.308359
+     "margin": 1527.182439
     },
     "HYPE": {
      "szi": -1199.58,
      "entry": 74.9696,
      "lev": 10.0,
-     "liq": 146.4262678668,
-     "value": 81456.28032,
+     "liq": 146.552199735,
+     "value": 81451.482,
      "iso": false,
-     "margin": 8145.628032
+     "margin": 8145.1482
     },
     "VVV": {
      "szi": 63.54,
      "entry": 23.7037,
      "lev": 3.0,
      "liq": null,
-     "value": 2033.5977,
+     "value": 2028.32388,
      "iso": false,
-     "margin": 677.8659
+     "margin": 676.10796
     },
     "ZEC": {
      "szi": 9.96,
      "entry": 802.8886,
      "lev": 10.0,
      "liq": null,
-     "value": 7138.2822,
+     "value": 7125.2844,
      "iso": false,
-     "margin": 713.82822
+     "margin": 712.52844
     },
     "STABLE": {
      "szi": 193835.0,
      "entry": 0.041717,
      "lev": 3.0,
      "liq": null,
-     "value": 2329.315195,
+     "value": 2331.05971,
      "iso": false,
-     "margin": 776.438398
+     "margin": 777.019903
     },
     "XMR": {
      "szi": 106.873,
      "entry": 454.875,
      "lev": 5.0,
      "liq": null,
-     "value": 39554.76603,
+     "value": 39765.30584,
      "iso": false,
-     "margin": 7910.953206
+     "margin": 7953.061168
     },
     "xyz:TSLA": {
      "szi": 101.35,
@@ -2690,9 +2690,9 @@
      "entry": 119.51,
      "lev": 10.0,
      "liq": null,
-     "value": 5887.71716,
+     "value": 5893.99226,
      "iso": false,
-     "margin": 588.771716
+     "margin": 589.399226
     },
     "xyz:GOLD": {
      "szi": 10.5355,
@@ -2708,86 +2708,86 @@
      "entry": 56.3117,
      "lev": 10.0,
      "liq": null,
-     "value": 20139.46788,
+     "value": 20126.6163,
      "iso": false,
-     "margin": 2013.946788
+     "margin": 2012.66163
     },
     "xyz:SILVER": {
      "szi": 703.84,
      "entry": 40.0196,
      "lev": 20.0,
      "liq": null,
-     "value": 29603.5104,
+     "value": 29601.39888,
      "iso": false,
-     "margin": 1480.17552
+     "margin": 1480.069944
     },
     "xyz:SP500": {
      "szi": 3.111,
      "entry": 6898.452,
      "lev": 20.0,
      "liq": null,
-     "value": 22982.8236,
+     "value": 22982.2014,
      "iso": false,
-     "margin": 1149.14118
+     "margin": 1149.11007
     },
     "xyz:NBIS": {
      "szi": 103.04,
      "entry": 114.0383,
      "lev": 10.0,
-     "liq": 58.3496111474,
-     "value": 9863.19488,
+     "liq": 58.3502416639,
+     "value": 9871.12896,
      "iso": true,
-     "margin": 4151.468144
+     "margin": 4159.340504
     },
     "xyz:BOT": {
      "szi": 455.54,
      "entry": 19.9072,
      "lev": 10.0,
-     "liq": 13.5550953108,
-     "value": 10629.57036,
+     "liq": 13.5530086791,
+     "value": 10635.03684,
      "iso": true,
-     "margin": 4763.426648
+     "margin": 4769.796145
     },
     "xyz:MRNA": {
      "szi": 41.37,
      "entry": 241.6,
      "lev": 10.0,
-     "liq": 152.55840716,
-     "value": 10371.8727,
+     "liq": 152.5600571479,
+     "value": 10372.2864,
      "iso": true,
-     "margin": 4376.098461
+     "margin": 4376.447314
     },
     "xyz:ANT": {
      "szi": -250.96,
      "entry": 123.4432,
      "lev": 10.0,
-     "liq": 529.8336870114,
-     "value": 38773.32,
+     "liq": 530.5747568119,
+     "value": 38803.4352,
      "iso": false,
-     "margin": 3877.332
+     "margin": 3880.34352
     }
    }
   },
   "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379": {
-   "equity": 91980.79203465,
+   "equity": 91942.22308265,
    "positions": {
     "BTC": {
      "szi": 0.37633,
      "entry": 53095.0,
      "lev": 10.0,
      "liq": null,
-     "value": 17678.85441,
+     "value": 17679.60707,
      "iso": false,
-     "margin": 1767.885441
+     "margin": 1767.960707
     },
     "xyz:NVDA": {
      "szi": 128.46,
      "entry": 155.42,
      "lev": 10.0,
      "liq": null,
-     "value": 18079.4604,
+     "value": 18098.7294,
      "iso": false,
-     "margin": 1807.94604
+     "margin": 1809.87294
     },
     "xyz:GOOGL": {
      "szi": 35.006,
@@ -2802,115 +2802,115 @@
      "szi": 325.541,
      "entry": 92.153,
      "lev": 2.0,
-     "liq": 32.8226335918,
-     "value": 28419.7293,
+     "liq": 32.8232083597,
+     "value": 28408.660906,
      "iso": true,
-     "margin": 18268.871986
+     "margin": 18257.625837
     },
     "xyz:SPCX": {
      "szi": -291.46,
      "entry": 137.2906,
      "lev": 5.0,
-     "liq": 199.2151748422,
-     "value": 45316.2008,
+     "liq": 199.216122706,
+     "value": 45310.3716,
      "iso": true,
-     "margin": 14198.635431
+     "margin": 14204.747802
     },
     "xyz:QNT": {
      "szi": -412.03,
      "entry": 48.54,
      "lev": 10.0,
-     "liq": 105.6759070132,
-     "value": 25898.96971,
+     "liq": 105.6726013455,
+     "value": 25912.97873,
      "iso": true,
-     "margin": 19819.756455
+     "margin": 19804.317299
     },
     "xyz:ANT": {
      "szi": -214.5,
      "entry": 93.2358,
      "lev": 10.0,
-     "liq": 335.0153162438,
-     "value": 33140.25,
+     "liq": 335.0976292241,
+     "value": 33165.99,
      "iso": false,
-     "margin": 3314.025
+     "margin": 3316.599
     }
    }
   },
   "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b": {
-   "equity": 427930.67638454,
+   "equity": 427930.76351212,
    "positions": {}
   },
   "0xee11995548560853b96283a5cad964e4f4282b0a": {
-   "equity": 97537.70920422999,
+   "equity": 97432.61696223001,
    "positions": {
     "BTC": {
      "szi": -0.23941,
      "entry": 48468.0,
      "lev": 6.0,
-     "liq": 392624.4907743883,
-     "value": 11246.76357,
+     "liq": 392401.2723294559,
+     "value": 11247.24239,
      "iso": false,
-     "margin": 1874.460595
+     "margin": 1874.540398
     },
     "ETH": {
      "szi": -16.9424,
      "entry": 1755.21,
      "lev": 2.0,
-     "liq": 6365.2685373186,
-     "value": 25699.92656,
+     "liq": 6362.0794169495,
+     "value": 25699.418288,
      "iso": false,
-     "margin": 12849.96328
+     "margin": 12849.709144
     },
     "SOL": {
      "szi": -139.47,
      "entry": 71.296,
      "lev": 4.0,
-     "liq": 644.874360721,
-     "value": 8198.32554,
+     "liq": 644.539472197,
+     "value": 8204.88063,
      "iso": false,
-     "margin": 2049.581385
+     "margin": 2051.220157
     },
     "AVAX": {
      "szi": 2526.64,
      "entry": 5.9561,
      "lev": 10.0,
      "liq": null,
-     "value": 14684.579016,
+     "value": 14671.945816,
      "iso": false,
-     "margin": 1468.457901
+     "margin": 1467.194581
     },
     "kPEPE": {
      "szi": 3951526.0,
      "entry": 0.003799,
      "lev": 10.0,
      "liq": null,
-     "value": 15308.211724,
+     "value": 15327.969354,
      "iso": false,
-     "margin": 1530.821172
+     "margin": 1532.796935
     },
     "XRP": {
      "szi": 18982.0,
      "entry": 0.79076,
      "lev": 20.0,
      "liq": null,
-     "value": 14647.27048,
+     "value": 14647.65012,
      "iso": false,
-     "margin": 732.363524
+     "margin": 732.382506
     },
     "WLD": {
      "szi": 60299.0,
      "entry": 0.24888,
      "lev": 10.0,
      "liq": null,
-     "value": 15454.03071,
+     "value": 15440.16194,
      "iso": false,
-     "margin": 1545.403071
+     "margin": 1544.016194
     },
     "BLUR": {
      "szi": -5176276.0,
      "entry": 0.003407,
      "lev": 3.0,
-     "liq": 0.0167481541,
+     "liq": 0.0167391139,
      "value": 14876.617224,
      "iso": false,
      "margin": 4958.872408
@@ -2919,83 +2919,83 @@
      "szi": -182574.0,
      "entry": 0.054772,
      "lev": 4.0,
-     "liq": 0.4586590158,
-     "value": 7570.248336,
+     "liq": 0.4583551781,
+     "value": 7564.405968,
      "iso": false,
-     "margin": 1892.562084
+     "margin": 1891.101492
     },
     "CAKE": {
      "szi": 10661.0,
      "entry": 1.4096,
      "lev": 3.0,
      "liq": null,
-     "value": 15510.6889,
+     "value": 15508.5567,
      "iso": false,
-     "margin": 5170.229633
+     "margin": 5169.5189
     },
     "TAO": {
      "szi": 98.028,
      "entry": 157.66,
      "lev": 3.0,
      "liq": null,
-     "value": 16505.95464,
+     "value": 16468.704,
      "iso": false,
-     "margin": 5501.98488
+     "margin": 5489.568
     },
     "XLM": {
      "szi": -134943.0,
      "entry": 0.11099,
      "lev": 5.0,
-     "liq": 0.6792028639,
-     "value": 15484.70925,
+     "liq": 0.6789250753,
+     "value": 15496.85412,
      "iso": false,
-     "margin": 3096.94185
+     "margin": 3099.370824
     }
    }
   },
   "0xadcd5c5880c030364ba88b31b08af06157ff073f": {
-   "equity": 539900.7293420599,
+   "equity": 539820.5470110599,
    "positions": {
     "HYPE": {
      "szi": 16532.61,
      "entry": 69.1845,
      "lev": 2.0,
-     "liq": 37.102609937,
-     "value": 1122630.34944,
+     "liq": 37.1035046212,
+     "value": 1122564.219,
      "iso": true,
-     "margin": 539897.518373
+     "margin": 539817.336042
     }
    }
   },
   "0x05524403df1a47515113200210a2a7f8d84144b0": {
-   "equity": 40850.791632090004,
+   "equity": 40852.61737868,
    "positions": {}
   },
   "0x5be9286d3c06d92625310e7e8e5f685fdf28a157": {
-   "equity": 56629.748974,
+   "equity": 56669.039668,
    "positions": {
     "VVV": {
      "szi": -163.42,
      "entry": 31.2749,
      "lev": 3.0,
-     "liq": 320.7868598371,
-     "value": 5230.2571,
+     "liq": 320.9284817718,
+     "value": 5216.69324,
      "iso": false,
-     "margin": 1743.419033
+     "margin": 1738.897746
     },
     "ZEC": {
      "szi": -19.53,
      "entry": 721.6838,
      "lev": 10.0,
-     "liq": 3401.6088951308,
-     "value": 13997.05335,
+     "liq": 3402.3922900056,
+     "value": 13971.5667,
      "iso": false,
-     "margin": 1399.705335
+     "margin": 1397.15667
     }
    }
   },
   "0x870f718a84843abc3e22412a9b4dc2924466d448": {
-   "equity": 566563.32122675,
+   "equity": 566536.95016131,
    "positions": {}
   },
   "0x353bd2e5da5f01707dfad0dd86907561ac66cc38": {
@@ -3003,75 +3003,75 @@
    "positions": {}
   },
   "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": {
-   "equity": 23680538.515622076,
+   "equity": 23615320.713362068,
    "positions": {
     "AAVE": {
      "szi": -88498.03,
      "entry": 93.1121,
      "lev": 10.0,
-     "liq": 334.3274143386,
-     "value": 8121464.2131,
+     "liq": 333.9933958278,
+     "value": 8121552.71113,
      "iso": false,
-     "margin": 812146.42131
+     "margin": 812155.271113
     },
     "XMR": {
      "szi": -14920.251,
      "entry": 342.534,
      "lev": 5.0,
-     "liq": 1772.6279526803,
-     "value": 5522134.09761,
+     "liq": 1772.6110923002,
+     "value": 5551526.99208,
      "iso": false,
-     "margin": 1104426.819522
+     "margin": 1110305.398416
     },
     "xyz:GOOGL": {
      "szi": 20024.377,
      "entry": 275.693,
      "lev": 20.0,
      "liq": null,
-     "value": 5809071.7677,
+     "value": 5808871.52393,
      "iso": false,
-     "margin": 290453.588385
+     "margin": 290443.576196
     }
    }
   },
   "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
-   "equity": 599439.5307019999,
+   "equity": 599372.901025,
    "positions": {
     "SUI": {
      "szi": -53358.0,
      "entry": 0.58643,
      "lev": 10.0,
-     "liq": 11.1907258321,
-     "value": 30384.7131,
+     "liq": 11.19018385,
+     "value": 30387.381,
      "iso": false,
-     "margin": 3038.47131
+     "margin": 3038.7381
     },
     "XRP": {
      "szi": -34601.0,
      "entry": 0.791677,
      "lev": 20.0,
-     "liq": 17.550135409,
-     "value": 26699.51564,
+     "liq": 17.5492202512,
+     "value": 26700.20766,
      "iso": false,
-     "margin": 1334.975782
+     "margin": 1335.010383
     },
     "ADA": {
      "szi": -258533.0,
      "entry": 0.129401,
      "lev": 10.0,
-     "liq": 2.3191594064,
-     "value": 32849.20298,
+     "liq": 2.3190872287,
+     "value": 32862.12963,
      "iso": false,
-     "margin": 3284.920298
+     "margin": 3286.212963
     },
     "xyz:XYZ100": {
      "szi": -1.5745,
      "entry": 27106.76,
      "lev": 20.0,
-     "liq": 399643.2670670366,
-     "value": 43926.9755,
+     "liq": 399632.5477159026,
+     "value": 43942.7205,
      "iso": false,
-     "margin": 2196.348775
+     "margin": 2197.136025
     }
    }
   },
@@ -3084,16 +3084,16 @@
    "positions": {}
   },
   "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa": {
-   "equity": 105545.04319858001,
+   "equity": 105539.54304436,
    "positions": {
     "BTC": {
      "szi": -2.88,
      "entry": 70410.3,
      "lev": 20.0,
-     "liq": 90332.5750099451,
-     "value": 135293.76,
+     "liq": 90334.8057321674,
+     "value": 135299.52,
      "iso": false,
-     "margin": 6764.688
+     "margin": 6764.976
     }
    }
   },
@@ -3106,71 +3106,71 @@
    "positions": {}
   },
   "0xf83858e57d9f804f5ca1603bce82558119aeac7b": {
-   "equity": 220593.93024239,
+   "equity": 220587.24445638998,
    "positions": {
     "BTC": {
      "szi": 1.0,
      "entry": 45578.4,
      "lev": 40.0,
      "liq": null,
-     "value": 46977.0,
+     "value": 46979.0,
      "iso": false,
-     "margin": 1174.425
+     "margin": 1174.475
     },
     "HYPE": {
      "szi": -1400.0,
      "entry": 65.0254,
      "lev": 10.0,
-     "liq": 207.076171515,
-     "value": 95065.6,
+     "liq": 207.0516400041,
+     "value": 95060.0,
      "iso": false,
-     "margin": 9506.56
+     "margin": 9506.0
     },
     "ZEC": {
      "szi": 24.08,
      "entry": 639.5367,
      "lev": 10.0,
      "liq": null,
-     "value": 17258.0156,
+     "value": 17226.5912,
      "iso": false,
-     "margin": 1725.80156
+     "margin": 1722.65912
     },
     "XTEN": {
      "szi": 126376.0,
      "entry": 0.13905,
      "lev": 3.0,
-     "liq": 0.0901082753,
-     "value": 21126.528672,
+     "liq": 0.0901107638,
+     "value": 21180.6176,
      "iso": true,
-     "margin": 11636.925843
+     "margin": 11690.752699
     },
     "xyz:ANT": {
      "szi": -66.81,
      "entry": 149.79,
      "lev": 10.0,
-     "liq": 3070.8454590773,
-     "value": 10322.145,
+     "liq": 3070.5352223576,
+     "value": 10330.1622,
      "iso": false,
-     "margin": 1032.2145
+     "margin": 1033.01622
     }
    }
   },
   "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1": {
-   "equity": 149291.18853413,
+   "equity": 149283.47774971998,
    "positions": {
     "PURR": {
      "szi": 69112.0,
      "entry": 0.073161,
      "lev": 3.0,
      "liq": null,
-     "value": 4963.001832,
+     "value": 4958.44044,
      "iso": false,
-     "margin": 1654.333944
+     "margin": 1652.81348
     }
    }
   },
   "0x5f96906b85010f729e36d5a4141d027194a47b60": {
-   "equity": 227919.10898556001,
+   "equity": 227919.10898556,
    "positions": {}
   }
  },
@@ -3208,7 +3208,7 @@
    "followed": [
     "xyz:TSLA"
    ],
-   "funding": 0.151387616447105,
+   "funding": 0.151379315244494,
    "delay": {
     "cost": 0.4296809168855903,
     "ntl": 435.1123129801662,
@@ -3240,7 +3240,7 @@
     "BTC",
     "ZEC"
    ],
-   "funding": 1.9069091100592466,
+   "funding": 1.9078191835689622,
    "delay": {
     "cost": -7.31146616689989,
     "ntl": 15967.695774995627,
@@ -3267,7 +3267,7 @@
     "HYPE",
     "xyz:SPCX"
    ],
-   "funding": -4.168279509213969,
+   "funding": -4.168423262844344,
    "delay": {
     "cost": -0.8332752650528079,
     "ntl": 8677.457241704198,
@@ -3294,7 +3294,7 @@
     "TRUMP",
     "xyz:CRWV"
    ],
-   "funding": 6.634875406525179,
+   "funding": 6.635942124529295,
    "delay": {
     "cost": 1.9976023005298953,
     "ntl": 8432.667201722046,
@@ -3352,7 +3352,7 @@
     "xyz:SP500",
     "xyz:SMSN"
    ],
-   "funding": 3.144160666318821,
+   "funding": 3.144430021465212,
    "delay": {
     "cost": -3.4923998772790434,
     "ntl": 9325.593825852646,
@@ -3381,7 +3381,7 @@
     "xyz:ANT",
     "xyz:NVDA"
    ],
-   "funding": -3.5524723667140763,
+   "funding": -3.5531628714275163,
    "delay": {
     "cost": 3.1678305467887022,
     "ntl": 3308.90542973711,
@@ -3439,7 +3439,7 @@
     "xyz:KORU",
     "xyz:SNXX"
    ],
-   "funding": 0.6997508565459041,
+   "funding": 0.69968301813475,
    "delay": {
     "cost": 1.7149281368514182,
     "ntl": 2593.10141233376,
@@ -3472,7 +3472,7 @@
     "xyz:CRWV",
     "xyz:BE"
    ],
-   "funding": -0.7456681005067117,
+   "funding": -0.745621690307321,
    "delay": {
     "cost": 2.3447379235056296,
     "ntl": 3196.442434224186,
@@ -3494,7 +3494,7 @@
    "followed": [
     "ZEC"
    ],
-   "funding": 0.21607301588172262,
+   "funding": 0.21629357021907775,
    "delay": {
     "cost": 0.9133164143640721,
     "ntl": 15365.551232328113,
@@ -3568,7 +3568,7 @@
     "TAO",
     "PUMP"
    ],
-   "funding": 0.5382640568505186,
+   "funding": 0.5384543598214652,
    "delay": {
     "cost": -7.4258453892219265,
     "ntl": 14826.50379860441,
@@ -3590,7 +3590,7 @@
    "followed": [
     "xyz:ANT"
    ],
-   "funding": 1.3898571875216872,
+   "funding": 1.3902135199731236,
    "delay": {
     "cost": 0.8633845148766132,
     "ntl": 171.3403260169074,
@@ -3738,7 +3738,7 @@
     "INIT",
     "xyz:ZHIPU"
    ],
-   "funding": -3.482267544348838,
+   "funding": -3.4829291989155795,
    "delay": {
     "cost": -0.2100257708324443,
     "ntl": 582.9697479669688,
@@ -3780,7 +3780,7 @@
     "ZEC",
     "LIT"
    ],
-   "funding": -1.04935268819063,
+   "funding": -1.0497496463732727,
    "delay": {
     "cost": 5.558138714233205,
     "ntl": 2943.798441005006,
@@ -3808,7 +3808,7 @@
     "xyz:PANW",
     "xyz:RBLX"
    ],
-   "funding": 1.6716000610363395,
+   "funding": 1.672029038637827,
    "delay": {
     "cost": -0.3991044579620561,
     "ntl": 2272.9272612686996,
@@ -3900,7 +3900,7 @@
     "ZEC",
     "xyz:ANT"
    ],
-   "funding": 0.08069599537543894,
+   "funding": 0.08081748635214908,
    "delay": {
     "cost": 1.2662194961495852,
     "ntl": 633.6802425677163,
@@ -3922,7 +3922,7 @@
    "followed": [
     "PURR"
    ],
-   "funding": 0.05434366728869521,
+   "funding": 0.054369618968288985,
    "delay": {
     "cost": 0.10258501595300615,
     "ntl": 26.629414433699363,
@@ -14646,7 +14646,7 @@
    "followed": [
     "PAXG"
    ],
-   "funding": 3.654923164577598
+   "funding": 3.6557661070056406
   },
   "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": {
    "capital": 300.0,
@@ -14668,7 +14668,7 @@
     "BTC",
     "SOL"
    ],
-   "funding": 4.753047397150668
+   "funding": 4.753680707048032
   },
   "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e": {
    "capital": 300.0,
@@ -14744,7 +14744,7 @@
     "xyz:KORU",
     "xyz:TQQQ"
    ],
-   "funding": -0.8718095633156718
+   "funding": -0.8718223686054456
   },
   "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": {
    "capital": 300.0,
@@ -14787,7 +14787,7 @@
     "xyz:AMZN",
     "xyz:META"
    ],
-   "funding": -2.6217997443894068
+   "funding": -2.6221195388680965
   },
   "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": {
    "capital": 300.0,
@@ -14804,7 +14804,7 @@
    "followed": [
     "SOL"
    ],
-   "funding": 1.7803225864052517
+   "funding": 1.7805017670751158
   },
   "0x166866a2845506f6b4c817482fe53b4985882ea6": {
    "capital": 300.0,
@@ -14846,7 +14846,7 @@
     "SPX",
     "xyz:SPCX"
    ],
-   "funding": 0.5916723857346381
+   "funding": 0.5917111155456339
   },
   "0x649156ebf0a350deb18a1e4835873defd4dc5349": {
    "capital": 300.0,
@@ -14873,7 +14873,7 @@
     "xyz:SKHX",
     "xyz:SMSN"
    ],
-   "funding": 4.818109711408249
+   "funding": 4.817726458644109
   },
   "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": {
    "capital": 300.0,
@@ -14890,7 +14890,7 @@
    "followed": [
     "HYPE"
    ],
-   "funding": 1.6017404554134602
+   "funding": 1.6020281106638221
   },
   "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": {
    "capital": 300.0,
@@ -14922,7 +14922,7 @@
     "xyz:NET",
     "BTC"
    ],
-   "funding": 3.777263087759044
+   "funding": 3.77781303582458
   },
   "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": {
    "capital": 300.0,
@@ -14944,7 +14944,7 @@
     "ZEC",
     "ETH"
    ],
-   "funding": 1.9665665889409096
+   "funding": 1.966616824646696
   },
   "0x782e432267376f377585fc78092d998f8442ab83": {
    "capital": 300.0,
@@ -14971,7 +14971,7 @@
    "followed": [
     "BTC"
    ],
-   "funding": 1.1215084580098083
+   "funding": 1.1217759997101835
   },
   "0xed48b856556a69c7c40229c9c4c829b909257c9b": {
    "capital": 300.0,
@@ -14998,7 +14998,7 @@
    "followed": [
     "xyz:SKHY"
    ],
-   "funding": -0.04342502559426369
+   "funding": -0.04346457139471868
   },
   "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
    "capital": 300.0,
@@ -15070,7 +15070,7 @@
     "WLD",
     "BTC"
    ],
-   "funding": 1.0730565156964222
+   "funding": 1.0727919377608046
   },
   "0xadcd5c5880c030364ba88b31b08af06157ff073f": {
    "capital": 300.0,
@@ -15112,7 +15112,7 @@
     "ZEC",
     "VVV"
    ],
-   "funding": 19.372032353593855
+   "funding": 19.371855273604314
   },
   "0x870f718a84843abc3e22412a9b4dc2924466d448": {
    "capital": 300.0,
@@ -15174,7 +15174,7 @@
     "ZRO",
     "ZEC"
    ],
-   "funding": -0.08318863535321432
+   "funding": -0.08314452595159645
   },
   "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": {
    "capital": 300.0,
@@ -15236,7 +15236,7 @@
     "xyz:GOOGL",
     "XMR"
    ],
-   "funding": 0.577609203859277
+   "funding": 0.5775693301585383
   },
   "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
    "capital": 300.0,
@@ -15268,7 +15268,7 @@
     "XRP",
     "xyz:XYZ100"
    ],
-   "funding": 0.08104093924169557
+   "funding": 0.08113675269267534
   },
   "0xda744273f80b22412417f7cfe0503f3d721f987d": {
    "capital": 300.0,
@@ -15315,7 +15315,7 @@
     "VVV",
     "xyz:MRNA"
    ],
-   "funding": 0.5178846015027576
+   "funding": 0.5179049892279189
   },
   "0xa080a84c8eeb300316732bea69318bc2c3f258e3": {
    "capital": 300.0,
@@ -15342,7 +15342,7 @@
    "followed": [
     "xyz:GOOGL"
    ],
-   "funding": 0.06255687249998002
+   "funding": 0.06259022741962494
   }
  },
  "roles": {
@@ -18387,12 +18387,12 @@
    }
   ]
  },
- "last_run": "2026-12-24T01:56+03:00",
- "snap_ms": 1798066569403,
+ "last_run": "2026-12-24T02:00+03:00",
+ "snap_ms": 1798066845964,
  "alerts": {
-  "idx": 1.0509901125228893,
+  "idx": 1.050886515206221,
   "peak": 1.0937073055626236,
-  "prev_eq": 7844.609543983629,
+  "prev_eq": 7843.8362917052455,
   "prev_cap": 7500.0,
   "dd_sent": 0.0,
   "hist": [
@@ -19663,6 +19663,10 @@
    [
     1798066569403,
     1.0509901125228893
+   ],
+   [
+    1798066845964,
+    1.050886515206221
    ]
   ],
   "day_sent_ms": 0,
