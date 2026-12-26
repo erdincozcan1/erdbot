@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 6900,
+  "paper_capital_usd": 10800,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 23,
+    "slots": 36,
     "bench_max": 36
   },
   "traders": [
@@ -108,6 +108,58 @@
     {
       "address": "0x47807d3f6ae34ff6aa1fc8fe4e7b742197c1e125",
       "label": "0x4780 (yüksek risk)"
+    },
+    {
+      "address": "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352",
+      "label": "0x21ea"
+    },
+    {
+      "address": "0x45d5d5c077550fbe5de3bc261e3dd1a4a5d1aba1",
+      "label": "0x45d5 (yalnızca BTC)"
+    },
+    {
+      "address": "0x06099985a803013201a28e8e378c5aeb31a47507",
+      "label": "0x0609"
+    },
+    {
+      "address": "0xb8e10427b64f9e9d274debecf5baa1f705165f2a",
+      "label": "0xb8e1"
+    },
+    {
+      "address": "0x58ca77986fe30d06840a4066236ced1e93d0a713",
+      "label": "0x58ca"
+    },
+    {
+      "address": "0xc84b3f4b3fa29d38e60b318e5d8a84802ef7cbeb",
+      "label": "0xc84b (yüksek risk)"
+    },
+    {
+      "address": "0x94b227df8fe384dfa9273334c72e5efbf934599e",
+      "label": "0x94b2 (yüksek risk)"
+    },
+    {
+      "address": "0xd65ac35cd234c8718b876ab304fa56c8995e387f",
+      "label": "0xd65a (yüksek risk)"
+    },
+    {
+      "address": "0x8c610485cc9543e5a09d7e7bad05af0171b9deea",
+      "label": "0x8c61 (yüksek risk)"
+    },
+    {
+      "address": "0x24555b39d91e53c4c7811219ece75b15fd9eabc3",
+      "label": "0x2455 (yüksek risk)"
+    },
+    {
+      "address": "0xd70ad66866845fee4fc9cc0ebe7fa1875c288fe0",
+      "label": "0xd70a (çok yüksek risk)"
+    },
+    {
+      "address": "0xa522301c25e833b75b223a21a7f528eef9862d0e",
+      "label": "0xa522 (çok yüksek risk)"
+    },
+    {
+      "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
+      "label": "0x8505 (çok yüksek risk)"
     }
   ]
 }
