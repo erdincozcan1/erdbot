@@ -262,3 +262,9 @@ Elle verilen bir kararı geriye dönük düzeltmek için kullanılır; bot her d
 - `hl_patch.json` türleri: `undo_demote` (çıkarmayı geri al), `activate` (gözlemdekini sıfırdan ana kopyaya al; boş yer
   gerekir), `reset_shadow` (gölge kopyayı sıfırla). 22 Kasım'da Flood bu yolla yeniden aktife alındı; 0xee11'in hatalı
   büyüklükle açılmış gölge kopyası sıfırlandı.
+
+## Kadro yenileme (26 Aralık 2026)
+
+`hl_patch.json` → `keep_only`: kadroyu yalnızca verilen adreslere indirir; otomatik bulunanlar ve gözlem listesi dahil
+gerisi silinir. Kalanların süren kopyaları aynen devam eder, çıkarılanların sonucu portföyde kalır. Ayar dosyasındaki
+trader listesi aynı adreslerden oluşmadıkça bekler. Kadro 22 yer, sanal sermaye 6.600 $ (yer başına 300 $).

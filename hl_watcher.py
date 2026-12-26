@@ -717,6 +717,32 @@ def _apply_simple_patch(state: dict, cfg: dict, p: dict) -> str | None:
     return ""
 
 
+def _keep_only(state: dict, cfg: dict, mids: dict, p: dict) -> str | None:
+    """keep_only: kadroyu yalnızca verilen adreslere indirir (otomatik bulunanlar ve gözlem listesi dahil gerisi silinir).
+    Kalanların süren kopyalarına dokunulmaz; gözlemde olanlar ana kopyaya alınır, listede olmayanları hemen ardından
+    sync_config ekler. Ayar dosyasındaki trader listesi aynı adreslerden oluşmadıkça bekler (None döner)."""
+    keep = {str(a).lower() for a in p.get("addresses") or []}
+    if not keep or {t["address"].lower() for t in cfg["traders"]} != keep:
+        print(f"[bilgi] düzeltme {p['id']} bekliyor: ayar dosyasındaki liste farklı", file=sys.stderr)
+        return None
+    reason, before = p.get("reason") or "kadro yenilendi", state.get("closed_pnl", 0.0)
+    gone, n_act = [a for a in state["roles"] if a not in keep], 0
+    for a in gone:
+        n_act += state["roles"][a]["role"] == "active"
+        remove_trader(state, a, reason, mids, cfg, state["snapshots"])
+    n_up = 0
+    for a in keep:
+        r = state["roles"].get(a)
+        if r and r["role"] == "bench" and free_slots(cfg, state) > 0:
+            promote(state, a, reason, "manual_up", cfg, state["snapshots"])
+            r["cfg_copy"] = True
+            n_up += 1
+    state["rotation"]["discovery"] = None          # yarım kalmış aday araması varsa iptal
+    return (f"🔁 <b>Kadro yenilendi</b>: {len(keep)} trader kaldı/eklendi, {n_act} aktif ve {len(gone) - n_act} gözlem "
+            f"hesabı çıkarıldı\n   {n_up} trader gözlemden ana kopyaya alındı. Çıkarılan aktif kopyaların kapanış sonucu "
+            f"{usd(state.get('closed_pnl', 0.0) - before, True)}; portföyde kaldı")
+
+
 def apply_patches(state: dict, cfg: dict, mids: dict, patches: list | None = None) -> list[str]:
     """hl_patch.json'daki tek seferlik düzeltmeleri uygular (uygulananların kimliği state["patches"] içinde tutulur).
 
@@ -734,6 +760,13 @@ def apply_patches(state: dict, cfg: dict, mids: dict, patches: list | None = Non
     for p in patches:
         pid = p.get("id")
         if not pid or pid in done:
+            continue
+        if p.get("type") == "keep_only":
+            n = _keep_only(state, cfg, mids, p)
+            if n is None:
+                continue
+            done.append(pid)
+            notes.append(n)
             continue
         if p.get("type") in ("activate", "reset_shadow"):
             n = _apply_simple_patch(state, cfg, p)

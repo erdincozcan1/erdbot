@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 7500,
+  "paper_capital_usd": 6600,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,199 +13,97 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 25,
+    "slots": 22,
     "bench_max": 36
   },
   "traders": [
     {
-      "address": "0x015354106478dda69c4aae3c0cf801290b738052",
-      "label": "0x0153 (düşük kaldıraç)",
-      "copy": false
+      "address": "0xe7640da9c25cd8246319d998cc5a598c994da490",
+      "label": "0xe764"
     },
     {
-      "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
-      "label": "0x8bae (piyasa nötr)"
+      "address": "0x54e0643524d6f8e477cd112df3a2261e778d5e92",
+      "label": "0x54e0"
     },
     {
-      "address": "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4",
-      "label": "0xd70c (29 ay)"
+      "address": "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2",
+      "label": "0x7f1e (yüksek risk)"
+    },
+    {
+      "address": "0x8230cf5bc3de7f18889fabdb8e649b3c45ff3650",
+      "label": "0x8230 (yüksek risk)"
+    },
+    {
+      "address": "0x4101ce19ee81f24da894976e585f1e79119dbd93",
+      "label": "0x4101"
+    },
+    {
+      "address": "0xe0afe5de6831901db80d7ca9d17475f78b1a870c",
+      "label": "0xe0af"
+    },
+    {
+      "address": "0xae58db322be15464c1831b29540e42264cff2b23",
+      "label": "0xae58"
+    },
+    {
+      "address": "0x3e25caacf141ac3d4b063404ec8a3ffdc8ad8957",
+      "label": "0x3e25"
+    },
+    {
+      "address": "0x7aa0a0da5b17b5528b33d63fa0965b2f1cec7f86",
+      "label": "0x7aa0"
+    },
+    {
+      "address": "0xd93db9fc95c19c1eaab854281890e9e77b18ae3f",
+      "label": "0xd93d"
     },
     {
       "address": "0x69b05701f8175c276ecd0138387a197948e240bb",
       "label": "0x69b0 (puan 95)"
     },
     {
+      "address": "0x3f96c4df1e76902985d3dbd979af54b487f29671",
+      "label": "0x3f96"
+    },
+    {
+      "address": "0xac5c66fbad98b49979cd1cbaa800ace76e947866",
+      "label": "0xac5c"
+    },
+    {
+      "address": "0x353bd2e5da5f01707dfad0dd86907561ac66cc38",
+      "label": "0x353b"
+    },
+    {
+      "address": "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c",
+      "label": "0xa1d4"
+    },
+    {
+      "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
+      "label": "0x8bae (piyasa nötr)"
+    },
+    {
+      "address": "0x3a122449de235a40481689442271c0731b805d69",
+      "label": "0x3a12"
+    },
+    {
+      "address": "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1",
+      "label": "0x1e5c"
+    },
+    {
+      "address": "0xf83858e57d9f804f5ca1603bce82558119aeac7b",
+      "label": "0xf838"
+    },
+    {
+      "address": "0xdd73867db0b7cf9e5b075a6f98bd260e2389a538",
+      "label": "0xdd73"
+    },
+    {
+      "address": "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9",
+      "label": "0x3e68"
+    },
+    {
       "address": "0x5db22b067c3ec6a8435ec37555abeab44cd58a21",
       "label": "0x5db2 (puan 96)"
-    },
-    {
-      "address": "0xe79d69fd1ed52dd14d7f55155259519ea20d0534",
-      "label": "0xe79d",
-      "copy": false
-    },
-    {
-      "address": "0x2396bc99feedc162af809314257571bb7ff07a36",
-      "label": "0x2396"
-    },
-    {
-      "address": "0x9221a960277fe388b899f58117aa9bd298463002",
-      "label": "0x9221"
-    },
-    {
-      "address": "0xa3bd669bbb7fc764ea941587466ac710bb9e3609",
-      "label": "0xa3bd",
-      "copy": false
-    },
-    {
-      "address": "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d",
-      "label": "0xb362"
-    },
-    {
-      "address": "0x708f713637e28c014705fec1bab002992f53d4ea",
-      "label": "0x708f"
-    },
-    {
-      "address": "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0",
-      "label": "0xd8c5 (hisse)",
-      "copy": false
-    },
-    {
-      "address": "0xd487e26c62ed8c28ce3cc70b5791e501c2934982",
-      "label": "0xd487"
-    },
-    {
-      "address": "0xda744273f80b22412417f7cfe0503f3d721f987d",
-      "label": "Flood"
-    },
-    {
-      "address": "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74",
-      "label": "Fiyopi",
-      "copy": false
-    },
-    {
-      "address": "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e",
-      "label": "0x378d"
-    },
-    {
-      "address": "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688",
-      "label": "0xc0b2 (puan 96)"
-    },
-    {
-      "address": "0x9db82c502472d76742fdd69609dfcc6e01327401",
-      "label": "0x9db8 (istikrarlı)"
-    },
-    {
-      "address": "0x166866a2845506f6b4c817482fe53b4985882ea6",
-      "label": "0x1668",
-      "copy": false
-    },
-    {
-      "address": "0x649156ebf0a350deb18a1e4835873defd4dc5349",
-      "label": "0x6491 (çift işlem)",
-      "copy": false
-    },
-    {
-      "address": "0x2312171890250347dbf1b082bdf7950504909e92",
-      "label": "0x2312 (yedek)",
-      "copy": false
-    },
-    {
-      "address": "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802",
-      "label": "0xa844 (yedek)",
-      "copy": false
-    },
-    {
-      "address": "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f",
-      "label": "0x24fb (altın)",
-      "copy": false
-    },
-    {
-      "address": "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672",
-      "label": "0xf3dc (altın)",
-      "copy": false
-    },
-    {
-      "address": "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352",
-      "label": "0x21ea (Flood benzeri)"
-    },
-    {
-      "address": "0xed48b856556a69c7c40229c9c4c829b909257c9b",
-      "label": "0xed48 (izleme)",
-      "copy": false
-    },
-    {
-      "address": "0x643430283b19fa5bd70a1138b495c2b43523cdd5",
-      "label": "0x6434 (izleme)",
-      "copy": false
-    },
-    {
-      "address": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
-      "label": "0x15a4 (balina, yalnızca izleme)",
-      "copy": false,
-      "watch": true
-    },
-    {
-      "address": "0x3f94463f2921e15350550c5664028711d40d5846",
-      "label": "0x3f94 (Flood tarzı)"
-    },
-    {
-      "address": "0x24555b39d91e53c4c7811219ece75b15fd9eabc3",
-      "label": "0x2455 (Flood tarzı)"
-    },
-    {
-      "address": "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379",
-      "label": "0x9d6e (Flood tarzı, sakin)"
-    },
-    {
-      "address": "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b",
-      "label": "0x5cbd (Flood tarzı, nokta atışı)",
-      "copy": false
-    },
-    {
-      "address": "0xee11995548560853b96283a5cad964e4f4282b0a",
-      "label": "0xee11 (izleme)",
-      "copy": false,
-      "watch": true
-    },
-    {
-      "address": "0xadcd5c5880c030364ba88b31b08af06157ff073f",
-      "label": "0xadcd (izleme, HYPE)",
-      "copy": false,
-      "watch": true
-    },
-    {
-      "address": "0x05524403df1a47515113200210a2a7f8d84144b0",
-      "label": "0x0552 (izleme)",
-      "copy": false,
-      "watch": true
-    },
-    {
-      "address": "0x5be9286d3c06d92625310e7e8e5f685fdf28a157",
-      "label": "0x5be9 (izleme)",
-      "copy": false,
-      "watch": true
-    },
-    {
-      "address": "0x870f718a84843abc3e22412a9b4dc2924466d448",
-      "label": "0x870f (izleme)",
-      "copy": false,
-      "watch": true
-    },
-    {
-      "address": "0x885989fd94d30c150e6eaf897090509bce4f6aa8",
-      "label": "0x8859 (gözlem)",
-      "copy": false
-    },
-    {
-      "address": "0x767f6dcea7e1d520a3b7ac251b30178a79eb2ab0",
-      "label": "0x767f (gözlem)",
-      "copy": false
-    },
-    {
-      "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
-      "label": "mk4 (izleme)",
-      "copy": false,
-      "watch": true
     }
   ]
 }
