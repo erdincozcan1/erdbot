@@ -638,7 +638,7 @@ def ago_text(ms: float | None, now_ms: int) -> str:
 
 def consensus_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) -> list[str]:
     """Ortak yön bildirimi: listedeki bir trader yeni pozisyon açtığında (ya da yön değiştirdiğinde), aynı varlıkta aynı
-    yönde pozisyonu olan trader sayısı en az min_traders ise haber verir. Kadrodaki herkes (ana kopya + gözlem) sayılır;
+    yönde pozisyonu olan trader sayısı en az min_traders ise haber verir. Yalnızca aktif listedekiler sayılır (gözlem hariç);
     trader'ın kendi hesabındaki pozisyona bakılır, bizim kopyamıza değil. Aynı varlık ve yön için, sayı artmadıkça
     repeat_h saat içinde yeniden bildirim gitmez. opened: bu çalışmada açılanlar, {(adres, varlık)}."""
     al = {**CONSENSUS_DEFAULTS, **(cfg.get("consensus") or {})}
@@ -646,7 +646,7 @@ def consensus_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: in
         return []
     st = state.setdefault("consensus", {"since": {}, "sent": {}})
     since, groups = {}, {}
-    for a in state["roles"]:
+    for a in actives(state):
         for coin, p in ((state["snapshots"].get(a) or {}).get("positions") or {}).items():
             if not p.get("szi"):
                 continue
