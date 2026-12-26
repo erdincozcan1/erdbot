@@ -1,59 +1,31 @@
 {
  "started": "2026-10-31T22:49+03:00",
  "snapshots": {
-  "0x015354106478dda69c4aae3c0cf801290b738052": {
-   "equity": 12372012.309673,
-   "positions": {
-    "BTC": {
-     "szi": 234.95165,
-     "entry": 45563.3,
-     "lev": 2.0,
-     "liq": 40.9884566635,
-     "value": 11594628.97585,
-     "iso": true,
-     "margin": 11585119.049145
-    }
-   }
-  },
   "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d": {
-   "equity": 3309119.22360833,
+   "equity": 3309113.5730013303,
    "positions": {
     "GMX": {
      "szi": 643.02,
      "entry": 6.2,
      "lev": 3.0,
      "liq": null,
-     "value": 4408.352214,
+     "value": 4405.458624,
      "iso": false,
-     "margin": 1469.450738
+     "margin": 1468.486208
     },
     "BSV": {
      "szi": 292.22,
      "entry": 12.7,
      "lev": 3.0,
      "liq": null,
-     "value": 4083.979054,
+     "value": 4083.48228,
      "iso": false,
-     "margin": 1361.326351
-    }
-   }
-  },
-  "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4": {
-   "equity": 323477.90811743,
-   "positions": {
-    "xyz:TSLA": {
-     "szi": 60.0,
-     "entry": 369.391,
-     "lev": 3.0,
-     "liq": 253.9572115556,
-     "value": 23527.8,
-     "iso": true,
-     "margin": 8671.303124
+     "margin": 1361.16076
     }
    }
   },
   "0x69b05701f8175c276ecd0138387a197948e240bb": {
-   "equity": 486495.6645611,
+   "equity": 487002.25890109997,
    "positions": {
     "BTC": {
      "szi": 9.0,
@@ -69,3105 +41,1123 @@
      "entry": 764.5585,
      "lev": 10.0,
      "liq": null,
-     "value": 218371.5441,
+     "value": 218638.1727,
      "iso": false,
-     "margin": 21837.15441
+     "margin": 21863.81727
     }
    }
   },
   "0x5db22b067c3ec6a8435ec37555abeab44cd58a21": {
-   "equity": 1002017.35759903,
+   "equity": 1001979.09326603,
    "positions": {
     "HYPE": {
      "szi": -1601.0,
      "entry": 64.1668,
      "lev": 3.0,
-     "liq": 656.9697357854,
-     "value": 111932.314,
+     "liq": 656.9587605021,
+     "value": 111930.713,
      "iso": false,
-     "margin": 37310.771333
+     "margin": 37310.237666
     },
     "xyz:SPCX": {
      "szi": -1800.0,
      "entry": 136.028,
      "lev": 3.0,
-     "liq": 690.0689130851,
-     "value": 279324.0,
+     "liq": 690.0698242233,
+     "value": 279342.0,
      "iso": false,
-     "margin": 93108.0
+     "margin": 93114.0
     }
    }
-  },
-  "0xe79d69fd1ed52dd14d7f55155259519ea20d0534": {
-   "equity": 1409336.00100328,
-   "positions": {
-    "BTC": {
-     "szi": -3.02461,
-     "entry": 49619.9,
-     "lev": 20.0,
-     "liq": 541051.1353499672,
-     "value": 149261.47889,
-     "iso": false,
-     "margin": 7463.073944
-    },
-    "SPX": {
-     "szi": -318064.1,
-     "entry": 0.28282,
-     "lev": 5.0,
-     "liq": 4.5665002677,
-     "value": 83533.174583,
-     "iso": false,
-     "margin": 16706.634916
-    },
-    "xyz:NVDA": {
-     "szi": 1195.956,
-     "entry": 130.792,
-     "lev": 10.0,
-     "liq": null,
-     "value": 168546.07908,
-     "iso": false,
-     "margin": 16854.607908
-    },
-    "xyz:META": {
-     "szi": 265.661,
-     "entry": 668.666,
-     "lev": 20.0,
-     "liq": null,
-     "value": 193858.14492,
-     "iso": false,
-     "margin": 9692.907246
-    },
-    "xyz:MU": {
-     "szi": 309.091,
-     "entry": 759.587,
-     "lev": 10.0,
-     "liq": null,
-     "value": 233363.705,
-     "iso": false,
-     "margin": 23336.3705
-    },
-    "xyz:SKHX": {
-     "szi": 122.683,
-     "entry": 915.649,
-     "lev": 10.0,
-     "liq": null,
-     "value": 106470.44155,
-     "iso": false,
-     "margin": 10647.044155
-    },
-    "xyz:DRAM": {
-     "szi": 1756.3,
-     "entry": 36.88919,
-     "lev": 20.0,
-     "liq": null,
-     "value": 70225.6555,
-     "iso": false,
-     "margin": 3511.282775
-    },
-    "xyz:SPCX": {
-     "szi": -322.49,
-     "entry": 155.04,
-     "lev": 10.0,
-     "liq": 166.4129472058,
-     "value": 50043.9982,
-     "iso": true,
-     "margin": 4964.175928
-    }
-   }
-  },
-  "0x2396bc99feedc162af809314257571bb7ff07a36": {
-   "equity": 324776.83952663,
-   "positions": {
-    "TRUMP": {
-     "szi": -392384.7,
-     "entry": 0.76272,
-     "lev": 6.0,
-     "liq": 1.277699799,
-     "value": 292613.042331,
-     "iso": true,
-     "margin": 233804.302619
-    },
-    "xyz:CRWV": {
-     "szi": -2471.21,
-     "entry": 46.9107,
-     "lev": 5.0,
-     "liq": 66.3778883458,
-     "value": 139260.09713,
-     "iso": true,
-     "margin": 32975.289402
-    }
-   }
-  },
-  "0x9221a960277fe388b899f58117aa9bd298463002": {
-   "equity": 171638.38502013,
-   "positions": {
-    "AAVE": {
-     "szi": 0.01,
-     "entry": 100.2606,
-     "lev": 10.0,
-     "liq": null,
-     "value": 0.94532,
-     "iso": false,
-     "margin": 0.094532
-    },
-    "RUNE": {
-     "szi": 39.6,
-     "entry": 0.64389,
-     "lev": 5.0,
-     "liq": null,
-     "value": 18.93474,
-     "iso": false,
-     "margin": 3.786948
-    },
-    "ZRO": {
-     "szi": 0.1,
-     "entry": 1.83434,
-     "lev": 5.0,
-     "liq": null,
-     "value": 0.061956,
-     "iso": false,
-     "margin": 0.012391
-    },
-    "HYPE": {
-     "szi": -873.03,
-     "entry": 58.376,
-     "lev": 10.0,
-     "liq": 145.6256105474,
-     "value": 61037.01942,
-     "iso": false,
-     "margin": 6103.701942
-    },
-    "KAITO": {
-     "szi": -17.0,
-     "entry": 0.864999,
-     "lev": 5.0,
-     "liq": 3711.5251846524,
-     "value": 1.89839,
-     "iso": false,
-     "margin": 0.379678
-    },
-    "XPL": {
-     "szi": 1.0,
-     "entry": 0.027861,
-     "lev": 5.0,
-     "liq": null,
-     "value": 0.023857,
-     "iso": false,
-     "margin": 0.004771
-    },
-    "WLFI": {
-     "szi": -1.0,
-     "entry": 0.048806,
-     "lev": 5.0,
-     "liq": 63094.0362927273,
-     "value": 0.006544,
-     "iso": false,
-     "margin": 0.001308
-    },
-    "ZEC": {
-     "szi": 0.01,
-     "entry": 749.88,
-     "lev": 10.0,
-     "liq": null,
-     "value": 8.0263,
-     "iso": false,
-     "margin": 0.80263
-    },
-    "LIT": {
-     "szi": -1.0,
-     "entry": 2.482664,
-     "lev": 5.0,
-     "liq": 63096.5992490909,
-     "value": 2.5695,
-     "iso": false,
-     "margin": 0.5139
-    },
-    "xyz:XYZ100": {
-     "szi": 0.0001,
-     "entry": 26076.16,
-     "lev": 20.0,
-     "liq": null,
-     "value": 2.787,
-     "iso": false,
-     "margin": 0.13935
-    },
-    "xyz:NVDA": {
-     "szi": 0.001,
-     "entry": 207.559,
-     "lev": 10.0,
-     "liq": null,
-     "value": 0.14093,
-     "iso": false,
-     "margin": 0.014093
-    },
-    "xyz:GOLD": {
-     "szi": 28.2705,
-     "entry": 3786.28,
-     "lev": 20.0,
-     "liq": 1137.8212320191,
-     "value": 102986.60445,
-     "iso": false,
-     "margin": 5149.330222
-    },
-    "xyz:INTC": {
-     "szi": 0.17,
-     "entry": 54.6246,
-     "lev": 10.0,
-     "liq": null,
-     "value": 9.59803,
-     "iso": false,
-     "margin": 0.959803
-    },
-    "xyz:META": {
-     "szi": 0.005,
-     "entry": 609.997,
-     "lev": 10.0,
-     "liq": null,
-     "value": 3.6486,
-     "iso": false,
-     "margin": 0.36486
-    },
-    "xyz:GOOGL": {
-     "szi": 690.74,
-     "entry": 279.393,
-     "lev": 20.0,
-     "liq": 187.356741289,
-     "value": 200597.8034,
-     "iso": false,
-     "margin": 10029.89017
-    },
-    "xyz:AMD": {
-     "szi": 0.001,
-     "entry": 451.744,
-     "lev": 10.0,
-     "liq": 249.4031578947,
-     "value": 0.47694,
-     "iso": true,
-     "margin": 0.240007
-    },
-    "xyz:MU": {
-     "szi": 0.002,
-     "entry": 666.35,
-     "lev": 10.0,
-     "liq": null,
-     "value": 1.51,
-     "iso": false,
-     "margin": 0.151
-    },
-    "xyz:CRCL": {
-     "szi": 55.011,
-     "entry": 71.811,
-     "lev": 1.0,
-     "liq": 3.3018409524,
-     "value": 2642.233341,
-     "iso": true,
-     "margin": 2469.677647
-    },
-    "xyz:SKHX": {
-     "szi": 0.002,
-     "entry": 870.789,
-     "lev": 10.0,
-     "liq": null,
-     "value": 1.7357,
-     "iso": false,
-     "margin": 0.17357
-    },
-    "xyz:SMSN": {
-     "szi": 258.822,
-     "entry": 135.227,
-     "lev": 10.0,
-     "liq": 107.3828946209,
-     "value": 34801.20612,
-     "iso": true,
-     "margin": 8397.803346
-    },
-    "xyz:EWY": {
-     "szi": 7.007,
-     "entry": 143.63,
-     "lev": 7.0,
-     "liq": 84.8393288763,
-     "value": 880.63976,
-     "iso": true,
-     "margin": 301.032312
-    },
-    "xyz:SP500": {
-     "szi": -0.001,
-     "entry": 7202.121,
-     "lev": 20.0,
-     "liq": 68723671.42376237,
-     "value": 7.4014,
-     "iso": false,
-     "margin": 0.37007
-    },
-    "xyz:DRAM": {
-     "szi": 0.1,
-     "entry": 50.17275,
-     "lev": 20.0,
-     "liq": null,
-     "value": 3.9985,
-     "iso": false,
-     "margin": 0.199925
-    },
-    "xyz:SPCX": {
-     "szi": 1325.8,
-     "entry": 129.7083,
-     "lev": 5.0,
-     "liq": 95.5279550267,
-     "value": 205737.644,
-     "iso": true,
-     "margin": 82252.955295
-    },
-    "xyz:NBIS": {
-     "szi": 0.21,
-     "entry": 91.1042,
-     "lev": 10.0,
-     "liq": 58.6829072682,
-     "value": 19.76625,
-     "iso": true,
-     "margin": 8.05901
-    },
-    "xyz:STRC": {
-     "szi": -0.5,
-     "entry": 98.72611,
-     "lev": 10.0,
-     "liq": 102.823527619,
-     "value": 49.1565,
-     "iso": true,
-     "margin": 4.825852
-    },
-    "xyz:SHAZ": {
-     "szi": 0.01,
-     "entry": 18.3542,
-     "lev": 10.0,
-     "liq": 16.9592631579,
-     "value": 0.31405,
-     "iso": true,
-     "margin": 0.152937
-    },
-    "xyz:GEV": {
-     "szi": -0.001,
-     "entry": 893.326,
-     "lev": 10.0,
-     "liq": 944.7485714286,
-     "value": 0.81242,
-     "iso": true,
-     "margin": 0.179566
-    },
-    "xyz:ANT": {
-     "szi": -491.13,
-     "entry": 142.5211,
-     "lev": 10.0,
-     "liq": 291.5645445324,
-     "value": 77097.5874,
-     "iso": false,
-     "margin": 7709.75874
-    }
-   }
-  },
-  "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": {
-   "equity": 340935.921618,
-   "positions": {
-    "SOL": {
-     "szi": 1644.71,
-     "entry": 79.0403,
-     "lev": 2.0,
-     "liq": null,
-     "value": 98697.40239,
-     "iso": false,
-     "margin": 49348.701195
-    },
-    "HYPE": {
-     "szi": 2004.67,
-     "entry": 74.825,
-     "lev": 2.0,
-     "liq": null,
-     "value": 140154.49838,
-     "iso": false,
-     "margin": 70077.24919
-    }
-   }
-  },
-  "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": {
-   "equity": 385271.32728639,
-   "positions": {
-    "BTC": {
-     "szi": 4.62071,
-     "entry": 64941.8,
-     "lev": 1.0,
-     "liq": 137.3159531705,
-     "value": 228027.41779,
-     "iso": true,
-     "margin": 227400.851807
-    },
-    "SOL": {
-     "szi": 3302.01,
-     "entry": 60.5621,
-     "lev": 2.0,
-     "liq": 31.1091717879,
-     "value": 198150.31809,
-     "iso": true,
-     "margin": 97995.591663
-    }
-   }
-  },
-  "0x708f713637e28c014705fec1bab002992f53d4ea": {
-   "equity": 2105730.957827,
-   "positions": {
-    "xyz:TSLA": {
-     "szi": -0.503,
-     "entry": 377.711,
-     "lev": 2.0,
-     "liq": 800.7726131019,
-     "value": 197.24139,
-     "iso": true,
-     "margin": 215.61695
-    },
-    "xyz:NVDA": {
-     "szi": -2072.981,
-     "entry": 136.214,
-     "lev": 2.0,
-     "liq": 212.2365196401,
-     "value": 292145.21233,
-     "iso": true,
-     "margin": 169815.174026
-    },
-    "xyz:INTC": {
-     "szi": -2684.23,
-     "entry": 55.8981,
-     "lev": 2.0,
-     "liq": 83.9835020961,
-     "value": 151548.94157,
-     "iso": true,
-     "margin": 85153.646053
-    },
-    "xyz:GOOGL": {
-     "szi": -371.128,
-     "entry": 291.365,
-     "lev": 2.0,
-     "liq": 433.0168046394,
-     "value": 107779.28248,
-     "iso": true,
-     "margin": 56942.994709
-    },
-    "xyz:MU": {
-     "szi": -254.858,
-     "entry": 763.148,
-     "lev": 2.0,
-     "liq": 1170.6647568562,
-     "value": 192417.79,
-     "iso": true,
-     "margin": 120853.152533
-    },
-    "xyz:MSTR": {
-     "szi": -6.054,
-     "entry": 140.079,
-     "lev": 2.0,
-     "liq": 203.8227158746,
-     "value": 397.996014,
-     "iso": true,
-     "margin": 897.643844
-    },
-    "xyz:CRCL": {
-     "szi": -9.497,
-     "entry": 75.506,
-     "lev": 2.0,
-     "liq": 108.2723794481,
-     "value": 456.150407,
-     "iso": true,
-     "margin": 623.52552
-    },
-    "xyz:SKHX": {
-     "szi": -403.66,
-     "entry": 1201.705,
-     "lev": 3.0,
-     "liq": 2645.374595973,
-     "value": 350316.331,
-     "iso": false,
-     "margin": 116772.110333
-    },
-    "xyz:BABA": {
-     "szi": -707.142,
-     "entry": 107.839,
-     "lev": 2.0,
-     "liq": 138.4403380247,
-     "value": 60112.727136,
-     "iso": true,
-     "margin": 42679.099251
-    },
-    "xyz:SMSN": {
-     "szi": -30.41,
-     "entry": 131.034,
-     "lev": 2.0,
-     "liq": 225.7867042796,
-     "value": 4088.9286,
-     "iso": true,
-     "margin": 3120.553761
-    },
-    "xyz:URNM": {
-     "szi": -34.35,
-     "entry": 45.8665,
-     "lev": 2.0,
-     "liq": 54.7448988147,
-     "value": 1310.00595,
-     "iso": true,
-     "margin": 664.505688
-    },
-    "xyz:SOFTBANK": {
-     "szi": -1455.5,
-     "entry": 27.984,
-     "lev": 2.0,
-     "liq": 40.1073294656,
-     "value": 39857.412,
-     "iso": true,
-     "margin": 21437.616939
-    },
-    "xyz:LITE": {
-     "szi": -0.903,
-     "entry": 878.439,
-     "lev": 2.0,
-     "liq": 1501.1612076148,
-     "value": 562.73154,
-     "iso": true,
-     "margin": 860.594459
-    },
-    "xyz:PURRDAT": {
-     "szi": -5437.0,
-     "entry": 7.747496,
-     "lev": 2.0,
-     "liq": 12.4097311376,
-     "value": 46530.9334,
-     "iso": true,
-     "margin": 24314.360205
-    },
-    "xyz:DRAM": {
-     "szi": -4909.1,
-     "entry": 41.38939,
-     "lev": 2.0,
-     "liq": 60.6114416027,
-     "value": 196290.3635,
-     "iso": true,
-     "margin": 108695.955171
-    },
-    "xyz:CBRS": {
-     "szi": -7.96,
-     "entry": 142.6878,
-     "lev": 2.0,
-     "liq": 205.9821429768,
-     "value": 1030.1036,
-     "iso": true,
-     "margin": 691.495151
-    },
-    "xyz:SPCX": {
-     "szi": -10.37,
-     "entry": 154.9335,
-     "lev": 2.0,
-     "liq": 226.7539103888,
-     "value": 1609.2166,
-     "iso": true,
-     "margin": 801.007402
-    },
-    "xyz:AVGO": {
-     "szi": -127.02,
-     "entry": 331.9185,
-     "lev": 2.0,
-     "liq": 627.2464474886,
-     "value": 50461.2354,
-     "iso": true,
-     "margin": 33195.250548
-    },
-    "xyz:NBIS": {
-     "szi": -2153.62,
-     "entry": 94.0497,
-     "lev": 2.0,
-     "liq": 148.9064752419,
-     "value": 202709.4825,
-     "iso": true,
-     "margin": 134012.878871
-    },
-    "xyz:ZHIPU": {
-     "szi": -7200.001,
-     "entry": 69.659,
-     "lev": 2.0,
-     "liq": 102.143286708,
-     "value": 418996.858194,
-     "iso": true,
-     "margin": 353206.496569
-    },
-    "xyz:BOT": {
-     "szi": -6196.69,
-     "entry": 20.2224,
-     "lev": 2.0,
-     "liq": 35.8885723025,
-     "value": 152698.83498,
-     "iso": true,
-     "margin": 80811.039976
-    },
-    "xyz:SKHY": {
-     "szi": 0.38,
-     "entry": 117.8659,
-     "lev": 2.0,
-     "liq": 61.6126426593,
-     "value": 46.8312,
-     "iso": true,
-     "margin": 24.589036
-    },
-    "xyz:KORU": {
-     "szi": 2.0,
-     "entry": 5.5945,
-     "lev": 2.0,
-     "liq": 2.8606357895,
-     "value": 12.8118,
-     "iso": true,
-     "margin": 7.376592
-    },
-    "xyz:SOXL": {
-     "szi": -10.89,
-     "entry": 34.8398,
-     "lev": 2.0,
-     "liq": 65.8838239538,
-     "value": 413.13393,
-     "iso": true,
-     "margin": 340.214655
-    },
-    "xyz:IREN": {
-     "szi": 1.0,
-     "entry": 14.087,
-     "lev": 2.0,
-     "liq": null,
-     "value": 13.66,
-     "iso": true,
-     "margin": 14.530963
-    },
-    "xyz:NET": {
-     "szi": -443.38,
-     "entry": 363.0971,
-     "lev": 2.0,
-     "liq": 581.0464435924,
-     "value": 175170.5704,
-     "iso": true,
-     "margin": 95335.020368
-    },
-    "xyz:TQQQ": {
-     "szi": 0.3,
-     "entry": 44.885,
-     "lev": 2.0,
-     "liq": 23.5545719298,
-     "value": 16.1709,
-     "iso": true,
-     "margin": 9.457847
-    }
-   }
-  },
-  "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": {
-   "equity": 12090092.24249295,
-   "positions": {
-    "xyz:XYZ100": {
-     "szi": 379.0128,
-     "entry": 27432.68,
-     "lev": 6.0,
-     "liq": null,
-     "value": 10563086.736,
-     "iso": false,
-     "margin": 1760514.456
-    },
-    "xyz:NVDA": {
-     "szi": -46599.68,
-     "entry": 138.304,
-     "lev": 5.0,
-     "liq": 365.1213712778,
-     "value": 6567292.9024,
-     "iso": false,
-     "margin": 1313458.58048
-    },
-    "xyz:GOLD": {
-     "szi": -587.9403,
-     "entry": 3851.74,
-     "lev": 4.0,
-     "liq": 21934.7539623763,
-     "value": 2141807.71887,
-     "iso": false,
-     "margin": 535451.929717
-    },
-    "xyz:AAPL": {
-     "szi": 19000.0,
-     "entry": 344.195,
-     "lev": 4.0,
-     "liq": null,
-     "value": 6538850.0,
-     "iso": false,
-     "margin": 1634712.5
-    },
-    "xyz:GOOGL": {
-     "szi": -40800.0,
-     "entry": 293.101,
-     "lev": 6.0,
-     "liq": 552.7153196633,
-     "value": 11848728.0,
-     "iso": false,
-     "margin": 1974788.0
-    },
-    "xyz:SILVER": {
-     "szi": -79685.76,
-     "entry": 56.8349,
-     "lev": 3.0,
-     "liq": 177.6926055139,
-     "value": 3405052.21056,
-     "iso": false,
-     "margin": 1135017.40352
-    },
-    "xyz:SP500": {
-     "szi": 761.682,
-     "entry": 7329.75,
-     "lev": 8.0,
-     "liq": null,
-     "value": 5637513.1548,
-     "iso": false,
-     "margin": 704689.14435
-    },
-    "xyz:ANT": {
-     "szi": -8819.0,
-     "entry": 140.8432,
-     "lev": 3.0,
-     "liq": 1341.6093412297,
-     "value": 1384406.62,
-     "iso": false,
-     "margin": 461468.873333
-    }
-   }
-  },
-  "0xd487e26c62ed8c28ce3cc70b5791e501c2934982": {
-   "equity": 1408507.01828269,
-   "positions": {
-    "ZEC": {
-     "szi": -2.1,
-     "entry": 1357.4857,
-     "lev": 10.0,
-     "liq": 615177.643954195,
-     "value": 1685.523,
-     "iso": false,
-     "margin": 168.5523
-    },
-    "xyz:NVDA": {
-     "szi": -1.0,
-     "entry": 153.79,
-     "lev": 5.0,
-     "liq": 1290328.4593038093,
-     "value": 140.93,
-     "iso": false,
-     "margin": 28.186
-    },
-    "xyz:DRAM": {
-     "szi": -25000.0,
-     "entry": 39.22969,
-     "lev": 20.0,
-     "liq": 92.8512207129,
-     "value": 999625.0,
-     "iso": false,
-     "margin": 49981.25
-    },
-    "xyz:ANT": {
-     "szi": 1350.0,
-     "entry": 153.2066,
-     "lev": 10.0,
-     "liq": null,
-     "value": 211923.0,
-     "iso": false,
-     "margin": 21192.3
-    }
-   }
-  },
-  "0xda744273f80b22412417f7cfe0503f3d721f987d": {
-   "equity": 2377740.84216059,
-   "positions": {
-    "BTC": {
-     "szi": 40.33332,
-     "entry": 53087.5,
-     "lev": 20.0,
-     "liq": null,
-     "value": 1990409.00868,
-     "iso": false,
-     "margin": 99520.450434
-    }
-   }
-  },
-  "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": {
-   "equity": 6807283.101956001,
-   "positions": {
-    "SOL": {
-     "szi": 383265.08,
-     "entry": 70.4929,
-     "lev": 3.0,
-     "liq": 34.7144127656,
-     "value": 22999354.18572,
-     "iso": false,
-     "margin": 7666451.39524
-    }
-   }
-  },
-  "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e": {
-   "equity": 174665.52759487,
-   "positions": {}
-  },
-  "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688": {
-   "equity": 897236.69461525,
-   "positions": {
-    "BTC": {
-     "szi": 10.0,
-     "entry": 54804.3,
-     "lev": 20.0,
-     "liq": null,
-     "value": 493490.0,
-     "iso": false,
-     "margin": 24674.5
-    },
-    "ETH": {
-     "szi": 202.5,
-     "entry": 1529.45,
-     "lev": 20.0,
-     "liq": null,
-     "value": 319302.0,
-     "iso": false,
-     "margin": 15965.1
-    },
-    "SOL": {
-     "szi": 700.0,
-     "entry": 76.3661,
-     "lev": 20.0,
-     "liq": null,
-     "value": 42006.3,
-     "iso": false,
-     "margin": 2100.315
-    },
-    "AVAX": {
-     "szi": 500.0,
-     "entry": 7.2773,
-     "lev": 10.0,
-     "liq": null,
-     "value": 2863.6,
-     "iso": false,
-     "margin": 286.36
-    },
-    "ARB": {
-     "szi": 70000.0,
-     "entry": 0.13362,
-     "lev": 10.0,
-     "liq": null,
-     "value": 7385.7,
-     "iso": false,
-     "margin": 738.57
-    },
-    "SUI": {
-     "szi": 10000.0,
-     "entry": 0.76728,
-     "lev": 10.0,
-     "liq": null,
-     "value": 5681.5,
-     "iso": false,
-     "margin": 568.15
-    },
-    "LINK": {
-     "szi": 1100.0,
-     "entry": 9.47771,
-     "lev": 10.0,
-     "liq": null,
-     "value": 8583.41,
-     "iso": false,
-     "margin": 858.341
-    },
-    "XRP": {
-     "szi": 50000.0,
-     "entry": 1.030818,
-     "lev": 20.0,
-     "liq": null,
-     "value": 40135.0,
-     "iso": false,
-     "margin": 2006.75
-    },
-    "AAVE": {
-     "szi": 150.0,
-     "entry": 102.7076,
-     "lev": 10.0,
-     "liq": null,
-     "value": 14179.8,
-     "iso": false,
-     "margin": 1417.98
-    },
-    "WLD": {
-     "szi": 50000.0,
-     "entry": 0.28765,
-     "lev": 10.0,
-     "liq": null,
-     "value": 12707.5,
-     "iso": false,
-     "margin": 1270.75
-    },
-    "UNI": {
-     "szi": 6000.0,
-     "entry": 5.25955,
-     "lev": 10.0,
-     "liq": null,
-     "value": 26797.8,
-     "iso": false,
-     "margin": 2679.78
-    },
-    "ZRO": {
-     "szi": 90000.0,
-     "entry": 0.68361,
-     "lev": 5.0,
-     "liq": null,
-     "value": 55760.4,
-     "iso": false,
-     "margin": 11152.08
-    },
-    "NEAR": {
-     "szi": 6000.0,
-     "entry": 2.94759,
-     "lev": 10.0,
-     "liq": null,
-     "value": 13303.8,
-     "iso": false,
-     "margin": 1330.38
-    },
-    "JUP": {
-     "szi": 5000.0,
-     "entry": 0.22895,
-     "lev": 10.0,
-     "liq": null,
-     "value": 978.55,
-     "iso": false,
-     "margin": 97.855
-    },
-    "ETC": {
-     "szi": 2500.0,
-     "entry": 5.9886,
-     "lev": 5.0,
-     "liq": null,
-     "value": 12227.5,
-     "iso": false,
-     "margin": 2445.5
-    },
-    "ONDO": {
-     "szi": 10000.0,
-     "entry": 0.239141,
-     "lev": 10.0,
-     "liq": null,
-     "value": 1538.6,
-     "iso": false,
-     "margin": 153.86
-    },
-    "ETHFI": {
-     "szi": 2000.0,
-     "entry": 0.5,
-     "lev": 5.0,
-     "liq": null,
-     "value": 691.76,
-     "iso": false,
-     "margin": 138.352
-    },
-    "MNT": {
-     "szi": 120000.0,
-     "entry": 0.2482,
-     "lev": 5.0,
-     "liq": null,
-     "value": 23265.6,
-     "iso": false,
-     "margin": 4653.12
-    },
-    "HYPE": {
-     "szi": 1500.0,
-     "entry": 72.1937,
-     "lev": 3.0,
-     "liq": null,
-     "value": 104871.0,
-     "iso": false,
-     "margin": 34957.0
-    },
-    "PUMP": {
-     "szi": 7000000.0,
-     "entry": 0.003432,
-     "lev": 3.0,
-     "liq": null,
-     "value": 21350.0,
-     "iso": false,
-     "margin": 7116.666666
-    },
-    "XPL": {
-     "szi": 1000000.0,
-     "entry": 0.029398,
-     "lev": 5.0,
-     "liq": null,
-     "value": 23857.0,
-     "iso": false,
-     "margin": 4771.4
-    },
-    "WLFI": {
-     "szi": 800000.0,
-     "entry": 0.007732,
-     "lev": 5.0,
-     "liq": null,
-     "value": 5235.2,
-     "iso": false,
-     "margin": 1047.04
-    },
-    "ASTER": {
-     "szi": 90000.0,
-     "entry": 0.585249,
-     "lev": 3.0,
-     "liq": null,
-     "value": 35928.0,
-     "iso": false,
-     "margin": 11976.0
-    },
-    "ZEC": {
-     "szi": 10.0,
-     "entry": 751.5203,
-     "lev": 5.0,
-     "liq": null,
-     "value": 8026.3,
-     "iso": false,
-     "margin": 1605.26
-    },
-    "AERO": {
-     "szi": 20000.0,
-     "entry": 0.493896,
-     "lev": 3.0,
-     "liq": null,
-     "value": 8177.0,
-     "iso": false,
-     "margin": 2725.666666
-    },
-    "CHIP": {
-     "szi": 40000.0,
-     "entry": 0.020554,
-     "lev": 3.0,
-     "liq": null,
-     "value": 774.08,
-     "iso": false,
-     "margin": 258.026666
-    },
-    "PONS": {
-     "szi": 30000.0,
-     "entry": 0.135997,
-     "lev": 3.0,
-     "liq": null,
-     "value": 3750.3,
-     "iso": false,
-     "margin": 1250.1
-    },
-    "xyz:XYZ100": {
-     "szi": 0.3,
-     "entry": 27305.46,
-     "lev": 7.0,
-     "liq": null,
-     "value": 8361.0,
-     "iso": false,
-     "margin": 1194.428571
-    },
-    "xyz:NVDA": {
-     "szi": 250.0,
-     "entry": 148.621,
-     "lev": 10.0,
-     "liq": null,
-     "value": 35232.5,
-     "iso": false,
-     "margin": 3523.25
-    },
-    "xyz:GOLD": {
-     "szi": 13.0,
-     "entry": 3655.22,
-     "lev": 4.0,
-     "liq": 2826.1418679749,
-     "value": 47357.7,
-     "iso": true,
-     "margin": 11352.652602
-    },
-    "xyz:COIN": {
-     "szi": 150.0,
-     "entry": 114.939,
-     "lev": 10.0,
-     "liq": 72.8374810175,
-     "value": 14786.4,
-     "iso": true,
-     "margin": 4407.058955
-    },
-    "xyz:SNDK": {
-     "szi": 100.0,
-     "entry": 87.787,
-     "lev": 3.0,
-     "liq": null,
-     "value": 8748.1,
-     "iso": false,
-     "margin": 2916.033333
-    },
-    "xyz:CRCL": {
-     "szi": 200.0,
-     "entry": 51.402,
-     "lev": 10.0,
-     "liq": null,
-     "value": 9606.2,
-     "iso": false,
-     "margin": 960.62
-    },
-    "xyz:SILVER": {
-     "szi": 500.0,
-     "entry": 44.3176,
-     "lev": 3.0,
-     "liq": null,
-     "value": 21365.5,
-     "iso": false,
-     "margin": 7121.833333
-    }
-   }
-  },
-  "0x9db82c502472d76742fdd69609dfcc6e01327401": {
-   "equity": 491274.26302209997,
-   "positions": {
-    "ETH": {
-     "szi": 0.2547,
-     "entry": 1539.34,
-     "lev": 5.0,
-     "liq": null,
-     "value": 401.61096,
-     "iso": false,
-     "margin": 80.322192
-    },
-    "LDO": {
-     "szi": 27845.8,
-     "entry": 0.27804,
-     "lev": 5.0,
-     "liq": null,
-     "value": 6032.79257,
-     "iso": false,
-     "margin": 1206.558514
-    },
-    "NEAR": {
-     "szi": 13.1,
-     "entry": 3.86967,
-     "lev": 10.0,
-     "liq": null,
-     "value": 29.04663,
-     "iso": false,
-     "margin": 2.904663
-    },
-    "TAO": {
-     "szi": 0.034,
-     "entry": 247.548,
-     "lev": 5.0,
-     "liq": null,
-     "value": 6.04452,
-     "iso": false,
-     "margin": 1.208904
-    },
-    "ENA": {
-     "szi": 470.0,
-     "entry": 0.20885,
-     "lev": 5.0,
-     "liq": null,
-     "value": 60.3809,
-     "iso": false,
-     "margin": 12.07618
-    },
-    "MNT": {
-     "szi": 84288.9,
-     "entry": 0.34816,
-     "lev": 5.0,
-     "liq": null,
-     "value": 16341.931932,
-     "iso": false,
-     "margin": 3268.386386
-    },
-    "GRASS": {
-     "szi": 3620.9,
-     "entry": 0.26901,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1107.560892,
-     "iso": false,
-     "margin": 369.186964
-    },
-    "HYPE": {
-     "szi": 0.19,
-     "entry": 56.174,
-     "lev": 3.0,
-     "liq": null,
-     "value": 13.28366,
-     "iso": false,
-     "margin": 4.427886
-    },
-    "TRUMP": {
-     "szi": 450.2,
-     "entry": 0.90727,
-     "lev": 3.0,
-     "liq": null,
-     "value": 335.727646,
-     "iso": false,
-     "margin": 111.909215
-    },
-    "VVV": {
-     "szi": 1.85,
-     "entry": 21.6969,
-     "lev": 3.0,
-     "liq": null,
-     "value": 61.72525,
-     "iso": false,
-     "margin": 20.575083
-    },
-    "XPL": {
-     "szi": 434.0,
-     "entry": 0.066578,
-     "lev": 1.0,
-     "liq": 0.0006178996,
-     "value": 10.353938,
-     "iso": true,
-     "margin": 10.099178
-    },
-    "ZEC": {
-     "szi": 2.85,
-     "entry": 641.3755,
-     "lev": 5.0,
-     "liq": null,
-     "value": 2287.4955,
-     "iso": false,
-     "margin": 457.4991
-    },
-    "xyz:NVDA": {
-     "szi": 55.714,
-     "entry": 137.243,
-     "lev": 2.0,
-     "liq": 62.1344150861,
-     "value": 7851.77402,
-     "iso": true,
-     "margin": 4563.105058
-    },
-    "xyz:INTC": {
-     "szi": 8.69,
-     "entry": 58.1257,
-     "lev": 1.0,
-     "liq": 0.3047104355,
-     "value": 490.62871,
-     "iso": true,
-     "margin": 488.113173
-    },
-    "xyz:MU": {
-     "szi": 0.044,
-     "entry": 867.841,
-     "lev": 1.0,
-     "liq": 26.050215311,
-     "value": 33.22,
-     "iso": true,
-     "margin": 32.131101
-    },
-    "xyz:SKHX": {
-     "szi": 3.607,
-     "entry": 886.658,
-     "lev": 2.0,
-     "liq": 469.3955673909,
-     "value": 3130.33495,
-     "iso": true,
-     "margin": 1521.880629
-    },
-    "xyz:BABA": {
-     "szi": 41.943,
-     "entry": 85.738,
-     "lev": 2.0,
-     "liq": 45.4744900661,
-     "value": 3565.490544,
-     "iso": true,
-     "margin": 1753.520834
-    },
-    "xyz:CL": {
-     "szi": -0.271,
-     "entry": 96.652,
-     "lev": 1.0,
-     "liq": 185.5494734947,
-     "value": 21.951,
-     "iso": true,
-     "margin": 29.590005
-    },
-    "xyz:USAR": {
-     "szi": 1245.24,
-     "entry": 5.7298,
-     "lev": 1.0,
-     "liq": 0.0256401395,
-     "value": 8064.049716,
-     "iso": true,
-     "margin": 8033.717995
-    },
-    "xyz:CRWV": {
-     "szi": 116.65,
-     "entry": 55.7748,
-     "lev": 2.0,
-     "liq": 29.2022069619,
-     "value": 6573.57745,
-     "iso": true,
-     "margin": 3337.46188
-    },
-    "xyz:HIMS": {
-     "szi": 843.55,
-     "entry": 13.8969,
-     "lev": 2.0,
-     "liq": 4.1594170926,
-     "value": 11212.4666,
-     "iso": true,
-     "margin": 7879.224126
-    },
-    "xyz:SP500": {
-     "szi": -0.164,
-     "entry": 7336.31,
-     "lev": 2.0,
-     "liq": 11069.4308802222,
-     "value": 1213.8296,
-     "iso": true,
-     "margin": 619.710931
-    },
-    "xyz:PURRDAT": {
-     "szi": 1.0,
-     "entry": 6.716097,
-     "lev": 2.0,
-     "liq": 4.0217221053,
-     "value": 8.5582,
-     "iso": true,
-     "margin": 4.737564
-    },
-    "xyz:CBRS": {
-     "szi": 0.35,
-     "entry": 115.3926,
-     "lev": 2.0,
-     "liq": 39.8486165414,
-     "value": 45.2935,
-     "iso": true,
-     "margin": 32.043835
-    },
-    "xyz:SPCX": {
-     "szi": 2.21,
-     "entry": 120.7171,
-     "lev": 2.0,
-     "liq": 62.3517415013,
-     "value": 342.9478,
-     "iso": true,
-     "margin": 208.595385
-    },
-    "xyz:QNT": {
-     "szi": 0.13,
-     "entry": 59.6973,
-     "lev": 1.0,
-     "liq": 1.1124939271,
-     "value": 8.28282,
-     "iso": true,
-     "margin": 8.145427
-    },
-    "xyz:NBIS": {
-     "szi": 0.18,
-     "entry": 79.288,
-     "lev": 2.0,
-     "liq": 42.5919298246,
-     "value": 16.9425,
-     "iso": true,
-     "margin": 9.65928
-    },
-    "xyz:BOT": {
-     "szi": 239.5,
-     "entry": 22.5368,
-     "lev": 2.0,
-     "liq": 11.8216353807,
-     "value": 5901.759,
-     "iso": true,
-     "margin": 3212.04141
-    },
-    "xyz:SHAZ": {
-     "szi": 1.4,
-     "entry": 17.1404,
-     "lev": 1.0,
-     "liq": null,
-     "value": 43.967,
-     "iso": true,
-     "margin": 44.488105
-    },
-    "xyz:KORU": {
-     "szi": 557.3,
-     "entry": 5.70534,
-     "lev": 1.0,
-     "liq": null,
-     "value": 3570.00807,
-     "iso": true,
-     "margin": 3618.155355
-    },
-    "xyz:IREN": {
-     "szi": 350.3,
-     "entry": 11.7986,
-     "lev": 1.0,
-     "liq": 0.0344079901,
-     "value": 4785.098,
-     "iso": true,
-     "margin": 4773.647537
-    },
-    "xyz:MRNA": {
-     "szi": -0.04,
-     "entry": 178.9301,
-     "lev": 1.0,
-     "liq": 342.5285,
-     "value": 9.9016,
-     "iso": true,
-     "margin": 4.484597
-    },
-    "xyz:SNXX": {
-     "szi": 444.7,
-     "entry": 14.66562,
-     "lev": 1.0,
-     "liq": 0.0063388186,
-     "value": 6610.4655,
-     "iso": true,
-     "margin": 6607.787571
-    },
-    "xyz:ANT": {
-     "szi": 8.05,
-     "entry": 138.2684,
-     "lev": 1.0,
-     "liq": null,
-     "value": 1263.689,
-     "iso": false,
-     "margin": 1263.689
-    },
-    "xyz:KALSHI": {
-     "szi": -127.6,
-     "entry": 39.43346,
-     "lev": 1.0,
-     "liq": 141.749022314,
-     "value": 5232.7484,
-     "iso": true,
-     "margin": 14663.144372
-    }
-   }
-  },
-  "0x166866a2845506f6b4c817482fe53b4985882ea6": {
-   "equity": 521218.22035599,
-   "positions": {
-    "BTC": {
-     "szi": 10.09819,
-     "entry": 49500.4,
-     "lev": 5.0,
-     "liq": null,
-     "value": 498335.57831,
-     "iso": false,
-     "margin": 99667.115662
-    }
-   }
-  },
-  "0x649156ebf0a350deb18a1e4835873defd4dc5349": {
-   "equity": 849363.1297868399,
-   "positions": {
-    "xyz:NVDA": {
-     "szi": 7000.0,
-     "entry": 166.495,
-     "lev": 10.0,
-     "liq": 24.5161651522,
-     "value": 986650.0,
-     "iso": false,
-     "margin": 98665.0
-    },
-    "xyz:SKHX": {
-     "szi": 444.0,
-     "entry": 890.126,
-     "lev": 10.0,
-     "liq": null,
-     "value": 385320.96,
-     "iso": false,
-     "margin": 38532.096
-    }
-   }
-  },
-  "0x2312171890250347dbf1b082bdf7950504909e92": {
-   "equity": 693327.82325935,
-   "positions": {}
-  },
-  "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802": {
-   "equity": 176346.914154,
-   "positions": {
-    "PAXG": {
-     "szi": 53.162,
-     "entry": 3761.845,
-     "lev": 2.0,
-     "liq": 314.0410314055,
-     "value": 192207.211,
-     "iso": false,
-     "margin": 96103.6055
-    }
-   }
-  },
-  "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
-   "equity": 1697915.50160524,
-   "positions": {}
   },
   "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9": {
-   "equity": 673163.9915435,
+   "equity": 673039.6585305,
    "positions": {
     "xyz:NVDA": {
      "szi": -1004.651,
      "entry": 210.0,
      "lev": 10.0,
      "liq": 506.7913630806,
-     "value": 141605.55845,
+     "value": 141635.69798,
      "iso": false,
-     "margin": 14160.555845
+     "margin": 14163.569798
     },
     "xyz:CRWV": {
      "szi": -3000.0,
      "entry": 50.5418,
      "lev": 2.0,
      "liq": 88.1789049051,
-     "value": 169059.0,
+     "value": 169074.0,
      "iso": true,
-     "margin": 108704.550451
+     "margin": 108689.550451
     },
     "xyz:SPCX": {
      "szi": -2000.0,
      "entry": 140.8769,
      "lev": 3.0,
      "liq": 208.9084788034,
-     "value": 310360.0,
+     "value": 310380.0,
      "iso": true,
-     "margin": 117902.381547
+     "margin": 117882.381547
     },
     "xyz:BE": {
      "szi": -300.0,
      "entry": 227.0533,
      "lev": 2.0,
      "liq": 324.9691765746,
-     "value": 63396.0,
+     "value": 63402.0,
      "iso": true,
-     "margin": 38969.290621
+     "margin": 38963.290621
     },
     "xyz:AAOI": {
      "szi": -2000.0,
      "entry": 44.12,
      "lev": 2.0,
      "liq": 82.2813721529,
-     "value": 63974.0,
+     "value": 63994.0,
      "iso": true,
-     "margin": 108816.881521
+     "margin": 108796.881521
     },
     "xyz:ANT": {
      "szi": 1.0,
      "entry": 84.994,
      "lev": 2.0,
      "liq": 43.2786494737,
-     "value": 156.97,
+     "value": 156.93,
      "iso": true,
-     "margin": 115.855283
+     "margin": 115.815283
     }
    }
-  },
-  "0xcefd7652228a8619d0af5b95389cd49387cd30e0": {
-   "equity": 1123029.15785852,
-   "positions": {}
   },
   "0xac5c66fbad98b49979cd1cbaa800ace76e947866": {
    "equity": 118196.92566946,
    "positions": {}
   },
   "0x3f96c4df1e76902985d3dbd979af54b487f29671": {
-   "equity": 97003.2809818,
+   "equity": 97003.2810858,
    "positions": {
     "PUMP": {
      "szi": 2.0,
      "entry": 0.003387,
      "lev": 1.0,
      "liq": 7.3684e-06,
-     "value": 0.0061,
+     "value": 0.006104,
      "iso": true,
-     "margin": 0.006086
+     "margin": 0.00609
     },
     "xyz:SPCX": {
      "szi": 0.01,
      "entry": 179.0699,
      "lev": 1.0,
      "liq": 3.7497435897,
-     "value": 1.5518,
+     "value": 1.5519,
      "iso": true,
-     "margin": 1.51524
+     "margin": 1.51534
     }
    }
   },
   "0xdd73867db0b7cf9e5b075a6f98bd260e2389a538": {
-   "equity": 176629.9357849,
+   "equity": 176569.08386990003,
    "positions": {
     "ENA": {
      "szi": -154583.0,
      "entry": 0.129377,
      "lev": 3.0,
      "liq": 0.1642602301,
-     "value": 19860.82384,
+     "value": 19879.528383,
      "iso": true,
-     "margin": 6800.607273
+     "margin": 6781.90273
     },
     "VIRTUAL": {
      "szi": -60945.8,
      "entry": 0.32766,
      "lev": 3.0,
      "liq": 0.397535528,
-     "value": 19488.029008,
+     "value": 19491.685756,
      "iso": true,
-     "margin": 7162.90385
+     "margin": 7159.247102
     },
     "VVV": {
      "szi": 656.18,
      "entry": 30.5062,
      "lev": 3.0,
      "liq": 24.4357171947,
-     "value": 21893.4457,
+     "value": 21928.87942,
      "iso": true,
-     "margin": 8531.588276
+     "margin": 8567.021996
     },
     "ASTER": {
      "szi": -49788.0,
      "entry": 0.401431,
      "lev": 5.0,
      "liq": 2.8536304677,
-     "value": 19875.3696,
+     "value": 19887.8166,
      "iso": false,
-     "margin": 3975.07392
+     "margin": 3977.56332
     },
     "ZEC": {
      "szi": -24.92,
      "entry": 801.8473,
      "lev": 3.0,
      "liq": 1018.6352634717,
-     "value": 20004.53,
+     "value": 20025.9612,
      "iso": true,
-     "margin": 6649.080304
+     "margin": 6627.649104
     },
     "LIT": {
      "szi": 4359.0,
      "entry": 2.295546,
      "lev": 3.0,
      "liq": 1.7032991168,
-     "value": 11199.631008,
+     "value": 11198.271,
      "iso": true,
-     "margin": 4517.418243
+     "margin": 4516.058235
     },
     "GRAM": {
      "szi": -27250.0,
      "entry": 0.733575,
      "lev": 3.0,
      "liq": 0.8893221347,
-     "value": 20041.0125,
+     "value": 20061.1775,
      "iso": true,
-     "margin": 6616.418488
+     "margin": 6596.253488
     }
    }
-  },
-  "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f": {
-   "equity": 266480.16641016,
-   "positions": {
-    "xyz:ANT": {
-     "szi": -875.0,
-     "entry": 107.1846,
-     "lev": 10.0,
-     "liq": 440.126992148,
-     "value": 137348.75,
-     "iso": false,
-     "margin": 13734.875
-    }
-   }
-  },
-  "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": {
-   "equity": 308165.19185966,
-   "positions": {
-    "HYPE": {
-     "szi": 12331.17,
-     "entry": 65.298,
-     "lev": 10.0,
-     "liq": 58.2006239116,
-     "value": 862121.41938,
-     "iso": true,
-     "margin": 180323.721198
-    },
-    "xyz:ANT": {
-     "szi": -1271.73,
-     "entry": 158.0205,
-     "lev": 10.0,
-     "liq": 244.0592476885,
-     "value": 199623.4581,
-     "iso": false,
-     "margin": 19962.34581
-    }
-   }
-  },
-  "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": {
-   "equity": 1764801.9324796002,
-   "positions": {
-    "xyz:NBIS": {
-     "szi": 1968.89,
-     "entry": 102.0243,
-     "lev": 10.0,
-     "liq": 69.988774585,
-     "value": 185321.77125,
-     "iso": true,
-     "margin": 54411.582777
-    },
-    "xyz:NET": {
-     "szi": -513.45,
-     "entry": 389.6703,
-     "lev": 10.0,
-     "liq": 408.4220334655,
-     "value": 202853.826,
-     "iso": true,
-     "margin": 17335.681737
-    },
-    "xyz:ANT": {
-     "szi": -6762.08,
-     "entry": 135.2348,
-     "lev": 10.0,
-     "liq": 388.1752862319,
-     "value": 1061443.6976,
-     "iso": false,
-     "margin": 106144.36976
-    }
-   }
-  },
-  "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": {
-   "equity": 110717.288908,
-   "positions": {
-    "BTC": {
-     "szi": -0.12078,
-     "entry": 49663.5,
-     "lev": 40.0,
-     "liq": 868153.4788075043,
-     "value": 5960.493,
-     "iso": false,
-     "margin": 149.012325
-    },
-    "ETH": {
-     "szi": -19.6917,
-     "entry": 1422.0,
-     "lev": 25.0,
-     "liq": 6562.1032463463,
-     "value": 31051.054062,
-     "iso": false,
-     "margin": 1242.042162
-    },
-    "NEAR": {
-     "szi": 3043.5,
-     "entry": 3.28675,
-     "lev": 10.0,
-     "liq": null,
-     "value": 6748.35255,
-     "iso": false,
-     "margin": 674.835255
-    },
-    "HYPE": {
-     "szi": 696.52,
-     "entry": 73.8553,
-     "lev": 10.0,
-     "liq": null,
-     "value": 48696.49928,
-     "iso": false,
-     "margin": 4869.649928
-    },
-    "ZEC": {
-     "szi": 54.25,
-     "entry": 828.793,
-     "lev": 10.0,
-     "liq": null,
-     "value": 43549.1875,
-     "iso": false,
-     "margin": 4354.91875
-    },
-    "LIT": {
-     "szi": 19230.0,
-     "entry": 3.53804,
-     "lev": 5.0,
-     "liq": null,
-     "value": 49407.86976,
-     "iso": false,
-     "margin": 9881.573952
-    }
-   }
-  },
-  "0x782e432267376f377585fc78092d998f8442ab83": {
-   "equity": 171186.57303891997,
-   "positions": {
-    "ETH": {
-     "szi": -75.0,
-     "entry": 2520.92,
-     "lev": 20.0,
-     "liq": 3800.3614634771,
-     "value": 118264.5,
-     "iso": false,
-     "margin": 5913.225
-    }
-   }
-  },
-  "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290": {
-   "equity": 197652.83413571,
-   "positions": {
-    "ATOM": {
-     "szi": 3500.0,
-     "entry": 1.5091,
-     "lev": 5.0,
-     "liq": null,
-     "value": 3287.9,
-     "iso": false,
-     "margin": 657.58
-    },
-    "OP": {
-     "szi": 40000.0,
-     "entry": 0.09465,
-     "lev": 5.0,
-     "liq": null,
-     "value": 2539.2,
-     "iso": false,
-     "margin": 507.84
-    },
-    "APT": {
-     "szi": 8000.0,
-     "entry": 0.3519,
-     "lev": 10.0,
-     "liq": null,
-     "value": 2738.4,
-     "iso": false,
-     "margin": 273.84
-    },
-    "AAVE": {
-     "szi": 5.0,
-     "entry": 87.388,
-     "lev": 10.0,
-     "liq": null,
-     "value": 472.66,
-     "iso": false,
-     "margin": 47.266
-    },
-    "COMP": {
-     "szi": -110.0,
-     "entry": 11.6347,
-     "lev": 5.0,
-     "liq": 1443.9979824959,
-     "value": 1096.326,
-     "iso": false,
-     "margin": 219.2652
-    },
-    "RUNE": {
-     "szi": -7800.0,
-     "entry": 0.474,
-     "lev": 5.0,
-     "liq": 20.7016694967,
-     "value": 3729.57,
-     "iso": false,
-     "margin": 745.914
-    },
-    "TRB": {
-     "szi": 100.0,
-     "entry": 11.3434,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1211.2,
-     "iso": false,
-     "margin": 403.733333
-    },
-    "BIGTIME": {
-     "szi": 300000.0,
-     "entry": 0.004685,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1214.7,
-     "iso": false,
-     "margin": 404.9
-    },
-    "ADA": {
-     "szi": -5000.0,
-     "entry": 0.125984,
-     "lev": 10.0,
-     "liq": 33.1780590061,
-     "value": 635.25,
-     "iso": false,
-     "margin": 63.525
-    },
-    "GAS": {
-     "szi": 100.0,
-     "entry": 1.0409,
-     "lev": 3.0,
-     "liq": null,
-     "value": 89.617,
-     "iso": false,
-     "margin": 29.872333
-    },
-    "NEAR": {
-     "szi": 30.0,
-     "entry": 4.63,
-     "lev": 10.0,
-     "liq": null,
-     "value": 66.519,
-     "iso": false,
-     "margin": 6.6519
-    },
-    "MEME": {
-     "szi": 4600000.0,
-     "entry": 0.000383,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1679.0,
-     "iso": false,
-     "margin": 559.666666
-    },
-    "CAKE": {
-     "szi": 1300.0,
-     "entry": 1.40976,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1977.3,
-     "iso": false,
-     "margin": 659.1
-    },
-    "ETC": {
-     "szi": 1000.0,
-     "entry": 4.8721,
-     "lev": 5.0,
-     "liq": null,
-     "value": 4891.0,
-     "iso": false,
-     "margin": 978.2
-    },
-    "ETHFI": {
-     "szi": -8000.0,
-     "entry": 0.5906,
-     "lev": 5.0,
-     "liq": 20.0638115093,
-     "value": 2767.04,
-     "iso": false,
-     "margin": 553.408
-    },
-    "MNT": {
-     "szi": -1500.0,
-     "entry": 0.2745,
-     "lev": 5.0,
-     "liq": 105.356181383,
-     "value": 290.82,
-     "iso": false,
-     "margin": 58.164
-    },
-    "TNSR": {
-     "szi": 12500.0,
-     "entry": 0.05729,
-     "lev": 3.0,
-     "liq": null,
-     "value": 167.5,
-     "iso": false,
-     "margin": 55.833333
-    },
-    "SAGA": {
-     "szi": -60000.0,
-     "entry": 0.017,
-     "lev": 3.0,
-     "liq": 2.4897056755,
-     "value": 652.8,
-     "iso": false,
-     "margin": 217.6
-    },
-    "MERL": {
-     "szi": 90000.0,
-     "entry": 0.02617,
-     "lev": 3.0,
-     "liq": null,
-     "value": 2328.03,
-     "iso": false,
-     "margin": 776.01
-    },
-    "GOAT": {
-     "szi": -328000.0,
-     "entry": 0.015107,
-     "lev": 3.0,
-     "liq": 0.4632267211,
-     "value": 3208.824,
-     "iso": false,
-     "margin": 1069.608
-    },
-    "GRASS": {
-     "szi": -15000.0,
-     "entry": 0.45661,
-     "lev": 3.0,
-     "liq": 10.2213327018,
-     "value": 4590.45,
-     "iso": false,
-     "margin": 1530.15
-    },
-    "PURR": {
-     "szi": -54000.0,
-     "entry": 0.082092,
-     "lev": 3.0,
-     "liq": 2.8310977505,
-     "value": 4149.738,
-     "iso": false,
-     "margin": 1383.246
-    },
-    "ME": {
-     "szi": 3000.0,
-     "entry": 0.03466,
-     "lev": 3.0,
-     "liq": null,
-     "value": 93.48,
-     "iso": false,
-     "margin": 31.16
-    },
-    "BIO": {
-     "szi": -108000.0,
-     "entry": 0.029048,
-     "lev": 3.0,
-     "liq": 1.3896243753,
-     "value": 1349.892,
-     "iso": false,
-     "margin": 449.964
-    },
-    "MELANIA": {
-     "szi": 2000.0,
-     "entry": 0.14051,
-     "lev": 3.0,
-     "liq": null,
-     "value": 85.18,
-     "iso": false,
-     "margin": 28.393333
-    },
-    "NIL": {
-     "szi": 3000.0,
-     "entry": 0.032043,
-     "lev": 3.0,
-     "liq": null,
-     "value": 104.052,
-     "iso": false,
-     "margin": 34.684
-    },
-    "SYRUP": {
-     "szi": -25000.0,
-     "entry": 0.229437,
-     "lev": 3.0,
-     "liq": 6.0173656211,
-     "value": 1704.6,
-     "iso": false,
-     "margin": 568.2
-    },
-    "PUMP": {
-     "szi": -1200000.0,
-     "entry": 0.003043,
-     "lev": 5.0,
-     "liq": 0.1407625375,
-     "value": 3660.0,
-     "iso": false,
-     "margin": 732.0
-    },
-    "WLFI": {
-     "szi": -208000.0,
-     "entry": 0.007011,
-     "lev": 3.0,
-     "liq": 0.0084224197,
-     "value": 1361.152,
-     "iso": true,
-     "margin": 565.897618
-    },
-    "AVNT": {
-     "szi": -36000.0,
-     "entry": 0.055591,
-     "lev": 5.0,
-     "liq": 4.4346775576,
-     "value": 1904.94,
-     "iso": false,
-     "margin": 380.988
-    },
-    "STBL": {
-     "szi": -359981.0,
-     "entry": 0.042732,
-     "lev": 3.0,
-     "liq": 0.4269044182,
-     "value": 4947.938845,
-     "iso": false,
-     "margin": 1649.312948
-    },
-    "2Z": {
-     "szi": 6000.0,
-     "entry": 0.028463,
-     "lev": 3.0,
-     "liq": null,
-     "value": 81.15,
-     "iso": false,
-     "margin": 27.05
-    },
-    "MON": {
-     "szi": -152000.0,
-     "entry": 0.02738,
-     "lev": 3.0,
-     "liq": 1.0466678689,
-     "value": 1350.064,
-     "iso": false,
-     "margin": 450.021333
-    },
-    "MEGA": {
-     "szi": -130000.0,
-     "entry": 0.043021,
-     "lev": 3.0,
-     "liq": 1.1805213887,
-     "value": 4738.24,
-     "iso": false,
-     "margin": 1579.413333
-    },
-    "CC": {
-     "szi": -57800.0,
-     "entry": 0.068156,
-     "lev": 3.0,
-     "liq": 2.6629274416,
-     "value": 5187.6656,
-     "iso": false,
-     "margin": 1729.221866
-    },
-    "STABLE": {
-     "szi": 110000.0,
-     "entry": 0.016378,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1396.45,
-     "iso": false,
-     "margin": 465.483333
-    },
-    "FOGO": {
-     "szi": 500000.0,
-     "entry": 0.006331,
-     "lev": 3.0,
-     "liq": null,
-     "value": 668.0,
-     "iso": false,
-     "margin": 222.666666
-    },
-    "CHIP": {
-     "szi": 60000.0,
-     "entry": 0.019511,
-     "lev": 3.0,
-     "liq": null,
-     "value": 1161.12,
-     "iso": false,
-     "margin": 387.04
-    },
-    "GRAM": {
-     "szi": 2200.0,
-     "entry": 0.915779,
-     "lev": 5.0,
-     "liq": null,
-     "value": 1617.99,
-     "iso": false,
-     "margin": 323.598
-    },
-    "CASHCAT": {
-     "szi": -89000.0,
-     "entry": 0.049558,
-     "lev": 3.0,
-     "liq": 1.7177084329,
-     "value": 4146.51,
-     "iso": false,
-     "margin": 1382.17
-    },
-    "PONS": {
-     "szi": -20000.0,
-     "entry": 0.426523,
-     "lev": 3.0,
-     "liq": 7.5614870264,
-     "value": 2500.2,
-     "iso": false,
-     "margin": 833.4
-    },
-    "xyz:COIN": {
-     "szi": 30.0,
-     "entry": 97.842,
-     "lev": 10.0,
-     "liq": null,
-     "value": 2957.28,
-     "iso": true,
-     "margin": 3315.600125
-    },
-    "xyz:SNDK": {
-     "szi": -20.0,
-     "entry": 88.2,
-     "lev": 10.0,
-     "liq": 8350.2322515238,
-     "value": 1749.6,
-     "iso": false,
-     "margin": 174.96
-    },
-    "xyz:NATGAS": {
-     "szi": 30.0,
-     "entry": 3.4962,
-     "lev": 10.0,
-     "liq": null,
-     "value": 92.478,
-     "iso": true,
-     "margin": 200.062197
-    },
-    "xyz:EWT": {
-     "szi": -15.0,
-     "entry": 73.2736,
-     "lev": 10.0,
-     "liq": 272.7912081951,
-     "value": 1129.92,
-     "iso": true,
-     "margin": 3064.244826
-    },
-    "xyz:ZHIPU": {
-     "szi": 60.0,
-     "entry": 58.588,
-     "lev": 10.0,
-     "liq": 2.8515527544,
-     "value": 3491.64,
-     "iso": true,
-     "margin": 3329.101493
-    },
-    "xyz:GIGADEV": {
-     "szi": 39.0,
-     "entry": 32.1776,
-     "lev": 10.0,
-     "liq": 3.3567518758,
-     "value": 1163.175,
-     "iso": true,
-     "margin": 1038.807343
-    },
-    "xyz:KORU": {
-     "szi": 300.0,
-     "entry": 6.66781,
-     "lev": 10.0,
-     "liq": 0.9557077193,
-     "value": 1921.77,
-     "iso": true,
-     "margin": 1649.3933
-    }
-   }
-  },
-  "0x767f6dcea7e1d520a3b7ac251b30178a79eb2ab0": {
-   "equity": 9.9e-07,
-   "positions": {}
-  },
-  "0xa080a84c8eeb300316732bea69318bc2c3f258e3": {
-   "equity": 116716.20673501,
-   "positions": {}
-  },
-  "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352": {
-   "equity": 1646326.705662,
-   "positions": {
-    "BTC": {
-     "szi": -35.80026,
-     "entry": 47921.4,
-     "lev": 6.0,
-     "liq": 88404.843591556,
-     "value": 1766742.831,
-     "iso": false,
-     "margin": 294457.1385
-    },
-    "ENA": {
-     "szi": -490000.0,
-     "entry": 0.09,
-     "lev": 2.0,
-     "liq": 2.8799877245,
-     "value": 62955.2,
-     "iso": false,
-     "margin": 31477.6
-    },
-    "GRASS": {
-     "szi": 504457.5,
-     "entry": 0.37544,
-     "lev": 3.0,
-     "liq": null,
-     "value": 154379.128725,
-     "iso": false,
-     "margin": 51459.709575
-    },
-    "ZEC": {
-     "szi": 140.0,
-     "entry": 675.0,
-     "lev": 2.0,
-     "liq": null,
-     "value": 112385.0,
-     "iso": false,
-     "margin": 56192.5
-    },
-    "LIT": {
-     "szi": -21000.0,
-     "entry": 2.05,
-     "lev": 1.0,
-     "liq": 63.8528931374,
-     "value": 53955.552,
-     "iso": false,
-     "margin": 53955.552
-    },
-    "xyz:HOOD": {
-     "szi": 1500.0,
-     "entry": 88.66,
-     "lev": 1.0,
-     "liq": null,
-     "value": 114640.5,
-     "iso": true,
-     "margin": 133285.447646
-    },
-    "xyz:GOOGL": {
-     "szi": -850.0,
-     "entry": 290.75,
-     "lev": 8.0,
-     "liq": 1915.2601856792,
-     "value": 246848.5,
-     "iso": false,
-     "margin": 30856.0625
-    },
-    "xyz:SP500": {
-     "szi": -120.0,
-     "entry": 7490.75,
-     "lev": 11.0,
-     "liq": 19081.6865039026,
-     "value": 888168.0,
-     "iso": false,
-     "margin": 80742.545454
-    }
-   }
-  },
-  "0xed48b856556a69c7c40229c9c4c829b909257c9b": {
-   "equity": 496121.1643060899,
-   "positions": {
-    "xyz:XYZ100": {
-     "szi": -294.7721,
-     "entry": 27290.17,
-     "lev": 20.0,
-     "liq": 29463.453619802,
-     "value": 8215298.427,
-     "iso": false,
-     "margin": 410764.92135
-    }
-   }
-  },
-  "0x643430283b19fa5bd70a1138b495c2b43523cdd5": {
-   "equity": 576136.7136464699,
-   "positions": {
-    "DYDX": {
-     "szi": -500000.0,
-     "entry": 0.11642,
-     "lev": 5.0,
-     "liq": 1.0572935651,
-     "value": 26920.0,
-     "iso": false,
-     "margin": 5384.0
-    },
-    "GMX": {
-     "szi": 1500.0,
-     "entry": 6.8289,
-     "lev": 3.0,
-     "liq": null,
-     "value": 10283.55,
-     "iso": false,
-     "margin": 3427.85
-    },
-    "ZRO": {
-     "szi": -50000.0,
-     "entry": 1.12106,
-     "lev": 5.0,
-     "liq": 10.6541056508,
-     "value": 30978.5,
-     "iso": false,
-     "margin": 6195.7
-    },
-    "TAO": {
-     "szi": -300.0,
-     "entry": 278.041,
-     "lev": 5.0,
-     "liq": 1850.2026084636,
-     "value": 53334.0,
-     "iso": false,
-     "margin": 10666.8
-    },
-    "HYPE": {
-     "szi": -1300.0,
-     "entry": 83.3645,
-     "lev": 3.0,
-     "liq": 474.2359492989,
-     "value": 90888.2,
-     "iso": false,
-     "margin": 30296.066666
-    },
-    "XPL": {
-     "szi": -500000.0,
-     "entry": 0.102909,
-     "lev": 3.0,
-     "liq": 1.0273115651,
-     "value": 11929.0,
-     "iso": false,
-     "margin": 3976.333333
-    },
-    "LIT": {
-     "szi": -25000.0,
-     "entry": 3.386013,
-     "lev": 3.0,
-     "liq": 22.6383833016,
-     "value": 64232.8,
-     "iso": false,
-     "margin": 21410.933333
-    },
-    "XMR": {
-     "szi": -50.0,
-     "entry": 601.083,
-     "lev": 5.0,
-     "liq": 10429.3896507818,
-     "value": 19742.7,
-     "iso": false,
-     "margin": 3948.54
-    },
-    "xyz:META": {
-     "szi": -100.0,
-     "entry": 671.426,
-     "lev": 20.0,
-     "liq": 6114.1049833463,
-     "value": 72972.0,
-     "iso": false,
-     "margin": 3648.6
-    },
-    "xyz:AAPL": {
-     "szi": 250.0,
-     "entry": 319.028,
-     "lev": 20.0,
-     "liq": null,
-     "value": 86037.5,
-     "iso": false,
-     "margin": 4301.875
-    },
-    "xyz:SKHX": {
-     "szi": 30.0,
-     "entry": 1072.005,
-     "lev": 10.0,
-     "liq": null,
-     "value": 26035.2,
-     "iso": false,
-     "margin": 2603.52
-    },
-    "xyz:DRAM": {
-     "szi": -500.0,
-     "entry": 57.56497,
-     "lev": 20.0,
-     "liq": 1116.8619966693,
-     "value": 19992.5,
-     "iso": false,
-     "margin": 999.625
-    },
-    "xyz:SKHY": {
-     "szi": 350.0,
-     "entry": 120.7163,
-     "lev": 10.0,
-     "liq": null,
-     "value": 43134.0,
-     "iso": false,
-     "margin": 4313.4
-    }
-   }
-  },
-  "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
-   "equity": 6.3e-07,
-   "positions": {}
-  },
-  "0x3f94463f2921e15350550c5664028711d40d5846": {
-   "equity": 348820.41088366,
-   "positions": {}
-  },
-  "0x24555b39d91e53c4c7811219ece75b15fd9eabc3": {
-   "equity": 154098.64229762,
-   "positions": {
-    "BTC": {
-     "szi": 4.49915,
-     "entry": 50581.8,
-     "lev": 20.0,
-     "liq": 24591.2491473987,
-     "value": 222033.0525,
-     "iso": false,
-     "margin": 11101.652625
-    },
-    "RUNE": {
-     "szi": 16555.9,
-     "entry": 0.5921,
-     "lev": 5.0,
-     "liq": null,
-     "value": 7916.203585,
-     "iso": false,
-     "margin": 1583.240717
-    },
-    "HYPE": {
-     "szi": -1199.58,
-     "entry": 74.9696,
-     "lev": 10.0,
-     "liq": 157.2468817666,
-     "value": 83867.43612,
-     "iso": false,
-     "margin": 8386.743612
-    },
-    "VVV": {
-     "szi": 63.54,
-     "entry": 23.7037,
-     "lev": 3.0,
-     "liq": null,
-     "value": 2120.0121,
-     "iso": false,
-     "margin": 706.6707
-    },
-    "ZEC": {
-     "szi": 9.96,
-     "entry": 802.8886,
-     "lev": 10.0,
-     "liq": null,
-     "value": 7995.39,
-     "iso": false,
-     "margin": 799.539
-    },
-    "STABLE": {
-     "szi": 193835.0,
-     "entry": 0.041717,
-     "lev": 3.0,
-     "liq": null,
-     "value": 2460.735325,
-     "iso": false,
-     "margin": 820.245108
-    },
-    "XMR": {
-     "szi": 106.873,
-     "entry": 454.875,
-     "lev": 5.0,
-     "liq": null,
-     "value": 42199.231542,
-     "iso": false,
-     "margin": 8439.846308
-    },
-    "xyz:TSLA": {
-     "szi": 101.35,
-     "entry": 329.822,
-     "lev": 20.0,
-     "liq": null,
-     "value": 39742.3755,
-     "iso": false,
-     "margin": 1987.118775
-    },
-    "xyz:NVDA": {
-     "szi": 41.834,
-     "entry": 119.51,
-     "lev": 10.0,
-     "liq": null,
-     "value": 5896.5023,
-     "iso": false,
-     "margin": 589.65023
-    },
-    "xyz:GOLD": {
-     "szi": 10.5355,
-     "entry": 3796.88,
-     "lev": 20.0,
-     "liq": null,
-     "value": 38380.8265,
-     "iso": false,
-     "margin": 1919.041325
-    },
-    "xyz:INTC": {
-     "szi": 347.34,
-     "entry": 56.3117,
-     "lev": 10.0,
-     "liq": null,
-     "value": 19610.12172,
-     "iso": false,
-     "margin": 1961.012172
-    },
-    "xyz:SILVER": {
-     "szi": 703.84,
-     "entry": 40.0196,
-     "lev": 20.0,
-     "liq": null,
-     "value": 30075.78704,
-     "iso": false,
-     "margin": 1503.789352
-    },
-    "xyz:SP500": {
-     "szi": 3.111,
-     "entry": 6898.452,
-     "lev": 20.0,
-     "liq": null,
-     "value": 23025.7554,
-     "iso": false,
-     "margin": 1151.28777
-    },
-    "xyz:NBIS": {
-     "szi": 103.04,
-     "entry": 114.0383,
-     "lev": 10.0,
-     "liq": 58.3519610371,
-     "value": 9698.64,
-     "iso": true,
-     "margin": 3986.683238
-    },
-    "xyz:BOT": {
-     "szi": 455.54,
-     "entry": 19.9072,
-     "lev": 10.0,
-     "liq": 13.6078793797,
-     "value": 11225.41668,
-     "iso": true,
-     "margin": 5336.429976
-    },
-    "xyz:MRNA": {
-     "szi": 41.37,
-     "entry": 241.6,
-     "lev": 10.0,
-     "liq": 152.6046349376,
-     "value": 10240.7298,
-     "iso": true,
-     "margin": 4243.13874
-    },
-    "xyz:ANT": {
-     "szi": -250.96,
-     "entry": 123.4432,
-     "lev": 10.0,
-     "liq": 574.4181125089,
-     "value": 39393.1912,
-     "iso": false,
-     "margin": 3939.31912
-    }
-   }
-  },
-  "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379": {
-   "equity": 95766.93327365001,
-   "positions": {
-    "BTC": {
-     "szi": 0.37633,
-     "entry": 53095.0,
-     "lev": 10.0,
-     "liq": null,
-     "value": 18571.8855,
-     "iso": false,
-     "margin": 1857.18855
-    },
-    "xyz:NVDA": {
-     "szi": 128.46,
-     "entry": 155.42,
-     "lev": 10.0,
-     "liq": null,
-     "value": 18106.437,
-     "iso": false,
-     "margin": 1810.6437
-    },
-    "xyz:GOOGL": {
-     "szi": 35.006,
-     "entry": 285.66,
-     "lev": 20.0,
-     "liq": null,
-     "value": 10166.09246,
-     "iso": false,
-     "margin": 508.304623
-    },
-    "xyz:SNDK": {
-     "szi": 325.541,
-     "entry": 92.153,
-     "lev": 2.0,
-     "liq": 32.8510979052,
-     "value": 28478.32668,
-     "iso": true,
-     "margin": 18318.66638
-    },
-    "xyz:SPCX": {
-     "szi": -291.46,
-     "entry": 137.2906,
-     "lev": 5.0,
-     "liq": 199.2463790304,
-     "value": 45228.7628,
-     "iso": true,
-     "margin": 14295.395573
-    },
-    "xyz:QNT": {
-     "szi": -412.03,
-     "entry": 48.54,
-     "lev": 10.0,
-     "liq": 105.6785061629,
-     "value": 26252.07942,
-     "iso": true,
-     "margin": 19467.771219
-    },
-    "xyz:ANT": {
-     "szi": -342.03,
-     "entry": 116.9436,
-     "lev": 10.0,
-     "liq": 268.2289925417,
-     "value": 53688.4491,
-     "iso": false,
-     "margin": 5368.84491
-    }
-   }
-  },
-  "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b": {
-   "equity": 428036.80281245,
-   "positions": {}
-  },
-  "0xee11995548560853b96283a5cad964e4f4282b0a": {
-   "equity": 89435.56297523,
-   "positions": {
-    "BTC": {
-     "szi": -0.23941,
-     "entry": 48468.0,
-     "lev": 6.0,
-     "liq": 355967.0609961422,
-     "value": 11814.8835,
-     "iso": false,
-     "margin": 1969.14725
-    },
-    "ETH": {
-     "szi": -16.9424,
-     "entry": 1755.21,
-     "lev": 2.0,
-     "liq": 5877.7519526946,
-     "value": 26715.792864,
-     "iso": false,
-     "margin": 13357.896432
-    },
-    "SOL": {
-     "szi": -139.47,
-     "entry": 71.296,
-     "lev": 4.0,
-     "liq": 579.9199552732,
-     "value": 8369.45523,
-     "iso": false,
-     "margin": 2092.363807
-    },
-    "AVAX": {
-     "szi": 2526.64,
-     "entry": 5.9561,
-     "lev": 10.0,
-     "liq": null,
-     "value": 14471.3306,
-     "iso": false,
-     "margin": 1447.13306
-    },
-    "kPEPE": {
-     "szi": 3951526.0,
-     "entry": 0.003799,
-     "lev": 10.0,
-     "liq": null,
-     "value": 15324.017828,
-     "iso": false,
-     "margin": 1532.401782
-    },
-    "XRP": {
-     "szi": 18982.0,
-     "entry": 0.79076,
-     "lev": 20.0,
-     "liq": null,
-     "value": 15237.42086,
-     "iso": false,
-     "margin": 761.871043
-    },
-    "WLD": {
-     "szi": 60299.0,
-     "entry": 0.24888,
-     "lev": 10.0,
-     "liq": null,
-     "value": 15324.99085,
-     "iso": false,
-     "margin": 1532.499085
-    },
-    "RUNE": {
-     "szi": 30890.8,
-     "entry": 0.48691,
-     "lev": 5.0,
-     "liq": null,
-     "value": 14770.43602,
-     "iso": false,
-     "margin": 2954.087204
-    },
-    "BLUR": {
-     "szi": 5119287.0,
-     "entry": 0.002938,
-     "lev": 3.0,
-     "liq": null,
-     "value": 14482.462923,
-     "iso": false,
-     "margin": 4827.487641
-    },
-    "PYTH": {
-     "szi": -182574.0,
-     "entry": 0.054772,
-     "lev": 4.0,
-     "liq": 0.410529457,
-     "value": 7384.022856,
-     "iso": false,
-     "margin": 1846.005714
-    },
-    "SUPER": {
-     "szi": -65835.0,
-     "entry": 0.11187,
-     "lev": 3.0,
-     "liq": 1.0707250792,
-     "value": 6784.230915,
-     "iso": false,
-     "margin": 2261.410305
-    },
-    "CAKE": {
-     "szi": 10661.0,
-     "entry": 1.4096,
-     "lev": 3.0,
-     "liq": null,
-     "value": 16215.381,
-     "iso": false,
-     "margin": 5405.127
-    },
-    "TAO": {
-     "szi": 98.028,
-     "entry": 157.66,
-     "lev": 3.0,
-     "liq": null,
-     "value": 17427.41784,
-     "iso": false,
-     "margin": 5809.13928
-    },
-    "XLM": {
-     "szi": 125061.0,
-     "entry": 0.12009,
-     "lev": 5.0,
-     "liq": null,
-     "value": 14425.78635,
-     "iso": false,
-     "margin": 2885.15727
-    },
-    "SAND": {
-     "szi": 542201.0,
-     "entry": 0.02774,
-     "lev": 5.0,
-     "liq": null,
-     "value": 15453.270701,
-     "iso": false,
-     "margin": 3090.65414
-    }
-   }
-  },
-  "0xadcd5c5880c030364ba88b31b08af06157ff073f": {
-   "equity": 572171.93583806,
-   "positions": {
-    "HYPE": {
-     "szi": 16532.61,
-     "entry": 69.1845,
-     "lev": 2.0,
-     "liq": 37.163691107,
-     "value": 1155860.89554,
-     "iso": true,
-     "margin": 572168.724869
-    }
-   }
-  },
-  "0x05524403df1a47515113200210a2a7f8d84144b0": {
-   "equity": 42807.09019153,
-   "positions": {}
-  },
-  "0x5be9286d3c06d92625310e7e8e5f685fdf28a157": {
-   "equity": 54734.06391,
-   "positions": {
-    "VVV": {
-     "szi": -227.04,
-     "entry": 31.804,
-     "lev": 3.0,
-     "liq": 232.2763822674,
-     "value": 7575.1896,
-     "iso": false,
-     "margin": 2525.0632
-    },
-    "ZEC": {
-     "szi": -19.53,
-     "entry": 721.6838,
-     "lev": 10.0,
-     "liq": 3372.0644580987,
-     "value": 15677.7075,
-     "iso": false,
-     "margin": 1567.77075
-    }
-   }
-  },
-  "0x870f718a84843abc3e22412a9b4dc2924466d448": {
-   "equity": 579856.27518489,
-   "positions": {}
   },
   "0x353bd2e5da5f01707dfad0dd86907561ac66cc38": {
    "equity": 105964.35319744001,
    "positions": {}
   },
-  "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": {
-   "equity": 24069710.545475073,
-   "positions": {
-    "AAVE": {
-     "szi": -92830.83,
-     "entry": 93.2739,
-     "lev": 10.0,
-     "liq": 318.0994339451,
-     "value": 8775484.02156,
-     "iso": false,
-     "margin": 877548.402156
-    },
-    "XMR": {
-     "szi": -17455.908,
-     "entry": 351.177,
-     "lev": 5.0,
-     "liq": 1554.561371415,
-     "value": 6892535.097432,
-     "iso": false,
-     "margin": 1378507.019486
-    },
-    "xyz:GOOGL": {
-     "szi": 20024.377,
-     "entry": 275.693,
-     "lev": 20.0,
-     "liq": null,
-     "value": 5815279.32457,
-     "iso": false,
-     "margin": 290763.966228
-    }
-   }
-  },
   "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
-   "equity": 600541.392947,
+   "equity": 600433.9461360001,
    "positions": {
     "SUI": {
      "szi": -67137.2,
      "entry": 0.58557,
      "lev": 10.0,
-     "liq": 8.9922254371,
-     "value": 38146.685668,
+     "liq": 8.9920234063,
+     "value": 38184.2825,
      "iso": false,
-     "margin": 3814.668566
+     "margin": 3818.42825
     },
     "XRP": {
      "szi": -34601.0,
      "entry": 0.791677,
      "lev": 20.0,
-     "liq": 17.5467676965,
-     "value": 27775.26073,
+     "liq": 17.5452130457,
+     "value": 27773.87669,
      "iso": false,
-     "margin": 1388.763036
+     "margin": 1388.693834
     },
     "ADA": {
      "szi": -258533.0,
      "entry": 0.129401,
      "lev": 10.0,
-     "liq": 2.3146475289,
-     "value": 32846.61765,
+     "liq": 2.3144896408,
+     "value": 32856.95897,
      "iso": false,
-     "margin": 3284.661765
+     "margin": 3285.695897
     },
     "xyz:XYZ100": {
      "szi": -1.5745,
      "entry": 27106.76,
      "lev": 20.0,
-     "liq": 398850.8221476504,
-     "value": 43881.315,
+     "liq": 398820.2635509581,
+     "value": 43886.0385,
      "iso": false,
-     "margin": 2194.06575
-    }
-   }
-  },
-  "0xcae214dcc97572152a667d7c9c06b39d7790efea": {
-   "equity": 59179.45038515,
-   "positions": {}
-  },
-  "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd": {
-   "equity": 5.033000002185872e-05,
-   "positions": {}
-  },
-  "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa": {
-   "equity": 94834.72116377,
-   "positions": {
-    "BTC": {
-     "szi": -2.88,
-     "entry": 70410.3,
-     "lev": 20.0,
-     "liq": 92133.9238751715,
-     "value": 142128.0,
-     "iso": false,
-     "margin": 7106.4
-    }
-   }
-  },
-  "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9": {
-   "equity": 0.002362,
-   "positions": {}
-  },
-  "0xe3b36c54a5667b36c46f316962ab19a1de0477cd": {
-   "equity": 34563.95282235,
-   "positions": {
-    "xyz:ANT": {
-     "szi": -211.29,
-     "entry": 159.7438,
-     "lev": 2.0,
-     "liq": 228.1644111118,
-     "value": 33166.1913,
-     "iso": true,
-     "margin": 17453.110045
+     "margin": 2194.301925
     }
    }
   },
   "0xf83858e57d9f804f5ca1603bce82558119aeac7b": {
-   "equity": 225218.90175339,
+   "equity": 225246.68641338998,
    "positions": {
     "HYPE": {
      "szi": -1500.0,
      "entry": 65.2978,
      "lev": 10.0,
-     "liq": 202.2749219321,
-     "value": 104871.0,
+     "liq": 202.2896790876,
+     "value": 104869.5,
      "iso": false,
-     "margin": 10487.1
+     "margin": 10486.95
     },
     "ZEC": {
      "szi": 24.08,
      "entry": 639.5367,
      "lev": 10.0,
      "liq": null,
-     "value": 19330.22,
+     "value": 19351.29,
      "iso": false,
-     "margin": 1933.022
+     "margin": 1935.129
     },
     "XTEN": {
      "szi": 115002.0,
      "entry": 0.13905,
      "lev": 3.0,
      "liq": 0.0912901612,
-     "value": 19936.74672,
+     "value": 19914.89634,
      "iso": true,
-     "margin": 11187.954125
+     "margin": 11166.103745
     },
     "xyz:ANT": {
      "szi": -76.81,
      "entry": 150.7573,
      "lev": 10.0,
-     "liq": 2741.8076890782,
-     "value": 12056.8657,
+     "liq": 2742.0754059553,
+     "value": 12053.7933,
      "iso": false,
-     "margin": 1205.68657
+     "margin": 1205.37933
     }
    }
   },
   "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1": {
-   "equity": 149871.18934394,
+   "equity": 149877.88776066,
    "positions": {
     "PURR": {
      "szi": 69112.0,
      "entry": 0.073161,
      "lev": 3.0,
      "liq": null,
-     "value": 5311.049864,
+     "value": 5315.05836,
      "iso": false,
-     "margin": 1770.349954
+     "margin": 1771.68612
     }
    }
   },
-  "0x5f96906b85010f729e36d5a4141d027194a47b60": {
-   "equity": 148620.08145856,
+  "0xe7640da9c25cd8246319d998cc5a598c994da490": {
+   "equity": 25435.2775934,
+   "positions": {
+    "SOL": {
+     "szi": -175.0,
+     "entry": 60.5764,
+     "lev": 20.0,
+     "liq": 196.4894929115,
+     "value": 10506.3,
+     "iso": false,
+     "margin": 525.315
+    },
+    "ZEC": {
+     "szi": -10.0,
+     "entry": 807.95,
+     "lev": 10.0,
+     "liq": 3134.7055039048,
+     "value": 8036.25,
+     "iso": false,
+     "margin": 803.625
+    }
+   }
+  },
+  "0x54e0643524d6f8e477cd112df3a2261e778d5e92": {
+   "equity": 326063.755944,
+   "positions": {
+    "BTC": {
+     "szi": -0.64731,
+     "entry": 59246.5,
+     "lev": 2.0,
+     "liq": 507665.8080386236,
+     "value": 31944.7485,
+     "iso": false,
+     "margin": 15972.37425
+    },
+    "ETH": {
+     "szi": 4.2929,
+     "entry": 1588.61,
+     "lev": 2.0,
+     "liq": null,
+     "value": 6769.9033,
+     "iso": false,
+     "margin": 3384.95165
+    },
+    "SOL": {
+     "szi": -46.97,
+     "entry": 59.8101,
+     "lev": 10.0,
+     "liq": 6299.2195114889,
+     "value": 2819.89092,
+     "iso": false,
+     "margin": 281.989092
+    },
+    "AVAX": {
+     "szi": -1636.35,
+     "entry": 6.0155,
+     "lev": 10.0,
+     "liq": 180.5520673881,
+     "value": 9369.41283,
+     "iso": false,
+     "margin": 936.941283
+    },
+    "BNB": {
+     "szi": -37.741,
+     "entry": 495.02,
+     "lev": 10.0,
+     "liq": 8046.2248393247,
+     "value": 17595.60902,
+     "iso": false,
+     "margin": 1759.560902
+    },
+    "LTC": {
+     "szi": 362.09,
+     "entry": 43.3489,
+     "lev": 10.0,
+     "liq": null,
+     "value": 15170.48473,
+     "iso": false,
+     "margin": 1517.048473
+    },
+    "DOGE": {
+     "szi": 253416.0,
+     "entry": 0.051022,
+     "lev": 10.0,
+     "liq": null,
+     "value": 12447.287088,
+     "iso": false,
+     "margin": 1244.728708
+    },
+    "INJ": {
+     "szi": -315.5,
+     "entry": 4.91823,
+     "lev": 5.0,
+     "liq": 870.6604359401,
+     "value": 1619.9032,
+     "iso": false,
+     "margin": 323.98064
+    },
+    "SUI": {
+     "szi": -11230.0,
+     "entry": 0.61472,
+     "lev": 10.0,
+     "liq": 26.0431010811,
+     "value": 6387.0625,
+     "iso": false,
+     "margin": 638.70625
+    },
+    "kPEPE": {
+     "szi": 4427361.0,
+     "entry": 0.003764,
+     "lev": 10.0,
+     "liq": null,
+     "value": 17160.451236,
+     "iso": false,
+     "margin": 1716.045123
+    },
+    "CRV": {
+     "szi": -47904.9,
+     "entry": 0.1572,
+     "lev": 10.0,
+     "liq": 6.1116482876,
+     "value": 6700.937412,
+     "iso": false,
+     "margin": 670.093741
+    },
+    "XRP": {
+     "szi": -6430.0,
+     "entry": 0.762258,
+     "lev": 10.0,
+     "liq": 46.3788096787,
+     "value": 5161.2967,
+     "iso": false,
+     "margin": 516.12967
+    },
+    "BCH": {
+     "szi": -19.782,
+     "entry": 181.428,
+     "lev": 10.0,
+     "liq": 14646.8282449172,
+     "value": 3666.5937,
+     "iso": false,
+     "margin": 366.65937
+    },
+    "WLD": {
+     "szi": 14207.8,
+     "entry": 0.25534,
+     "lev": 10.0,
+     "liq": null,
+     "value": 3610.344058,
+     "iso": false,
+     "margin": 361.034405
+    },
+    "TRX": {
+     "szi": -155906.0,
+     "entry": 0.285331,
+     "lev": 10.0,
+     "liq": 2.120862348,
+     "value": 44578.20258,
+     "iso": false,
+     "margin": 4457.820258
+    },
+    "SEI": {
+     "szi": -66100.0,
+     "entry": 0.034476,
+     "lev": 5.0,
+     "liq": 4.1614863122,
+     "value": 2000.7809,
+     "iso": false,
+     "margin": 400.15618
+    },
+    "DOT": {
+     "szi": -3875.2,
+     "entry": 0.62767,
+     "lev": 10.0,
+     "liq": 74.3604127458,
+     "value": 2084.508832,
+     "iso": false,
+     "margin": 208.450883
+    },
+    "TIA": {
+     "szi": -12461.8,
+     "entry": 0.25135,
+     "lev": 5.0,
+     "liq": 22.1540527946,
+     "value": 3005.910778,
+     "iso": false,
+     "margin": 601.182155
+    },
+    "ADA": {
+     "szi": 102970.0,
+     "entry": 0.123049,
+     "lev": 10.0,
+     "liq": null,
+     "value": 13086.4573,
+     "iso": false,
+     "margin": 1308.64573
+    },
+    "NEAR": {
+     "szi": -7499.8,
+     "entry": 2.23051,
+     "lev": 10.0,
+     "liq": 40.3639122085,
+     "value": 16644.30614,
+     "iso": false,
+     "margin": 1664.430614
+    },
+    "ONDO": {
+     "szi": -203240.0,
+     "entry": 0.188636,
+     "lev": 10.0,
+     "liq": 1.561501985,
+     "value": 31282.7008,
+     "iso": false,
+     "margin": 3128.27008
+    },
+    "TAO": {
+     "szi": -23.05,
+     "entry": 154.531,
+     "lev": 5.0,
+     "liq": 12025.0349604812,
+     "value": 4103.5915,
+     "iso": false,
+     "margin": 820.7183
+    },
+    "ENA": {
+     "szi": 78474.0,
+     "entry": 0.124622,
+     "lev": 10.0,
+     "liq": null,
+     "value": 10091.991822,
+     "iso": false,
+     "margin": 1009.199182
+    },
+    "HBAR": {
+     "szi": -66365.0,
+     "entry": 0.051425,
+     "lev": 5.0,
+     "liq": 4.161175078,
+     "value": 3082.91971,
+     "iso": false,
+     "margin": 616.583942
+    },
+    "RENDER": {
+     "szi": -2277.9,
+     "entry": 1.1536,
+     "lev": 5.0,
+     "liq": 120.8974786159,
+     "value": 2318.9022,
+     "iso": false,
+     "margin": 463.78044
+    },
+    "XLM": {
+     "szi": -23624.0,
+     "entry": 0.116558,
+     "lev": 5.0,
+     "liq": 11.6745014336,
+     "value": 2724.957528,
+     "iso": false,
+     "margin": 544.991505
+    },
+    "HYPE": {
+     "szi": 538.33,
+     "entry": 64.4574,
+     "lev": 5.0,
+     "liq": null,
+     "value": 37636.26529,
+     "iso": false,
+     "margin": 7527.253058
+    },
+    "VIRTUAL": {
+     "szi": -4909.8,
+     "entry": 0.29664,
+     "lev": 5.0,
+     "liq": 55.9378723518,
+     "value": 1570.301334,
+     "iso": false,
+     "margin": 314.060266
+    },
+    "VVV": {
+     "szi": 715.35,
+     "entry": 27.4338,
+     "lev": 3.0,
+     "liq": null,
+     "value": 23907.71235,
+     "iso": false,
+     "margin": 7969.23745
+    },
+    "PUMP": {
+     "szi": 2461350.0,
+     "entry": 0.002947,
+     "lev": 10.0,
+     "liq": null,
+     "value": 7509.57885,
+     "iso": false,
+     "margin": 750.957885
+    },
+    "ICP": {
+     "szi": -11838.2,
+     "entry": 1.45132,
+     "lev": 5.0,
+     "liq": 24.4788640201,
+     "value": 16712.223704,
+     "iso": false,
+     "margin": 3342.44474
+    },
+    "LIT": {
+     "szi": 694.0,
+     "entry": 2.644345,
+     "lev": 5.0,
+     "liq": null,
+     "value": 1782.886,
+     "iso": false,
+     "margin": 356.5772
+    },
+    "XMR": {
+     "szi": -23.073,
+     "entry": 344.522,
+     "lev": 5.0,
+     "liq": 12229.9454379184,
+     "value": 9108.06675,
+     "iso": false,
+     "margin": 1821.61335
+    }
+   }
+  },
+  "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2": {
+   "equity": 703230.79609039,
+   "positions": {
+    "BTC": {
+     "szi": -10.0,
+     "entry": 49683.2,
+     "lev": 8.0,
+     "liq": 60620.4014198518,
+     "value": 493500.0,
+     "iso": true,
+     "margin": 120281.564376
+    }
+   }
+  },
+  "0x8230cf5bc3de7f18889fabdb8e649b3c45ff3650": {
+   "equity": 710970.7490416098,
+   "positions": {
+    "xyz:SKHX": {
+     "szi": -243.0,
+     "entry": 885.146,
+     "lev": 10.0,
+     "liq": 3580.5115897786,
+     "value": 210948.3,
+     "iso": false,
+     "margin": 21094.83
+    }
+   }
+  },
+  "0x4101ce19ee81f24da894976e585f1e79119dbd93": {
+   "equity": 396092.70314815,
+   "positions": {
+    "BTC": {
+     "szi": 1.18162,
+     "entry": 41969.8,
+     "lev": 20.0,
+     "liq": null,
+     "value": 58312.947,
+     "iso": false,
+     "margin": 2915.64735
+    },
+    "ETH": {
+     "szi": -58.0155,
+     "entry": 1967.83,
+     "lev": 10.0,
+     "liq": 6165.5376548965,
+     "value": 91490.4435,
+     "iso": false,
+     "margin": 9149.04435
+    },
+    "SOL": {
+     "szi": -600.0,
+     "entry": 85.9709,
+     "lev": 10.0,
+     "liq": 501.5488982829,
+     "value": 36021.6,
+     "iso": false,
+     "margin": 3602.16
+    },
+    "AVAX": {
+     "szi": -4000.0,
+     "entry": 7.7842,
+     "lev": 10.0,
+     "liq": 70.3759029629,
+     "value": 22903.2,
+     "iso": false,
+     "margin": 2290.32
+    },
+    "BNB": {
+     "szi": -30.0,
+     "entry": 760.059,
+     "lev": 10.0,
+     "liq": 9086.233728381,
+     "value": 13986.6,
+     "iso": false,
+     "margin": 1398.66
+    },
+    "SUI": {
+     "szi": -27021.8,
+     "entry": 1.14937,
+     "lev": 10.0,
+     "liq": 10.1388160893,
+     "value": 15368.64875,
+     "iso": false,
+     "margin": 1536.864875
+    },
+    "LDO": {
+     "szi": -980.0,
+     "entry": 0.77524,
+     "lev": 5.0,
+     "liq": 264.094731277,
+     "value": 212.4248,
+     "iso": false,
+     "margin": 42.48496
+    },
+    "XRP": {
+     "szi": -20000.0,
+     "entry": 1.275514,
+     "lev": 20.0,
+     "liq": 14.0480769485,
+     "value": 16053.8,
+     "iso": false,
+     "margin": 802.69
+    },
+    "UNI": {
+     "szi": -2000.0,
+     "entry": 4.86129,
+     "lev": 10.0,
+     "liq": 133.7701059257,
+     "value": 8939.8,
+     "iso": false,
+     "margin": 893.98
+    },
+    "PENDLE": {
+     "szi": 2000.0,
+     "entry": 1.101,
+     "lev": 5.0,
+     "liq": null,
+     "value": 1896.94,
+     "iso": false,
+     "margin": 379.388
+    },
+    "NEAR": {
+     "szi": 20000.0,
+     "entry": 2.61524,
+     "lev": 10.0,
+     "liq": null,
+     "value": 44386.0,
+     "iso": false,
+     "margin": 4438.6
+    },
+    "HYPE": {
+     "szi": 4850.0,
+     "entry": 60.2122,
+     "lev": 6.0,
+     "liq": 10.9807303431,
+     "value": 339078.05,
+     "iso": false,
+     "margin": 56513.008333
+    },
+    "VIRTUAL": {
+     "szi": -1940.0,
+     "entry": 1.5171,
+     "lev": 5.0,
+     "liq": 127.5599576682,
+     "value": 620.4702,
+     "iso": false,
+     "margin": 124.09404
+    },
+    "VVV": {
+     "szi": -700.0,
+     "entry": 25.1166,
+     "lev": 3.0,
+     "liq": 365.9072438082,
+     "value": 23394.7,
+     "iso": false,
+     "margin": 7798.233333
+    },
+    "ASTER": {
+     "szi": -2000.0,
+     "entry": 0.36381,
+     "lev": 3.0,
+     "liq": 123.8224338382,
+     "value": 799.02,
+     "iso": false,
+     "margin": 266.34
+    },
+    "ZEC": {
+     "szi": 115.0,
+     "entry": 744.8355,
+     "lev": 5.0,
+     "liq": null,
+     "value": 92416.875,
+     "iso": false,
+     "margin": 18483.375
+    },
+    "MON": {
+     "szi": -400000.0,
+     "entry": 0.021657,
+     "lev": 5.0,
+     "liq": 0.6260146192,
+     "value": 3560.0,
+     "iso": false,
+     "margin": 712.0
+    },
+    "AERO": {
+     "szi": -5000.0,
+     "entry": 0.533871,
+     "lev": 3.0,
+     "liq": 46.9569241332,
+     "value": 2044.25,
+     "iso": false,
+     "margin": 681.416666
+    },
+    "LIT": {
+     "szi": -3000.0,
+     "entry": 2.021791,
+     "lev": 3.0,
+     "liq": 84.8509492255,
+     "value": 7707.0,
+     "iso": false,
+     "margin": 2569.0
+    },
+    "XTEN": {
+     "szi": -2000.0,
+     "entry": 0.16142,
+     "lev": 3.0,
+     "liq": 116.543355333,
+     "value": 346.34,
+     "iso": false,
+     "margin": 115.446666
+    },
+    "xyz:XYZ100": {
+     "szi": -0.9,
+     "entry": 29100.33,
+     "lev": 20.0,
+     "liq": 32410.7055540984,
+     "value": 25085.7,
+     "iso": true,
+     "margin": 4570.095582
+    },
+    "xyz:PLTR": {
+     "szi": -30.0,
+     "entry": 195.16,
+     "lev": 10.0,
+     "liq": 252.450942381,
+     "value": 6194.4,
+     "iso": true,
+     "margin": 1757.804685
+    },
+    "xyz:META": {
+     "szi": -25.0,
+     "entry": 648.77,
+     "lev": 20.0,
+     "liq": 11326.1095587902,
+     "value": 18245.0,
+     "iso": false,
+     "margin": 912.25
+    },
+    "xyz:CL": {
+     "szi": -100.0,
+     "entry": 101.756,
+     "lev": 5.0,
+     "liq": 127.5394594146,
+     "value": 8098.8,
+     "iso": true,
+     "margin": 4973.99459
+    },
+    "xyz:JP225": {
+     "szi": 0.1289,
+     "entry": 56078.2,
+     "lev": 10.0,
+     "liq": 52072.7830359452,
+     "value": 7789.6848,
+     "iso": true,
+     "margin": 1245.30761
+    },
+    "xyz:KIOXIA": {
+     "szi": -500.0,
+     "entry": 108.789,
+     "lev": 4.0,
+     "liq": 150.9923340743,
+     "value": 26923.0,
+     "iso": true,
+     "margin": 52347.975389
+    },
+    "xyz:ANT": {
+     "szi": -110.0,
+     "entry": 133.8263,
+     "lev": 10.0,
+     "liq": 2507.842835013,
+     "value": 17262.3,
+     "iso": false,
+     "margin": 1726.23
+    }
+   }
+  },
+  "0xe0afe5de6831901db80d7ca9d17475f78b1a870c": {
+   "equity": 232186.77148213002,
+   "positions": {
+    "xyz:SPCX": {
+     "szi": -89.67,
+     "entry": 156.14,
+     "lev": 10.0,
+     "liq": 167.5682341485,
+     "value": 13915.8873,
+     "iso": true,
+     "margin": 1485.602345
+    },
+    "xyz:ANT": {
+     "szi": -286.84,
+     "entry": 141.8357,
+     "lev": 10.0,
+     "liq": 914.1314325956,
+     "value": 45013.8012,
+     "iso": false,
+     "margin": 4501.38012
+    }
+   }
+  },
+  "0xae58db322be15464c1831b29540e42264cff2b23": {
+   "equity": 666015.327373,
+   "positions": {
+    "SOL": {
+     "szi": 22.79,
+     "entry": 62.8245,
+     "lev": 20.0,
+     "liq": null,
+     "value": 1368.22044,
+     "iso": false,
+     "margin": 68.411022
+    },
+    "kPEPE": {
+     "szi": -3938361.0,
+     "entry": 0.003788,
+     "lev": 10.0,
+     "liq": 0.1630928501,
+     "value": 15265.087236,
+     "iso": false,
+     "margin": 1526.508723
+    },
+    "XRP": {
+     "szi": -5000.0,
+     "entry": 0.782777,
+     "lev": 20.0,
+     "liq": 129.2721738096,
+     "value": 4013.45,
+     "iso": false,
+     "margin": 200.6725
+    },
+    "SEI": {
+     "szi": -126706.0,
+     "entry": 0.051941,
+     "lev": 5.0,
+     "liq": 4.7542047577,
+     "value": 3835.263914,
+     "iso": false,
+     "margin": 767.052782
+    },
+    "kBONK": {
+     "szi": -10820430.0,
+     "entry": 0.00706,
+     "lev": 10.0,
+     "liq": 0.0598918793,
+     "value": 21002.45463,
+     "iso": false,
+     "margin": 2100.245463
+    },
+    "kNEIRO": {
+     "szi": -63.2,
+     "entry": 0.09793,
+     "lev": 3.0,
+     "liq": 8929.5979896157,
+     "value": 2.503352,
+     "iso": false,
+     "margin": 0.83445
+    },
+    "VIRTUAL": {
+     "szi": -49650.4,
+     "entry": 0.60045,
+     "lev": 5.0,
+     "liq": 12.3751408155,
+     "value": 15879.687432,
+     "iso": false,
+     "margin": 3175.937486
+    },
+    "FARTCOIN": {
+     "szi": -6861.4,
+     "entry": 0.06175,
+     "lev": 5.0,
+     "liq": 91.4544852336,
+     "value": 452.372102,
+     "iso": false,
+     "margin": 90.47442
+    },
+    "PAXG": {
+     "szi": -18.158,
+     "entry": 3791.797,
+     "lev": 5.0,
+     "liq": 38148.2772706245,
+     "value": 65642.9858,
+     "iso": false,
+     "margin": 13128.59716
+    }
+   }
+  },
+  "0x3e25caacf141ac3d4b063404ec8a3ffdc8ad8957": {
+   "equity": 51805.53141271,
+   "positions": {
+    "BTC": {
+     "szi": 0.10576,
+     "entry": 47375.7,
+     "lev": 5.0,
+     "liq": 23495.3810969187,
+     "value": 5219.256,
+     "iso": true,
+     "margin": 2765.445389
+    },
+    "ETH": {
+     "szi": 0.7297,
+     "entry": 1487.31,
+     "lev": 5.0,
+     "liq": 832.7050241503,
+     "value": 1150.7369,
+     "iso": true,
+     "margin": 555.264541
+    },
+    "BNB": {
+     "szi": 0.237,
+     "entry": 438.641,
+     "lev": 3.0,
+     "liq": 233.5019542527,
+     "value": 110.49414,
+     "iso": true,
+     "margin": 57.921175
+    },
+    "HYPE": {
+     "szi": 1.16,
+     "entry": 59.276,
+     "lev": 3.0,
+     "liq": 25.0932504537,
+     "value": 81.09908,
+     "iso": true,
+     "margin": 53.446318
+    },
+    "LIT": {
+     "szi": 38.0,
+     "entry": 1.797442,
+     "lev": 3.0,
+     "liq": 0.7393509357,
+     "value": 97.622,
+     "iso": true,
+     "margin": 72.336198
+    },
+    "xyz:NVDA": {
+     "szi": 0.155,
+     "entry": 128.22,
+     "lev": 5.0,
+     "liq": 108.2637079796,
+     "value": 21.8519,
+     "iso": true,
+     "margin": 5.910069
+    },
+    "xyz:META": {
+     "szi": 0.1,
+     "entry": 585.941,
+     "lev": 3.0,
+     "liq": 403.7704,
+     "value": 72.98,
+     "iso": true,
+     "margin": 33.612386
+    },
+    "xyz:USAR": {
+     "szi": 6.8,
+     "entry": 5.0872,
+     "lev": 3.0,
+     "liq": 3.1270383901,
+     "value": 44.03612,
+     "iso": true,
+     "margin": 23.835452
+    },
+    "xyz:SP500": {
+     "szi": 0.285,
+     "entry": 6999.614,
+     "lev": 25.0,
+     "liq": 5525.7152223994,
+     "value": 2109.399,
+     "iso": true,
+     "margin": 550.31845
+    },
+    "xyz:BX": {
+     "szi": 0.87,
+     "entry": 110.7556,
+     "lev": 3.0,
+     "liq": 78.004753781,
+     "value": 100.398,
+     "iso": true,
+     "margin": 35.927071
+    },
+    "xyz:PURRDAT": {
+     "szi": 31.0,
+     "entry": 7.49425,
+     "lev": 3.0,
+     "liq": null,
+     "value": 265.3414,
+     "iso": true,
+     "margin": 1278.458785
+    },
+    "xyz:SPCX": {
+     "szi": 0.16,
+     "entry": 130.7203,
+     "lev": 3.0,
+     "liq": 90.5162692308,
+     "value": 24.8304,
+     "iso": true,
+     "margin": 10.709862
+    }
+   }
+  },
+  "0x7aa0a0da5b17b5528b33d63fa0965b2f1cec7f86": {
+   "equity": 14753.24076515,
    "positions": {}
   },
-  "0xdebbea84972174f44778a00521b1b5faa663abbb": {
-   "equity": 204527.420194,
-   "positions": {
-    "STRK": {
-     "szi": -632296.3,
-     "entry": 0.06133,
-     "lev": 5.0,
-     "liq": 0.0741396224,
-     "value": 38234.957261,
-     "iso": true,
-     "margin": 13331.072527
-    }
-   }
+  "0xd93db9fc95c19c1eaab854281890e9e77b18ae3f": {
+   "equity": 3e-08,
+   "positions": {}
+  },
+  "0x3a122449de235a40481689442271c0731b805d69": {
+   "equity": 936304.806579,
+   "positions": {}
   }
  },
  "subs": {
@@ -3187,28 +1177,6 @@
     "cost": 0.24444232115927053,
     "ntl": 994.1924045083535,
     "n": 14
-   }
-  },
-  "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4": {
-   "capital": 300.0,
-   "realized": 11.37021820477085,
-   "fees": 0.4342454538245625,
-   "trades": 26,
-   "skipped": 0,
-   "positions": {
-    "xyz:TSLA": {
-     "sz": 0.057895534480644044,
-     "entry": 368.45469375662736
-    }
-   },
-   "followed": [
-    "xyz:TSLA"
-   ],
-   "funding": 0.1536117908788976,
-   "delay": {
-    "cost": 0.4296809168855903,
-    "ntl": 435.1123129801662,
-    "n": 25
    }
   },
   "0x69b05701f8175c276ecd0138387a197948e240bb": {
@@ -3231,7 +1199,7 @@
     "BTC",
     "ZEC"
    ],
-   "funding": 2.555093009057225,
+   "funding": 2.5558136374861666,
    "delay": {
     "cost": -6.9288065884457986,
     "ntl": 16709.949852128593,
@@ -3258,188 +1226,11 @@
     "HYPE",
     "xyz:SPCX"
    ],
-   "funding": -4.269036860618145,
+   "funding": -4.269212118331636,
    "delay": {
     "cost": -0.8332752650528079,
     "ntl": 8677.457241704198,
     "n": 101
-   }
-  },
-  "0x2396bc99feedc162af809314257571bb7ff07a36": {
-   "capital": 300.0,
-   "realized": 37.37609919442859,
-   "fees": 8.519057116861706,
-   "trades": 252,
-   "skipped": 0,
-   "positions": {
-    "TRUMP": {
-     "sz": -417.212842074438,
-     "entry": 0.7601687906449586
-    },
-    "xyz:CRWV": {
-     "sz": -2.6363045363600994,
-     "entry": 46.82434306798469
-    }
-   },
-   "followed": [
-    "TRUMP",
-    "xyz:CRWV"
-   ],
-   "funding": 7.329533938967769,
-   "delay": {
-    "cost": 1.9976023005298953,
-    "ntl": 8432.667201722046,
-    "n": 235
-   }
-  },
-  "0x9221a960277fe388b899f58117aa9bd298463002": {
-   "capital": 300.0,
-   "realized": 5.545433927855278,
-   "fees": 9.248253031732093,
-   "trades": 248,
-   "skipped": 0,
-   "positions": {
-    "xyz:GOLD": {
-     "sz": 0.02908679700530404,
-     "entry": 3786.7191924136996
-    },
-    "xyz:SPCX": {
-     "sz": 1.2743248704500152,
-     "entry": 130.89277205732037
-    },
-    "HYPE": {
-     "sz": -0.8609615704373336,
-     "entry": 59.73012
-    },
-    "xyz:SMSN": {
-     "sz": 0.45942185394959023,
-     "entry": 135.76193397789476
-    },
-    "xyz:ANT": {
-     "sz": -0.47599129807182305,
-     "entry": 142.47770438131693
-    }
-   },
-   "followed": [
-    "ZRO",
-    "RUNE",
-    "xyz:GEV",
-    "xyz:STRC",
-    "WLFI",
-    "xyz:GOLD",
-    "xyz:INTC",
-    "xyz:SPCX",
-    "AAVE",
-    "xyz:ANT",
-    "xyz:NBIS",
-    "xyz:XYZ100",
-    "HYPE",
-    "LIT",
-    "xyz:SHAZ",
-    "xyz:SKHX",
-    "xyz:MU",
-    "XPL",
-    "ZEC",
-    "xyz:SP500",
-    "xyz:SMSN"
-   ],
-   "funding": 3.11129769160951,
-   "delay": {
-    "cost": -3.4908654823476852,
-    "ntl": 9367.42756926124,
-    "n": 208
-   }
-  },
-  "0xd487e26c62ed8c28ce3cc70b5791e501c2934982": {
-   "capital": 300.0,
-   "realized": 15.47484971765723,
-   "fees": 3.81588933924916,
-   "trades": 193,
-   "skipped": 0,
-   "positions": {
-    "xyz:DRAM": {
-     "sz": -5.3811515828992675,
-     "entry": 39.158411
-    },
-    "xyz:ANT": {
-     "sz": 0.3014795316434741,
-     "entry": 154.42039356580045
-    }
-   },
-   "followed": [
-    "ZEC",
-    "xyz:DRAM",
-    "xyz:ANT",
-    "xyz:NVDA"
-   ],
-   "funding": -3.6066155335197467,
-   "delay": {
-    "cost": 3.1678305467887022,
-    "ntl": 3308.90542973711,
-    "n": 177
-   }
-  },
-  "0x9db82c502472d76742fdd69609dfcc6e01327401": {
-   "capital": 300.0,
-   "realized": 73.37586463716904,
-   "fees": 2.522792054587545,
-   "trades": 847,
-   "skipped": 0,
-   "positions": {
-    "GRASS": {
-     "sz": 8.050583586350946,
-     "entry": 0.26923579308153345
-    },
-    "ZEC": {
-     "sz": 0.006509457749002541,
-     "entry": 643.5001657419942
-    },
-    "xyz:NVDA": {
-     "sz": 0.1263479886821087,
-     "entry": 137.13761288414585
-    },
-    "xyz:SKHX": {
-     "sz": 0.008234776635677447,
-     "entry": 887.6921405268405
-    },
-    "xyz:KORU": {
-     "sz": 1.263934805812277,
-     "entry": 5.7149952311056325
-    },
-    "xyz:SNXX": {
-     "sz": 1.006394325136521,
-     "entry": 14.705423827982052
-    },
-    "xyz:IREN": {
-     "sz": 0.7926181025704614,
-     "entry": 11.785261867926627
-    },
-    "xyz:ANT": {
-     "sz": 0.018206464708329765,
-     "entry": 138.31398008752456
-    },
-    "xyz:KALSHI": {
-     "sz": -0.2920569763273961,
-     "entry": 39.11768089033103
-    }
-   },
-   "followed": [
-    "GRASS",
-    "xyz:SKHX",
-    "xyz:ANT",
-    "xyz:IREN",
-    "xyz:SHAZ",
-    "ZEC",
-    "xyz:NVDA",
-    "xyz:KORU",
-    "xyz:SNXX",
-    "xyz:KALSHI"
-   ],
-   "funding": 0.6416143065209959,
-   "delay": {
-    "cost": 1.6337347464590026,
-    "ntl": 2643.108377317088,
-    "n": 839
    }
   },
   "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9": {
@@ -3468,7 +1259,7 @@
     "xyz:CRWV",
     "xyz:BE"
    ],
-   "funding": -0.7454873334855745,
+   "funding": -0.7455514670199039,
    "delay": {
     "cost": 2.3447379235056296,
     "ntl": 3196.442434224186,
@@ -3552,300 +1343,11 @@
     "ZEC",
     "ENA"
    ],
-   "funding": 0.7288328441613667,
+   "funding": 0.7289804499190511,
    "delay": {
     "cost": -7.321950582705297,
     "ntl": 15534.993630588182,
     "n": 323
-   }
-  },
-  "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f": {
-   "capital": 300.0,
-   "realized": 4.403408117330835,
-   "fees": 0.19759168362803892,
-   "trades": 17,
-   "skipped": 0,
-   "positions": {
-    "xyz:ANT": {
-     "sz": -1.1832620848322286,
-     "entry": 111.89754287804467
-    }
-   },
-   "followed": [
-    "xyz:ANT"
-   ],
-   "funding": 1.4595946481256659,
-   "delay": {
-    "cost": 0.8598258313645186,
-    "ntl": 209.0548494690956,
-    "n": 17
-   }
-  },
-  "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290": {
-   "capital": 300.0,
-   "realized": -1.5247696439368794,
-   "fees": 0.6094866707925944,
-   "trades": 236,
-   "skipped": 0,
-   "positions": {
-    "MERL": {
-     "sz": 196.81129405872176,
-     "entry": 0.02617553517307196
-    },
-    "GRAM": {
-     "sz": 4.939699312738615,
-     "entry": 0.9100657476201994
-    },
-    "CAKE": {
-     "sz": 2.783980135575894,
-     "entry": 1.4128560749999999
-    },
-    "CASHCAT": {
-     "sz": -199.77015084070328,
-     "entry": 0.04961411815666474
-    },
-    "CHIP": {
-     "sz": 123.02619738895784,
-     "entry": 0.0193606755
-    },
-    "BIGTIME": {
-     "sz": 614.2299667563288,
-     "entry": 0.004736367
-    },
-    "STABLE": {
-     "sz": 223.97052580881078,
-     "entry": 0.016319366385341042
-    },
-    "MEME": {
-     "sz": 9306.65067331532,
-     "entry": 0.00038395390471153586
-    },
-    "COMP": {
-     "sz": -0.22397448493033775,
-     "entry": 11.776608750000001
-    },
-    "CC": {
-     "sz": -119.75130913435302,
-     "entry": 0.06811841190064058
-    },
-    "APT": {
-     "sz": 17.841206332220093,
-     "entry": 0.35193999145573823
-    },
-    "xyz:KORU": {
-     "sz": 0.6219718791351649,
-     "entry": 6.670658335412498
-    },
-    "xyz:SNDK": {
-     "sz": -0.04136666724274949,
-     "entry": 90.97349050000001
-    },
-    "xyz:GIGADEV": {
-     "sz": 0.08021482474930981,
-     "entry": 32.308646249999995
-    },
-    "xyz:EWT": {
-     "sz": -0.030925189225145956,
-     "entry": 73.15886064334721
-    },
-    "AVNT": {
-     "sz": -79.53996392815502,
-     "entry": 0.05559490877629183
-    },
-    "ADA": {
-     "sz": -11.048239746320572,
-     "entry": 0.1259619875
-    },
-    "WLFI": {
-     "sz": -466.87486549532474,
-     "entry": 0.0070134915
-    },
-    "TRB": {
-     "sz": 0.22424409601014067,
-     "entry": 11.362225193617432
-    },
-    "xyz:ZHIPU": {
-     "sz": 0.1357172654179431,
-     "entry": 58.676323499999995
-    },
-    "RUNE": {
-     "sz": -17.76619745460874,
-     "entry": 0.47322171111561306
-    },
-    "PUMP": {
-     "sz": -2731.348735861932,
-     "entry": 0.003042478
-    },
-    "xyz:COIN": {
-     "sz": 0.06761195649115141,
-     "entry": 97.90492799999998
-    },
-    "ETC": {
-     "sz": 2.263967304642207,
-     "entry": 4.876636846752656
-    }
-   },
-   "followed": [
-    "RUNE",
-    "MERL",
-    "GAS",
-    "GRAM",
-    "CAKE",
-    "MNT",
-    "CASHCAT",
-    "CHIP",
-    "BIGTIME",
-    "NIL",
-    "STABLE",
-    "MEME",
-    "COMP",
-    "CC",
-    "APT",
-    "xyz:NATGAS",
-    "xyz:KORU",
-    "xyz:SNDK",
-    "xyz:GIGADEV",
-    "xyz:EWT",
-    "AAVE",
-    "AVNT",
-    "ADA",
-    "WLFI",
-    "TRB",
-    "xyz:ZHIPU",
-    "PUMP",
-    "xyz:COIN",
-    "ETC",
-    "ME"
-   ],
-   "funding": -3.5642578756823795,
-   "delay": {
-    "cost": -0.21095554831586633,
-    "ntl": 637.0853899245483,
-    "n": 231
-   }
-  },
-  "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352": {
-   "capital": 300.0,
-   "realized": 91.53066923285999,
-   "fees": 2.872652235840147,
-   "trades": 101,
-   "skipped": 0,
-   "positions": {
-    "BTC": {
-     "sz": -0.009339339181482297,
-     "entry": 47837.63878202932
-    },
-    "xyz:GOOGL": {
-     "sz": -0.19627903726441323,
-     "entry": 290.99443
-    },
-    "ENA": {
-     "sz": -120.28619537825288,
-     "entry": 0.0898740405
-    },
-    "ZEC": {
-     "sz": 0.036558973495336454,
-     "entry": 672.4220598180316
-    },
-    "LIT": {
-     "sz": -5.309796807533429,
-     "entry": 2.0428779205116414
-    }
-   },
-   "followed": [
-    "BTC",
-    "xyz:GOOGL",
-    "ENA",
-    "ZEC",
-    "LIT"
-   ],
-   "funding": -1.37360573559105,
-   "delay": {
-    "cost": 5.56822616912609,
-    "ntl": 3019.048257520787,
-    "n": 100
-   }
-  },
-  "0x3f94463f2921e15350550c5664028711d40d5846": {
-   "capital": 300.0,
-   "realized": -55.472001754396516,
-   "fees": 2.4128921737457785,
-   "trades": 45,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 1.797908952886049,
-   "delay": {
-    "cost": -0.7347370102874192,
-    "ntl": 2539.1373727746,
-    "n": 45
-   }
-  },
-  "0xcae214dcc97572152a667d7c9c06b39d7790efea": {
-   "capital": 300.0,
-   "realized": -5.321590222931681,
-   "fees": 0.06597601107894763,
-   "trades": 20,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": -0.4752807235050868,
-   "delay": {
-    "cost": 0.7141311467389845,
-    "ntl": 69.87355419935336,
-    "n": 20
-   }
-  },
-  "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0xe3b36c54a5667b36c46f316962ab19a1de0477cd": {
-   "capital": 300.0,
-   "realized": 16.17001927714736,
-   "fees": 3.3078159094119135,
-   "trades": 10,
-   "skipped": 0,
-   "positions": {
-    "xyz:ANT": {
-     "sz": -3.3503154899829966,
-     "entry": 159.54736594439308
-    }
-   },
-   "followed": [
-    "xyz:ANT"
-   ],
-   "funding": 0.5035336080492152,
-   "delay": {
-    "cost": 3.3772201133830873,
-    "ntl": 3485.536102348954,
-    "n": 10
    }
   },
   "0xf83858e57d9f804f5ca1603bce82558119aeac7b": {
@@ -3868,7 +1370,7 @@
     "ZEC",
     "xyz:ANT"
    ],
-   "funding": 0.160239954719998,
+   "funding": 0.16028424158371082,
    "delay": {
     "cost": 1.1666892564398477,
     "ntl": 835.5696779253432,
@@ -3890,14 +1392,14 @@
    "followed": [
     "PURR"
    ],
-   "funding": 0.10219542128157345,
+   "funding": 0.10224253195846712,
    "delay": {
     "cost": 0.10258501595300615,
     "ntl": 26.629414433699363,
     "n": 1
    }
   },
-  "0x5f96906b85010f729e36d5a4141d027194a47b60": {
+  "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
    "capital": 300.0,
    "realized": 0.0,
    "fees": 0.0,
@@ -3907,7 +1409,117 @@
    "followed": [],
    "funding": 0.0
   },
-  "0xdebbea84972174f44778a00521b1b5faa663abbb": {
+  "0x353bd2e5da5f01707dfad0dd86907561ac66cc38": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0xe7640da9c25cd8246319d998cc5a598c994da490": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x54e0643524d6f8e477cd112df3a2261e778d5e92": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x8230cf5bc3de7f18889fabdb8e649b3c45ff3650": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x4101ce19ee81f24da894976e585f1e79119dbd93": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0xe0afe5de6831901db80d7ca9d17475f78b1a870c": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0xae58db322be15464c1831b29540e42264cff2b23": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x3e25caacf141ac3d4b063404ec8a3ffdc8ad8957": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x7aa0a0da5b17b5528b33d63fa0965b2f1cec7f86": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0xd93db9fc95c19c1eaab854281890e9e77b18ae3f": {
+   "capital": 300.0,
+   "realized": 0.0,
+   "fees": 0.0,
+   "trades": 0,
+   "skipped": 0,
+   "positions": {},
+   "followed": [],
+   "funding": 0.0
+  },
+  "0x3a122449de235a40481689442271c0731b805d69": {
    "capital": 300.0,
    "realized": 0.0,
    "fees": 0.0,
@@ -15170,765 +12782,13 @@
  ],
  "last_report": {
   "week": "2026-W52",
-  "equity": 7861.46,
+  "equity": 6961.46,
   "btc": 45738.5
  },
  "tg_offset": 298614584,
  "fail_count": 0,
- "shadow": {
-  "0x2312171890250347dbf1b082bdf7950504909e92": {
-   "capital": 300.0,
-   "realized": 6.288788148563278,
-   "fees": 2.4373380323881464,
-   "trades": 9,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": -0.02797435062038674
-  },
-  "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802": {
-   "capital": 300.0,
-   "realized": -21.05607795479297,
-   "fees": 6.487167101245252,
-   "trades": 66,
-   "skipped": 0,
-   "positions": {
-    "PAXG": {
-     "sz": 0.23546424087117104,
-     "entry": 3758.4675647497747
-    }
-   },
-   "followed": [
-    "PAXG"
-   ],
-   "funding": 4.399513238161375
-  },
-  "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": {
-   "capital": 300.0,
-   "realized": 0.31014451147193556,
-   "fees": 0.8744074585469201,
-   "trades": 6,
-   "skipped": 0,
-   "positions": {
-    "BTC": {
-     "sz": 0.013063280465250822,
-     "entry": 64988.410220813406
-    },
-    "SOL": {
-     "sz": 0.6041477254312144,
-     "entry": 60.53075025
-    }
-   },
-   "followed": [
-    "BTC",
-    "SOL"
-   ],
-   "funding": 5.239957379782764
-  },
-  "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e": {
-   "capital": 300.0,
-   "realized": 0.8924091158599043,
-   "fees": 28.359025560870776,
-   "trades": 288,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": -2.2676701028756265
-  },
-  "0xcefd7652228a8619d0af5b95389cd49387cd30e0": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x708f713637e28c014705fec1bab002992f53d4ea": {
-   "capital": 300.0,
-   "realized": -4.218870701016787,
-   "fees": 0.9147882281594731,
-   "trades": 2114,
-   "skipped": 0,
-   "positions": {
-    "xyz:NVDA": {
-     "sz": -0.29359858080799556,
-     "entry": 136.32556894359675
-    },
-    "xyz:NBIS": {
-     "sz": -0.3050264417178849,
-     "entry": 94.15920151306359
-    },
-    "xyz:PURRDAT": {
-     "sz": -0.7652318970531227,
-     "entry": 7.7575950967059875
-    },
-    "xyz:DRAM": {
-     "sz": -0.6940531686421307,
-     "entry": 41.59570987698538
-    },
-    "xyz:MU": {
-     "sz": -0.03609585518229916,
-     "entry": 748.8424349983569
-    },
-    "xyz:SOFTBANK": {
-     "sz": -0.20547263036105093,
-     "entry": 28.095203074789712
-    }
-   },
-   "followed": [
-    "xyz:NVDA",
-    "xyz:SMSN",
-    "xyz:DRAM",
-    "xyz:IREN",
-    "xyz:SKHY",
-    "xyz:SOFTBANK",
-    "xyz:PURRDAT",
-    "xyz:NBIS",
-    "xyz:MU",
-    "xyz:SOXL",
-    "xyz:KORU",
-    "xyz:TQQQ"
-   ],
-   "funding": -0.8790673118607283
-  },
-  "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": {
-   "capital": 300.0,
-   "realized": -26.994703217911866,
-   "fees": 7.205854551759167,
-   "trades": 2800,
-   "skipped": 0,
-   "positions": {
-    "xyz:AAPL": {
-     "sz": 0.5021337569630541,
-     "entry": 343.63159916476667
-    },
-    "xyz:XYZ100": {
-     "sz": 0.010016407756698842,
-     "entry": 27529.568827514577
-    },
-    "xyz:SP500": {
-     "sz": 0.020382446203203893,
-     "entry": 7340.500819208787
-    },
-    "xyz:NVDA": {
-     "sz": -1.2537915636187702,
-     "entry": 137.61194071296347
-    },
-    "xyz:ANT": {
-     "sz": -0.23324512559872723,
-     "entry": 140.96611813719858
-    }
-   },
-   "followed": [
-    "xyz:AAPL",
-    "xyz:XYZ100",
-    "xyz:SP500",
-    "xyz:NVDA",
-    "xyz:ANT"
-   ],
-   "funding": -2.6584582962346115
-  },
-  "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": {
-   "capital": 300.0,
-   "realized": -140.22502401147526,
-   "fees": 1.5343358050802336,
-   "trades": 6,
-   "skipped": 0,
-   "positions": {
-    "SOL": {
-     "sz": 4.628393074395083,
-     "entry": 70.48372425
-    }
-   },
-   "followed": [
-    "SOL"
-   ],
-   "funding": 1.8703840140851058
-  },
-  "0x166866a2845506f6b4c817482fe53b4985882ea6": {
-   "capital": 300.0,
-   "realized": 41.564723918691186,
-   "fees": 2.4294914484794528,
-   "trades": 33,
-   "skipped": 0,
-   "positions": {
-    "BTC": {
-     "sz": 0.006612480825717668,
-     "entry": 49509.242249999996
-    }
-   },
-   "followed": [
-    "BTC"
-   ],
-   "funding": 1.335527300206798
-  },
-  "0xe79d69fd1ed52dd14d7f55155259519ea20d0534": {
-   "capital": 300.0,
-   "realized": 49.51750144811252,
-   "fees": 2.7123098773701955,
-   "trades": 108,
-   "skipped": 0,
-   "positions": {
-    "xyz:NVDA": {
-     "sz": 0.2818059597416783,
-     "entry": 130.53671302621478
-    },
-    "xyz:DRAM": {
-     "sz": 0.39972418855447395,
-     "entry": 36.75712946752916
-    },
-    "SPX": {
-     "sz": -71.66918317077374,
-     "entry": 0.28258383212048394
-    },
-    "xyz:SPCX": {
-     "sz": -0.07725804310514937,
-     "entry": 154.87752250000003
-    },
-    "BTC": {
-     "sz": -0.0007227873674793599,
-     "entry": 49689.642750000006
-    }
-   },
-   "followed": [
-    "xyz:NVDA",
-    "xyz:DRAM",
-    "SPX",
-    "xyz:SPCX",
-    "BTC"
-   ],
-   "funding": 0.562655311585721
-  },
-  "0x649156ebf0a350deb18a1e4835873defd4dc5349": {
-   "capital": 300.0,
-   "realized": -4.338718754601401,
-   "fees": 1.3297453423118073,
-   "trades": 67,
-   "skipped": 0,
-   "positions": {
-    "xyz:NVDA": {
-     "sz": 1.806017749598607,
-     "entry": 177.0526391681635
-    },
-    "xyz:SKHX": {
-     "sz": 0.11634375229870084,
-     "entry": 889.8257101260391
-    }
-   },
-   "followed": [
-    "xyz:NVDA",
-    "xyz:SKHX"
-   ],
-   "funding": 5.458223708736835
-  },
-  "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": {
-   "capital": 300.0,
-   "realized": -155.44025445716747,
-   "fees": 9.403536081461882,
-   "trades": 816,
-   "skipped": 0,
-   "positions": {
-    "HYPE": {
-     "sz": 4.260377738982242,
-     "entry": 65.35916325
-    },
-    "xyz:ANT": {
-     "sz": -0.5010114465372645,
-     "entry": 157.9977437075312
-    }
-   },
-   "followed": [
-    "HYPE",
-    "xyz:ANT"
-   ],
-   "funding": 1.8633952239847014
-  },
-  "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": {
-   "capital": 300.0,
-   "realized": -118.04821673091959,
-   "fees": 40.93950568466808,
-   "trades": 492,
-   "skipped": 0,
-   "positions": {
-    "xyz:ANT": {
-     "sz": -0.47560927173790685,
-     "entry": 138.32981644485284
-    },
-    "xyz:NBIS": {
-     "sz": 0.45691700832143906,
-     "entry": 101.94939693087464
-    },
-    "xyz:NET": {
-     "sz": -0.03650742214774862,
-     "entry": 389.07494435993175
-    }
-   },
-   "followed": [
-    "xyz:ANT",
-    "xyz:NBIS",
-    "xyz:NET"
-   ],
-   "funding": 3.8646162182420913
-  },
-  "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": {
-   "capital": 300.0,
-   "realized": 35.38120571021596,
-   "fees": 2.639346301244902,
-   "trades": 90,
-   "skipped": 0,
-   "positions": {
-    "ZEC": {
-     "sz": 0.17851392855755546,
-     "entry": 830.3383709805319
-    },
-    "ETH": {
-     "sz": -0.05698215148051205,
-     "entry": 1392.9982124734795
-    },
-    "BTC": {
-     "sz": -0.0003537572098558277,
-     "entry": 49684.64525
-    }
-   },
-   "followed": [
-    "ZEC",
-    "ETH",
-    "BTC"
-   ],
-   "funding": 2.063267064493944
-  },
-  "0x782e432267376f377585fc78092d998f8442ab83": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x015354106478dda69c4aae3c0cf801290b738052": {
-   "capital": 300.0,
-   "realized": -14.410895920427052,
-   "fees": 0.5219883078591679,
-   "trades": 21,
-   "skipped": 0,
-   "positions": {
-    "BTC": {
-     "sz": 0.005730201968001732,
-     "entry": 46098.288602250395
-    }
-   },
-   "followed": [
-    "BTC"
-   ],
-   "funding": 1.329934627054147
-  },
-  "0xed48b856556a69c7c40229c9c4c829b909257c9b": {
-   "capital": 300.0,
-   "realized": 25.307315952016925,
-   "fees": 1.544690462083787,
-   "trades": 20,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": -0.7064983468410417
-  },
-  "0x643430283b19fa5bd70a1138b495c2b43523cdd5": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.020527290262167756,
-   "trades": 4,
-   "skipped": 0,
-   "positions": {
-    "xyz:SKHY": {
-     "sz": 0.1777097384055549,
-     "entry": 121.58970101495105
-    }
-   },
-   "followed": [
-    "xyz:SKHY"
-   ],
-   "funding": -0.05106960274372294
-  },
-  "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
-   "capital": 300.0,
-   "realized": 9.756202449938066,
-   "fees": 0.8074612404084756,
-   "trades": 7,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": -0.19653130560419363
-  },
-  "0xee11995548560853b96283a5cad964e4f4282b0a": {
-   "capital": 300.0,
-   "realized": -4.804707757791208,
-   "fees": 10.535105070153644,
-   "trades": 112,
-   "skipped": 0,
-   "positions": {
-    "SOL": {
-     "sz": -0.6742344485571111,
-     "entry": 71.30982725000001
-    },
-    "CAKE": {
-     "sz": 52.621411011617134,
-     "entry": 1.40820375
-    },
-    "BLUR": {
-     "sz": 20080.74965509532,
-     "entry": 0.0029385765942994053
-    },
-    "XLM": {
-     "sz": 463.49258842840584,
-     "entry": 0.120090015
-    },
-    "AVAX": {
-     "sz": 9.016402093809763,
-     "entry": 5.960809322986411
-    },
-    "XRP": {
-     "sz": 69.06373990017458,
-     "entry": 0.791105355
-    },
-    "TAO": {
-     "sz": 0.3497321908669099,
-     "entry": 157.73628346635064
-    },
-    "kPEPE": {
-     "sz": 14456.660857558556,
-     "entry": 0.003799899
-    },
-    "WLD": {
-     "sz": 239.59124508989183,
-     "entry": 0.249274575
-    },
-    "BTC": {
-     "sz": -0.0009568797434372358,
-     "entry": 48403.286250000005
-    },
-    "SAND": {
-     "sz": 2160.934126567434,
-     "entry": 0.027756340202874312
-    },
-    "RUNE": {
-     "sz": 120.30972189356582,
-     "entry": 0.48657251687089614
-    },
-    "SUPER": {
-     "sz": -257.66518434742426,
-     "entry": 0.09117466721716631
-    }
-   },
-   "followed": [
-    "SOL",
-    "CAKE",
-    "BLUR",
-    "XLM",
-    "kPEPE",
-    "AVAX",
-    "XRP",
-    "TAO",
-    "WLD",
-    "BTC",
-    "SAND",
-    "SUPER",
-    "RUNE"
-   ],
-   "funding": 2.1067688381801792
-  },
-  "0xadcd5c5880c030364ba88b31b08af06157ff073f": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x05524403df1a47515113200210a2a7f8d84144b0": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x5be9286d3c06d92625310e7e8e5f685fdf28a157": {
-   "capital": 300.0,
-   "realized": 151.4371971509035,
-   "fees": 2.4683856536116964,
-   "trades": 219,
-   "skipped": 0,
-   "positions": {
-    "ZEC": {
-     "sz": -0.18102817396363474,
-     "entry": 722.507548696638
-    },
-    "VVV": {
-     "sz": -2.1178949051477707,
-     "entry": 31.719314330683485
-    }
-   },
-   "followed": [
-    "ZEC",
-    "VVV"
-   ],
-   "funding": 19.17913472700341
-  },
-  "0x870f718a84843abc3e22412a9b4dc2924466d448": {
-   "capital": 300.0,
-   "realized": 54.35857490088121,
-   "fees": 4.563079807641381,
-   "trades": 10,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.8441673129408505
-  },
-  "0x353bd2e5da5f01707dfad0dd86907561ac66cc38": {
-   "capital": 300.0,
-   "realized": 27.669011147901582,
-   "fees": 1.082017399070119,
-   "trades": 17,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": -0.42589779459816834
-  },
-  "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688": {
-   "capital": 300.0,
-   "realized": 10.946518959409937,
-   "fees": 0.3497848542433746,
-   "trades": 116,
-   "skipped": 0,
-   "positions": {
-    "xyz:NVDA": {
-     "sz": 0.10421480883452135,
-     "entry": 144.7154180935755
-    },
-    "MNT": {
-     "sz": 84.71839030204018,
-     "entry": 0.2494194765592352
-    },
-    "WLFI": {
-     "sz": 379.2426649914008,
-     "entry": 0.008040018
-    },
-    "XPL": {
-     "sz": 720.6483008510396,
-     "entry": 0.029326656
-    },
-    "ZRO": {
-     "sz": 38.48043979829804,
-     "entry": 0.6882871625267332
-    },
-    "PONS": {
-     "sz": 12.846673610032502,
-     "entry": 0.135957945
-    },
-    "ZEC": {
-     "sz": 0.004737228342349079,
-     "entry": 748.5090674999999
-    }
-   },
-   "followed": [
-    "xyz:NVDA",
-    "MNT",
-    "WLFI",
-    "XPL",
-    "ZRO",
-    "PONS",
-    "ZEC"
-   ],
-   "funding": -0.03587281477692808
-  },
-  "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
-   "capital": 300.0,
-   "realized": 45.88857393154828,
-   "fees": 7.210780190454492,
-   "trades": 46,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.7656585403189031
-  },
-  "0x767f6dcea7e1d520a3b7ac251b30178a79eb2ab0": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": {
-   "capital": 300.0,
-   "realized": -1.5649183979679275,
-   "fees": 2.0243989587340336,
-   "trades": 1809,
-   "skipped": 0,
-   "positions": {
-    "xyz:GOOGL": {
-     "sz": 0.2985177789956501,
-     "entry": 275.8308916874267
-    },
-    "XMR": {
-     "sz": -0.2617596037412076,
-     "entry": 351.30431184580704
-    }
-   },
-   "followed": [
-    "xyz:GOOGL",
-    "XMR"
-   ],
-   "funding": 0.5889629914332858
-  },
-  "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
-   "capital": 300.0,
-   "realized": 13.502341330867594,
-   "fees": 4.847486959486603,
-   "trades": 237,
-   "skipped": 0,
-   "positions": {
-    "ADA": {
-     "sz": -133.1970369618085,
-     "entry": 0.12930145804900672
-    },
-    "SUI": {
-     "sz": -34.67147671772219,
-     "entry": 0.5854084015480036
-    },
-    "XRP": {
-     "sz": -17.835967607893444,
-     "entry": 0.7916925296717086
-    },
-    "xyz:XYZ100": {
-     "sz": -0.0008231362174484006,
-     "entry": 27091.973495796112
-    }
-   },
-   "followed": [
-    "ADA",
-    "SUI",
-    "XRP",
-    "xyz:XYZ100"
-   ],
-   "funding": 0.10483482222962567
-  },
-  "0xda744273f80b22412417f7cfe0503f3d721f987d": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.0,
-   "trades": 0,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0
-  },
-  "0x24555b39d91e53c4c7811219ece75b15fd9eabc3": {
-   "capital": 300.0,
-   "realized": 3.4371010849661485,
-   "fees": 0.3045180084862365,
-   "trades": 30,
-   "skipped": 0,
-   "positions": {
-    "xyz:BOT": {
-     "sz": 1.090470736872083,
-     "entry": 19.923799510754257
-    },
-    "xyz:SP500": {
-     "sz": 0.00811328335422534,
-     "entry": 6901.817110763904
-    },
-    "xyz:NVDA": {
-     "sz": 0.10028908607683924,
-     "entry": 119.2746075
-    },
-    "VVV": {
-     "sz": 0.18459113396965898,
-     "entry": 23.74652271407836
-    },
-    "xyz:MRNA": {
-     "sz": 0.10195203405356018,
-     "entry": 241.00043999999997
-    }
-   },
-   "followed": [
-    "xyz:BOT",
-    "xyz:SP500",
-    "xyz:NVDA",
-    "VVV",
-    "xyz:MRNA"
-   ],
-   "funding": 0.5834929314955541
-  },
-  "0xa080a84c8eeb300316732bea69318bc2c3f258e3": {
-   "capital": 300.0,
-   "realized": 0.10058358678329943,
-   "fees": 0.033426608635358616,
-   "trades": 10,
-   "skipped": 0,
-   "positions": {},
-   "followed": [],
-   "funding": 0.0022032086823388437
-  },
-  "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379": {
-   "capital": 300.0,
-   "realized": 0.0,
-   "fees": 0.06277451189378602,
-   "trades": 1,
-   "skipped": 0,
-   "positions": {
-    "xyz:GOOGL": {
-     "sz": 0.2313770108671473,
-     "entry": 285.5877225
-    }
-   },
-   "followed": [
-    "xyz:GOOGL"
-   ],
-   "funding": 0.07941461945278405
-  }
- },
+ "shadow": {},
  "roles": {
-  "0x015354106478dda69c4aae3c0cf801290b738052": {
-   "role": "bench",
-   "label": "0x0153 (düşük kaldıraç)",
-   "source": "config",
-   "since": "2026-11-15T11:50+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 12532446.455908,
-   "watch_only": false
-  },
   "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d": {
    "role": "active",
    "label": "0x8bae (piyasa nötr)",
@@ -15937,16 +12797,6 @@
    "pin": false,
    "cfg_copy": true,
    "eq0": 4629244.536790331,
-   "watch_only": false
-  },
-  "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4": {
-   "role": "active",
-   "label": "0xd70c (29 ay)",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 309961.25139843,
    "watch_only": false
   },
   "0x69b05701f8175c276ecd0138387a197948e240bb": {
@@ -15969,547 +12819,198 @@
    "eq0": 377215.90972203,
    "watch_only": false
   },
-  "0xe79d69fd1ed52dd14d7f55155259519ea20d0534": {
-   "role": "bench",
-   "label": "0xe79d",
-   "source": "config",
-   "since": "2026-11-06T23:40+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 1475449.2532732098,
-   "watch_only": false
-  },
-  "0x2396bc99feedc162af809314257571bb7ff07a36": {
-   "role": "active",
-   "label": "0x2396",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 290869.15970436996,
-   "watch_only": false
-  },
-  "0x9221a960277fe388b899f58117aa9bd298463002": {
-   "role": "active",
-   "label": "0x9221",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 303744.92863713,
-   "watch_only": false
-  },
-  "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": {
-   "role": "bench",
-   "label": "0xa3bd",
-   "source": "config",
-   "since": "2026-11-22T10:10+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 299108.445535,
-   "watch_only": false
-  },
-  "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": {
-   "role": "bench",
-   "label": "0xb362",
-   "source": "config",
-   "since": "2026-11-02T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 87172.31240539,
-   "watch_only": false
-  },
-  "0x708f713637e28c014705fec1bab002992f53d4ea": {
-   "role": "bench",
-   "label": "0x708f",
-   "source": "config",
-   "since": "2026-11-04T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 2822659.101523,
-   "watch_only": false
-  },
-  "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": {
-   "role": "bench",
-   "label": "0xd8c5 (hisse)",
-   "source": "config",
-   "since": "2026-11-05T22:05+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 20963862.27015595,
-   "watch_only": false
-  },
-  "0xd487e26c62ed8c28ce3cc70b5791e501c2934982": {
-   "role": "active",
-   "label": "0xd487",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 1395168.63455769,
-   "watch_only": false
-  },
-  "0xda744273f80b22412417f7cfe0503f3d721f987d": {
-   "role": "bench",
-   "label": "Flood",
-   "source": "config",
-   "since": "2026-12-06T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 2193321.26594759,
-   "watch_only": false
-  },
-  "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": {
-   "role": "bench",
-   "label": "Fiyopi",
-   "source": "config",
-   "since": "2026-11-05T22:05+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 22655619.796131,
-   "watch_only": false
-  },
-  "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e": {
-   "role": "bench",
-   "label": "0x378d",
-   "source": "config",
-   "since": "2026-11-02T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 114056.64513787,
-   "watch_only": false
-  },
-  "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688": {
-   "role": "bench",
-   "label": "0xc0b2 (puan 96)",
-   "source": "config",
-   "since": "2026-11-22T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 906492.0017250499,
-   "watch_only": false
-  },
-  "0x9db82c502472d76742fdd69609dfcc6e01327401": {
-   "role": "active",
-   "label": "0x9db8 (istikrarlı)",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 451417.48981735,
-   "watch_only": false
-  },
-  "0x166866a2845506f6b4c817482fe53b4985882ea6": {
-   "role": "bench",
-   "label": "0x1668",
-   "source": "config",
-   "since": "2026-11-05T22:05+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 428432.4939475,
-   "watch_only": false
-  },
-  "0x649156ebf0a350deb18a1e4835873defd4dc5349": {
-   "role": "bench",
-   "label": "0x6491 (çift işlem)",
-   "source": "config",
-   "since": "2026-11-06T23:40+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 697091.4310114199,
-   "watch_only": false
-  },
-  "0x2312171890250347dbf1b082bdf7950504909e92": {
-   "role": "bench",
-   "label": "0x2312 (yedek)",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 672999.6550803501,
-   "watch_only": false
-  },
-  "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802": {
-   "role": "bench",
-   "label": "0xa844 (yedek)",
-   "source": "config",
-   "since": "2026-10-31T22:49+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 318707.818542,
-   "watch_only": false
-  },
-  "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
-   "role": "bench",
-   "label": "0x8859 (gözlem)",
-   "source": "config",
-   "since": "2026-11-22T10:10+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 1525919.0909562402,
-   "watch_only": false
-  },
   "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9": {
    "role": "active",
-   "label": "0x3e68 (oto)",
-   "source": "auto",
+   "label": "0x3e68",
+   "source": "config",
    "since": "2026-11-02T10:15+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 587462.6509815
-  },
-  "0xcefd7652228a8619d0af5b95389cd49387cd30e0": {
-   "role": "bench",
-   "label": "0xcefd (oto)",
-   "source": "auto",
-   "since": "2026-11-02T10:15+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 1223688.81222274
+   "eq0": 587462.6509815,
+   "watch_only": false
   },
   "0xac5c66fbad98b49979cd1cbaa800ace76e947866": {
    "role": "active",
-   "label": "0xac5c (oto)",
-   "source": "auto",
+   "label": "0xac5c",
+   "source": "config",
    "since": "2026-11-06T09:15+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 118798.31216746
+   "eq0": 118798.31216746,
+   "watch_only": false
   },
   "0x3f96c4df1e76902985d3dbd979af54b487f29671": {
    "role": "active",
-   "label": "0x3f96 (oto)",
-   "source": "auto",
+   "label": "0x3f96",
+   "source": "config",
    "since": "2026-11-06T09:15+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 101850.5895748
+   "eq0": 101850.5895748,
+   "watch_only": false
   },
   "0xdd73867db0b7cf9e5b075a6f98bd260e2389a538": {
    "role": "active",
-   "label": "0xdd73 (oto)",
-   "source": "auto",
+   "label": "0xdd73",
+   "source": "config",
    "since": "2026-11-06T09:15+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 126842.4488359
-  },
-  "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f": {
-   "role": "active",
-   "label": "0x1271 (oto)",
-   "source": "auto",
-   "since": "2026-11-06T09:15+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 175195.10526916003
-  },
-  "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": {
-   "role": "bench",
-   "label": "0x24fb (altın)",
-   "source": "config",
-   "since": "2026-11-09T22:50+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 775682.193241,
+   "eq0": 126842.4488359,
    "watch_only": false
-  },
-  "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": {
-   "role": "bench",
-   "label": "0xf3dc (altın)",
-   "source": "config",
-   "since": "2026-11-09T22:50+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 731333.2462536,
-   "watch_only": false
-  },
-  "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": {
-   "role": "bench",
-   "label": "0xfdb0 (oto)",
-   "source": "auto",
-   "since": "2026-11-10T09:10+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 120627.866906
-  },
-  "0x782e432267376f377585fc78092d998f8442ab83": {
-   "role": "bench",
-   "label": "0x782e (oto)",
-   "source": "auto",
-   "since": "2026-11-10T09:10+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 165825.48477992002
-  },
-  "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290": {
-   "role": "active",
-   "label": "0x9d17 (oto)",
-   "source": "auto",
-   "since": "2026-11-11T09:05+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 196279.34413671002
-  },
-  "0x767f6dcea7e1d520a3b7ac251b30178a79eb2ab0": {
-   "role": "bench",
-   "label": "0x767f (gözlem)",
-   "source": "config",
-   "since": "2026-11-22T10:10+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 9.9e-07,
-   "watch_only": false
-  },
-  "0xa080a84c8eeb300316732bea69318bc2c3f258e3": {
-   "role": "bench",
-   "label": "0xa080 (oto)",
-   "source": "auto",
-   "since": "2026-12-09T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 111319.87467475
-  },
-  "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352": {
-   "role": "active",
-   "label": "0x21ea (Flood benzeri)",
-   "source": "config",
-   "since": "2026-11-15T11:50+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 1384028.3276820001,
-   "watch_only": false
-  },
-  "0xed48b856556a69c7c40229c9c4c829b909257c9b": {
-   "role": "bench",
-   "label": "0xed48 (izleme)",
-   "source": "config",
-   "since": "2026-11-15T11:50+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 709677.06846309,
-   "watch_only": false
-  },
-  "0x643430283b19fa5bd70a1138b495c2b43523cdd5": {
-   "role": "bench",
-   "label": "0x6434 (izleme)",
-   "source": "config",
-   "since": "2026-11-15T11:50+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 723423.73349177,
-   "watch_only": false
-  },
-  "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
-   "role": "bench",
-   "label": "0x15a4 (balina, yalnızca izleme)",
-   "source": "config",
-   "since": "2026-11-15T11:50+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 6.3e-07,
-   "watch_only": true
-  },
-  "0x3f94463f2921e15350550c5664028711d40d5846": {
-   "role": "active",
-   "label": "0x3f94 (Flood tarzı)",
-   "source": "config",
-   "since": "2026-11-15T13:15+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 463546.89730276004,
-   "watch_only": false
-  },
-  "0x24555b39d91e53c4c7811219ece75b15fd9eabc3": {
-   "role": "bench",
-   "label": "0x2455 (Flood tarzı)",
-   "source": "config",
-   "since": "2026-12-08T09:00+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 166448.10657477,
-   "watch_only": false
-  },
-  "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379": {
-   "role": "bench",
-   "label": "0x9d6e (Flood tarzı, sakin)",
-   "source": "config",
-   "since": "2026-12-17T09:15+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 99900.30302764999,
-   "watch_only": false
-  },
-  "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b": {
-   "role": "bench",
-   "label": "0x5cbd (Flood tarzı, nokta atışı)",
-   "source": "config",
-   "since": "2026-11-22T10:10+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 426941.96139328,
-   "watch_only": false
-  },
-  "0xee11995548560853b96283a5cad964e4f4282b0a": {
-   "role": "bench",
-   "label": "0xee11 (izleme)",
-   "source": "config",
-   "since": "2026-11-22T10:15+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 113577.39332022998,
-   "watch_only": true
-  },
-  "0xadcd5c5880c030364ba88b31b08af06157ff073f": {
-   "role": "bench",
-   "label": "0xadcd (izleme, HYPE)",
-   "source": "config",
-   "since": "2026-11-15T13:15+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 556174.0480650599,
-   "watch_only": true
-  },
-  "0x05524403df1a47515113200210a2a7f8d84144b0": {
-   "role": "bench",
-   "label": "0x0552 (izleme)",
-   "source": "config",
-   "since": "2026-11-15T13:15+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 43695.14029978,
-   "watch_only": true
-  },
-  "0x5be9286d3c06d92625310e7e8e5f685fdf28a157": {
-   "role": "bench",
-   "label": "0x5be9 (izleme)",
-   "source": "config",
-   "since": "2026-11-15T13:15+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 40361.078938,
-   "watch_only": true
-  },
-  "0x870f718a84843abc3e22412a9b4dc2924466d448": {
-   "role": "bench",
-   "label": "0x870f (izleme)",
-   "source": "config",
-   "since": "2026-11-15T13:15+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 459592.42958599003,
-   "watch_only": true
   },
   "0x353bd2e5da5f01707dfad0dd86907561ac66cc38": {
-   "role": "bench",
-   "label": "0x353b (oto)",
-   "source": "auto",
-   "since": "2026-11-21T09:05+03:00",
+   "role": "active",
+   "label": "0x353b",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 86766.97511511999
-  },
-  "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": {
-   "role": "bench",
-   "label": "mk4 (izleme)",
-   "source": "config",
-   "since": "2026-11-22T10:15+03:00",
-   "pin": false,
-   "cfg_copy": false,
-   "eq0": 24258992.12118707,
-   "watch_only": true
+   "eq0": 105964.35319744001,
+   "watch_only": false
   },
   "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
-   "role": "bench",
-   "label": "0xa1d4 (oto)",
-   "source": "auto",
-   "since": "2026-11-23T09:05+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 535675.865468
-  },
-  "0xcae214dcc97572152a667d7c9c06b39d7790efea": {
    "role": "active",
-   "label": "0xcae2 (oto)",
-   "source": "auto",
-   "since": "2026-11-27T09:05+03:00",
+   "label": "0xa1d4",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 1.5e-07
-  },
-  "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd": {
-   "role": "active",
-   "label": "0xc49b (oto)",
-   "source": "auto",
-   "since": "2026-12-04T09:05+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 5.033000002185872e-05
-  },
-  "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa": {
-   "role": "active",
-   "label": "0xa61e (oto)",
-   "source": "auto",
-   "since": "2026-12-04T09:05+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 136492.25513498
-  },
-  "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9": {
-   "role": "active",
-   "label": "0x9a03 (oto)",
-   "source": "auto",
-   "since": "2026-12-04T09:05+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 0.002362
-  },
-  "0xe3b36c54a5667b36c46f316962ab19a1de0477cd": {
-   "role": "active",
-   "label": "0xe3b3 (oto)",
-   "source": "auto",
-   "since": "2026-12-11T09:11+03:00",
-   "pin": false,
-   "cfg_copy": true,
-   "eq0": 0.04878983
+   "eq0": 600541.392947,
+   "watch_only": false
   },
   "0xf83858e57d9f804f5ca1603bce82558119aeac7b": {
    "role": "active",
-   "label": "0xf838 (oto)",
-   "source": "auto",
+   "label": "0xf838",
+   "source": "config",
    "since": "2026-12-11T09:11+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 215263.81276238998
+   "eq0": 215263.81276238998,
+   "watch_only": false
   },
   "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1": {
    "role": "active",
-   "label": "0x1e5c (oto)",
-   "source": "auto",
+   "label": "0x1e5c",
+   "source": "config",
    "since": "2026-12-18T09:10+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 145489.04253084003
+   "eq0": 145489.04253084003,
+   "watch_only": false
   },
-  "0x5f96906b85010f729e36d5a4141d027194a47b60": {
+  "0xe7640da9c25cd8246319d998cc5a598c994da490": {
    "role": "active",
-   "label": "0x5f96 (oto)",
-   "source": "auto",
-   "since": "2026-12-18T09:10+03:00",
+   "label": "0xe764",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 148620.08145856002
+   "eq0": 25435.2775934,
+   "watch_only": false
   },
-  "0xdebbea84972174f44778a00521b1b5faa663abbb": {
+  "0x54e0643524d6f8e477cd112df3a2261e778d5e92": {
    "role": "active",
-   "label": "0xdebb (oto)",
-   "source": "auto",
-   "since": "2026-12-25T09:00+03:00",
+   "label": "0x54e0",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
    "pin": false,
    "cfg_copy": true,
-   "eq0": 201879.979259
+   "eq0": 326063.755944,
+   "watch_only": false
+  },
+  "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2": {
+   "role": "active",
+   "label": "0x7f1e (yüksek risk)",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 703230.79609039,
+   "watch_only": false
+  },
+  "0x8230cf5bc3de7f18889fabdb8e649b3c45ff3650": {
+   "role": "active",
+   "label": "0x8230 (yüksek risk)",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 710970.7490416098,
+   "watch_only": false
+  },
+  "0x4101ce19ee81f24da894976e585f1e79119dbd93": {
+   "role": "active",
+   "label": "0x4101",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 396092.70314815,
+   "watch_only": false
+  },
+  "0xe0afe5de6831901db80d7ca9d17475f78b1a870c": {
+   "role": "active",
+   "label": "0xe0af",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 232186.77148213002,
+   "watch_only": false
+  },
+  "0xae58db322be15464c1831b29540e42264cff2b23": {
+   "role": "active",
+   "label": "0xae58",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 666015.327373,
+   "watch_only": false
+  },
+  "0x3e25caacf141ac3d4b063404ec8a3ffdc8ad8957": {
+   "role": "active",
+   "label": "0x3e25",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 51805.53141271,
+   "watch_only": false
+  },
+  "0x7aa0a0da5b17b5528b33d63fa0965b2f1cec7f86": {
+   "role": "active",
+   "label": "0x7aa0",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 14753.24076515,
+   "watch_only": false
+  },
+  "0xd93db9fc95c19c1eaab854281890e9e77b18ae3f": {
+   "role": "active",
+   "label": "0xd93d",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 3e-08,
+   "watch_only": false
+  },
+  "0x3a122449de235a40481689442271c0731b805d69": {
+   "role": "active",
+   "label": "0x3a12",
+   "source": "config",
+   "since": "2026-12-26T20:55+03:00",
+   "pin": false,
+   "cfg_copy": true,
+   "eq0": 936304.806579,
+   "watch_only": false
   }
  },
- "closed_pnl": -377.348255,
+ "closed_pnl": -299.776489,
  "closed": [
   {
    "a": "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d",
@@ -16690,35 +13191,153 @@
    "from": "2026-11-15T13:15+03:00",
    "to": "2026-12-17T09:15+03:00",
    "why": "risk: son 30 günde zirveden düşüş −%35.2"
+  },
+  {
+   "a": "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4",
+   "label": "0xd70c (29 ay)",
+   "pnl": 12.12,
+   "ret": 0.0404,
+   "from": "2026-10-31T22:49+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x2396bc99feedc162af809314257571bb7ff07a36",
+   "label": "0x2396",
+   "pnl": 1.46,
+   "ret": 0.0049,
+   "from": "2026-10-31T22:49+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x9221a960277fe388b899f58117aa9bd298463002",
+   "label": "0x9221",
+   "pnl": 3.03,
+   "ret": 0.0101,
+   "from": "2026-10-31T22:49+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0xd487e26c62ed8c28ce3cc70b5791e501c2934982",
+   "label": "0xd487",
+   "pnl": 11.09,
+   "ret": 0.037,
+   "from": "2026-10-31T22:49+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x9db82c502472d76742fdd69609dfcc6e01327401",
+   "label": "0x9db8 (istikrarlı)",
+   "pnl": 74.58,
+   "ret": 0.2486,
+   "from": "2026-10-31T22:49+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f",
+   "label": "0x1271 (oto)",
+   "pnl": -50.78,
+   "ret": -0.1693,
+   "from": "2026-11-06T09:15+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290",
+   "label": "0x9d17 (oto)",
+   "pnl": -2.31,
+   "ret": -0.0077,
+   "from": "2026-11-11T09:05+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352",
+   "label": "0x21ea (Flood benzeri)",
+   "pnl": 72.53,
+   "ret": 0.2418,
+   "from": "2026-11-15T11:50+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x3f94463f2921e15350550c5664028711d40d5846",
+   "label": "0x3f94 (Flood tarzı)",
+   "pnl": -59.68,
+   "ret": -0.1989,
+   "from": "2026-11-15T13:15+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0xcae214dcc97572152a667d7c9c06b39d7790efea",
+   "label": "0xcae2 (oto)",
+   "pnl": -4.91,
+   "ret": -0.0164,
+   "from": "2026-11-27T09:05+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd",
+   "label": "0xc49b (oto)",
+   "pnl": 0.0,
+   "ret": 0.0,
+   "from": "2026-12-04T09:05+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa",
+   "label": "0xa61e (oto)",
+   "pnl": 0.0,
+   "ret": 0.0,
+   "from": "2026-12-04T09:05+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9",
+   "label": "0x9a03 (oto)",
+   "pnl": 0.0,
+   "ret": 0.0,
+   "from": "2026-12-04T09:05+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0xe3b36c54a5667b36c46f316962ab19a1de0477cd",
+   "label": "0xe3b3 (oto)",
+   "pnl": 20.45,
+   "ret": 0.0682,
+   "from": "2026-12-11T09:11+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0x5f96906b85010f729e36d5a4141d027194a47b60",
+   "label": "0x5f96 (oto)",
+   "pnl": 0.0,
+   "ret": 0.0,
+   "from": "2026-12-18T09:10+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
+  },
+  {
+   "a": "0xdebbea84972174f44778a00521b1b5faa663abbb",
+   "label": "0xdebb (oto)",
+   "pnl": 0.0,
+   "ret": 0.0,
+   "from": "2026-12-25T09:00+03:00",
+   "to": "2026-12-26T20:55+03:00",
+   "why": "kadro 22 adresle yenilendi"
   }
  ],
  "metrics": {
-  "0x015354106478dda69c4aae3c0cf801290b738052": {
-   "t": 1798255865003,
-   "history_days": 660.21742,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.45609,
-   "last_fill_ms": 1796476153700,
-   "window_days": 90,
-   "ret_window": 0.67127,
-   "worst_past_window": -0.15129,
-   "ret_90": 0.67127,
-   "ret_365": 1.40747,
-   "dd_now": 0.02266,
-   "dd_hist": 0.3283,
-   "dd_30": 0.11748,
-   "recent_3m_share": 0.24147,
-   "recent_6m_share": 0.13275,
-   "trader_ret_since": 0.10478,
-   "sharpe": 0.96865,
-   "vol_12m": 0.55551,
-   "months": 21,
-   "profitable_share": 0.7619,
-   "worst_month": -0.15737,
-   "best_month_share": 0.15235,
-   "since": "2026-11-15T11:50+03:00"
-  },
   "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d": {
    "t": 1798255865003,
    "history_days": 527.19797,
@@ -16743,32 +13362,6 @@
    "profitable_share": 0.77778,
    "worst_month": -0.08033,
    "best_month_share": 0.15803,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4": {
-   "t": 1798255865003,
-   "history_days": 968.18131,
-   "median_hold_h": 14.97592,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.17352,
-   "last_fill_ms": 1796644166723,
-   "window_days": 90,
-   "ret_window": 0.04404,
-   "worst_past_window": -0.20224,
-   "ret_90": 0.04404,
-   "ret_365": 2.3923,
-   "dd_now": 0.0,
-   "dd_hist": 0.33612,
-   "dd_30": 0.01825,
-   "recent_3m_share": 0.02662,
-   "recent_6m_share": 0.06359,
-   "trader_ret_since": 0.02629,
-   "sharpe": 1.17088,
-   "vol_12m": 1.13394,
-   "months": 31,
-   "profitable_share": 0.77419,
-   "worst_month": -0.19391,
-   "best_month_share": 0.3464,
    "since": "2026-10-31T22:49+03:00"
   },
   "0x69b05701f8175c276ecd0138387a197948e240bb": {
@@ -16822,500 +13415,6 @@
    "worst_month": -0.14418,
    "best_month_share": 0.35856,
    "since": "2026-10-31T22:49+03:00"
-  },
-  "0xe79d69fd1ed52dd14d7f55155259519ea20d0534": {
-   "t": 1798257344636,
-   "history_days": 282.26371,
-   "median_hold_h": 23.93808,
-   "median_hold_30d_h": 21.57778,
-   "fills_per_hour": 1.64097,
-   "last_fill_ms": 1798128725369,
-   "window_days": 90,
-   "ret_window": 0.18858,
-   "worst_past_window": 0.03332,
-   "ret_90": 0.18858,
-   "ret_365": null,
-   "dd_now": 0.01514,
-   "dd_hist": 1.56271,
-   "dd_30": 0.03632,
-   "recent_3m_share": 0.26652,
-   "recent_6m_share": 0.60917,
-   "trader_ret_since": 0.167,
-   "sharpe": 0.80251,
-   "vol_12m": 1.58967,
-   "months": 10,
-   "profitable_share": 0.9,
-   "worst_month": -0.06517,
-   "best_month_share": 0.19419,
-   "since": "2026-11-06T23:40+03:00"
-  },
-  "0x2396bc99feedc162af809314257571bb7ff07a36": {
-   "t": 1798258245069,
-   "history_days": 723.28802,
-   "median_hold_h": 30.42552,
-   "median_hold_30d_h": 52.09396,
-   "fills_per_hour": 1.55073,
-   "last_fill_ms": 1797619144576,
-   "window_days": 90,
-   "ret_window": 0.32462,
-   "worst_past_window": -0.69435,
-   "ret_90": 0.32462,
-   "ret_365": 0.63338,
-   "dd_now": 0.20351,
-   "dd_hist": 0.47022,
-   "dd_30": 0.21119,
-   "recent_3m_share": 0.24479,
-   "recent_6m_share": 0.41901,
-   "trader_ret_since": 0.23458,
-   "sharpe": 1.68958,
-   "vol_12m": 0.45651,
-   "months": 24,
-   "profitable_share": 0.625,
-   "worst_month": -0.32059,
-   "best_month_share": 0.30703,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0x9221a960277fe388b899f58117aa9bd298463002": {
-   "t": 1798258245069,
-   "history_days": 324.26997,
-   "median_hold_h": 29.35675,
-   "median_hold_30d_h": 355.19546,
-   "fills_per_hour": 0.81204,
-   "last_fill_ms": 1798173648303,
-   "window_days": 90,
-   "ret_window": 0.13919,
-   "worst_past_window": 0.11944,
-   "ret_90": 0.13919,
-   "ret_365": null,
-   "dd_now": 0.02562,
-   "dd_hist": 0.1614,
-   "dd_30": 0.18808,
-   "recent_3m_share": 0.18162,
-   "recent_6m_share": 0.42492,
-   "trader_ret_since": 0.05457,
-   "sharpe": 1.97382,
-   "vol_12m": 0.58784,
-   "months": 11,
-   "profitable_share": 0.72727,
-   "worst_month": -0.0838,
-   "best_month_share": 0.3517,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": {
-   "t": 1798258245069,
-   "history_days": 331.24358,
-   "median_hold_h": 3.36249,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.23948,
-   "last_fill_ms": 1796426025879,
-   "window_days": 56,
-   "ret_window": -0.0966,
-   "worst_past_window": -0.04201,
-   "ret_90": -0.08649,
-   "ret_365": null,
-   "dd_now": 0.15359,
-   "dd_hist": 0.04785,
-   "dd_30": 0.10742,
-   "recent_3m_share": -0.28931,
-   "recent_6m_share": 0.09884,
-   "trader_ret_since": -0.05102,
-   "sharpe": 1.16825,
-   "vol_12m": 0.24936,
-   "months": 10,
-   "profitable_share": 0.6,
-   "worst_month": -0.0785,
-   "best_month_share": 0.90901,
-   "since": "2026-11-22T10:10+03:00"
-  },
-  "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": {
-   "t": 1798258851548,
-   "history_days": 415.23254,
-   "median_hold_h": 12.79102,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.16576,
-   "last_fill_ms": 1797975300856,
-   "window_days": 90,
-   "ret_window": -0.67431,
-   "worst_past_window": 0.0091,
-   "ret_90": -0.67431,
-   "ret_365": null,
-   "dd_now": 0.68319,
-   "dd_hist": 0.05028,
-   "dd_30": 0.71375,
-   "recent_3m_share": null,
-   "recent_6m_share": null,
-   "trader_ret_since": -0.68319,
-   "sharpe": -0.78458,
-   "vol_12m": 0.82709,
-   "months": 10,
-   "profitable_share": 0.7,
-   "worst_month": -0.52736,
-   "best_month_share": null,
-   "since": "2026-11-02T09:00+03:00"
-  },
-  "0x708f713637e28c014705fec1bab002992f53d4ea": {
-   "t": 1798258851548,
-   "history_days": 149.28671,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 22.58053,
-   "last_fill_ms": 1798177512817,
-   "window_days": 90,
-   "ret_window": 0.71811,
-   "worst_past_window": null,
-   "ret_90": 0.71811,
-   "ret_365": null,
-   "dd_now": 0.2572,
-   "dd_hist": 0.05576,
-   "dd_30": 0.34856,
-   "recent_3m_share": 0.8288,
-   "recent_6m_share": 1.0,
-   "trader_ret_since": 0.21897,
-   "sharpe": 2.17976,
-   "vol_12m": 0.88941,
-   "months": 5,
-   "profitable_share": 0.6,
-   "worst_month": -0.11187,
-   "best_month_share": 0.54275,
-   "since": "2026-11-04T09:00+03:00"
-  },
-  "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": {
-   "t": 1798258851548,
-   "history_days": 429.24504,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 20.16849,
-   "last_fill_ms": 1798221316498,
-   "window_days": 90,
-   "ret_window": 0.37486,
-   "worst_past_window": -0.36878,
-   "ret_90": 0.37486,
-   "ret_365": 6.03216,
-   "dd_now": 0.04843,
-   "dd_hist": 0.23404,
-   "dd_30": 0.10457,
-   "recent_3m_share": 0.59598,
-   "recent_6m_share": 0.35622,
-   "trader_ret_since": 0.11451,
-   "sharpe": 1.27612,
-   "vol_12m": 0.41492,
-   "months": 11,
-   "profitable_share": 0.54545,
-   "worst_month": -0.39686,
-   "best_month_share": 0.36331,
-   "since": "2026-11-05T22:05+03:00"
-  },
-  "0xd487e26c62ed8c28ce3cc70b5791e501c2934982": {
-   "t": 1798260641628,
-   "history_days": 898.30326,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 5.21769,
-   "last_fill_ms": 1798131382359,
-   "window_days": 90,
-   "ret_window": 0.1009,
-   "worst_past_window": -0.62851,
-   "ret_90": 0.1009,
-   "ret_365": 1.30792,
-   "dd_now": 0.17694,
-   "dd_hist": 0.38194,
-   "dd_30": 0.21172,
-   "recent_3m_share": 0.07753,
-   "recent_6m_share": 0.36471,
-   "trader_ret_since": 0.09441,
-   "sharpe": 2.32666,
-   "vol_12m": 0.71747,
-   "months": 29,
-   "profitable_share": 0.55172,
-   "worst_month": -0.24219,
-   "best_month_share": 0.32529,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0xda744273f80b22412417f7cfe0503f3d721f987d": {
-   "t": 1798260641628,
-   "history_days": 415.26298,
-   "median_hold_h": 29.44951,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 1.16003,
-   "last_fill_ms": 1796319403440,
-   "window_days": 90,
-   "ret_window": -0.12871,
-   "worst_past_window": -1.00356,
-   "ret_90": -0.12871,
-   "ret_365": 0.70527,
-   "dd_now": 0.22491,
-   "dd_hist": 0.43661,
-   "dd_30": 0.15553,
-   "recent_3m_share": -0.3816,
-   "recent_6m_share": 1.22567,
-   "trader_ret_since": 0.08056,
-   "sharpe": 1.22049,
-   "vol_12m": 0.34466,
-   "months": 13,
-   "profitable_share": 0.61538,
-   "worst_month": -0.15718,
-   "best_month_share": 0.78016,
-   "since": "2026-12-06T09:00+03:00"
-  },
-  "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": {
-   "t": 1798260641628,
-   "history_days": 93.25604,
-   "median_hold_h": 7.26255,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.22532,
-   "last_fill_ms": 1794692784434,
-   "window_days": 56,
-   "ret_window": -0.61508,
-   "worst_past_window": null,
-   "ret_90": -0.56702,
-   "ret_365": null,
-   "dd_now": 0.64939,
-   "dd_hist": 0.0,
-   "dd_30": 0.50296,
-   "recent_3m_share": null,
-   "recent_6m_share": null,
-   "trader_ret_since": -0.64939,
-   "sharpe": -1.83778,
-   "vol_12m": 1.36322,
-   "months": 4,
-   "profitable_share": 0.5,
-   "worst_month": -0.36888,
-   "best_month_share": null,
-   "since": "2026-11-05T22:05+03:00"
-  },
-  "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e": {
-   "t": 1798260946618,
-   "history_days": 646.24846,
-   "median_hold_h": 1.93814,
-   "median_hold_30d_h": 2.05769,
-   "fills_per_hour": 2.29317,
-   "last_fill_ms": 1797814808939,
-   "window_days": 56,
-   "ret_window": 0.136,
-   "worst_past_window": -0.18372,
-   "ret_90": 0.33928,
-   "ret_365": 2.12836,
-   "dd_now": 0.0,
-   "dd_hist": 0.32673,
-   "dd_30": 0.03842,
-   "recent_3m_share": 0.20533,
-   "recent_6m_share": 0.33243,
-   "trader_ret_since": 0.136,
-   "sharpe": 1.9268,
-   "vol_12m": 0.50308,
-   "months": 17,
-   "profitable_share": 0.82353,
-   "worst_month": -0.08135,
-   "best_month_share": 0.29877,
-   "since": "2026-11-02T09:00+03:00"
-  },
-  "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688": {
-   "t": 1798260946618,
-   "history_days": 926.33873,
-   "median_hold_h": 42.10479,
-   "median_hold_30d_h": 103.14477,
-   "fills_per_hour": 1.68078,
-   "last_fill_ms": 1798260673266,
-   "window_days": 90,
-   "ret_window": -0.10083,
-   "worst_past_window": -0.33078,
-   "ret_90": -0.10083,
-   "ret_365": 0.31747,
-   "dd_now": 0.18079,
-   "dd_hist": 0.55743,
-   "dd_30": 0.23644,
-   "recent_3m_share": -0.0282,
-   "recent_6m_share": 0.05327,
-   "trader_ret_since": -0.20055,
-   "sharpe": 0.59344,
-   "vol_12m": 0.37163,
-   "months": 26,
-   "profitable_share": 0.73077,
-   "worst_month": -0.17564,
-   "best_month_share": 0.36601,
-   "since": "2026-11-22T09:00+03:00"
-  },
-  "0x9db82c502472d76742fdd69609dfcc6e01327401": {
-   "t": 1798260946618,
-   "history_days": 961.28457,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 2.76864,
-   "last_fill_ms": 1798233946380,
-   "window_days": 90,
-   "ret_window": 0.15868,
-   "worst_past_window": 0.00492,
-   "ret_90": 0.15868,
-   "ret_365": 0.6866,
-   "dd_now": 0.0,
-   "dd_hist": 0.0567,
-   "dd_30": 0.02723,
-   "recent_3m_share": 0.2027,
-   "recent_6m_share": 0.34739,
-   "trader_ret_since": 0.0894,
-   "sharpe": 2.78072,
-   "vol_12m": 0.15901,
-   "months": 30,
-   "profitable_share": 0.8,
-   "worst_month": -0.03116,
-   "best_month_share": 0.17707,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0x166866a2845506f6b4c817482fe53b4985882ea6": {
-   "t": 1798261248093,
-   "history_days": 968.24639,
-   "median_hold_h": 19.24382,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.43,
-   "last_fill_ms": 1798218015004,
-   "window_days": 90,
-   "ret_window": 0.03228,
-   "worst_past_window": -0.654,
-   "ret_90": 0.03228,
-   "ret_365": null,
-   "dd_now": 0.01884,
-   "dd_hist": 0.12363,
-   "dd_30": 0.03238,
-   "recent_3m_share": 0.08073,
-   "recent_6m_share": 0.40133,
-   "trader_ret_since": 0.02557,
-   "sharpe": 1.80151,
-   "vol_12m": 0.51834,
-   "months": 18,
-   "profitable_share": 0.72222,
-   "worst_month": -1.1259,
-   "best_month_share": 0.35788,
-   "since": "2026-11-05T22:05+03:00"
-  },
-  "0x649156ebf0a350deb18a1e4835873defd4dc5349": {
-   "t": 1798261248093,
-   "history_days": 520.28111,
-   "median_hold_h": 28.07864,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.68045,
-   "last_fill_ms": 1798122480895,
-   "window_days": 90,
-   "ret_window": 0.08459,
-   "worst_past_window": -0.18675,
-   "ret_90": 0.08459,
-   "ret_365": 0.601,
-   "dd_now": 0.04697,
-   "dd_hist": 0.60604,
-   "dd_30": 0.2153,
-   "recent_3m_share": 0.09722,
-   "recent_6m_share": 0.1983,
-   "trader_ret_since": 0.06067,
-   "sharpe": 1.01453,
-   "vol_12m": 0.87056,
-   "months": 18,
-   "profitable_share": 0.61111,
-   "worst_month": -0.25718,
-   "best_month_share": 0.3394,
-   "since": "2026-11-06T23:40+03:00"
-  },
-  "0x2312171890250347dbf1b082bdf7950504909e92": {
-   "t": 1798261248093,
-   "history_days": 968.23527,
-   "median_hold_h": 65.12592,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.19731,
-   "last_fill_ms": 1796680106346,
-   "window_days": 90,
-   "ret_window": 0.0568,
-   "worst_past_window": -0.17958,
-   "ret_90": 0.0568,
-   "ret_365": 0.35746,
-   "dd_now": 0.00494,
-   "dd_hist": 0.17958,
-   "dd_30": 0.00512,
-   "recent_3m_share": 0.01797,
-   "recent_6m_share": 0.07589,
-   "trader_ret_since": 0.02872,
-   "sharpe": 1.32255,
-   "vol_12m": 0.29389,
-   "months": 32,
-   "profitable_share": 0.71875,
-   "worst_month": -0.1353,
-   "best_month_share": 0.22937,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802": {
-   "t": 1798261547922,
-   "history_days": 702.31097,
-   "median_hold_h": 56.44427,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.2753,
-   "last_fill_ms": 1796846216731,
-   "window_days": 90,
-   "ret_window": 0.0077,
-   "worst_past_window": -0.07253,
-   "ret_90": 0.0077,
-   "ret_365": 0.05425,
-   "dd_now": 0.03093,
-   "dd_hist": 0.08207,
-   "dd_30": 0.06852,
-   "recent_3m_share": 0.01102,
-   "recent_6m_share": 0.0774,
-   "trader_ret_since": -0.03058,
-   "sharpe": 1.36018,
-   "vol_12m": 0.10092,
-   "months": 22,
-   "profitable_share": 0.77273,
-   "worst_month": -0.06388,
-   "best_month_share": 0.40158,
-   "since": "2026-10-31T22:49+03:00"
-  },
-  "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
-   "t": 1798292443269,
-   "history_days": 968.64772,
-   "median_hold_h": 21.53025,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.57358,
-   "last_fill_ms": 1797972987312,
-   "window_days": 90,
-   "ret_window": 0.05376,
-   "worst_past_window": -0.02917,
-   "ret_90": 0.05376,
-   "ret_365": 0.51195,
-   "dd_now": 1e-05,
-   "dd_hist": 0.11696,
-   "dd_30": 0.08558,
-   "recent_3m_share": 0.0258,
-   "recent_6m_share": 0.05445,
-   "trader_ret_since": 0.09702,
-   "sharpe": 1.14422,
-   "vol_12m": 0.20652,
-   "months": 28,
-   "profitable_share": 0.78571,
-   "worst_month": -0.06719,
-   "best_month_share": 0.32586,
-   "since": "2026-11-22T10:10+03:00"
-  },
-  "0xcefd7652228a8619d0af5b95389cd49387cd30e0": {
-   "t": 1798292443269,
-   "history_days": 751.65467,
-   "median_hold_h": 6.07232,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.15603,
-   "last_fill_ms": 1791473880776,
-   "window_days": 56,
-   "ret_window": 0.0,
-   "worst_past_window": -0.02833,
-   "ret_90": -0.00544,
-   "ret_365": 0.05513,
-   "dd_now": 0.01025,
-   "dd_hist": 0.02833,
-   "dd_30": 0.0,
-   "recent_3m_share": -0.05934,
-   "recent_6m_share": 0.1047,
-   "trader_ret_since": 0.0,
-   "sharpe": 1.12791,
-   "vol_12m": 0.0526,
-   "months": 14,
-   "profitable_share": 0.64286,
-   "worst_month": -0.02869,
-   "best_month_share": 0.3924,
-   "since": "2026-11-02T10:15+03:00"
   },
   "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9": {
    "t": 1798296344148,
@@ -17394,58 +13493,6 @@
    "worst_month": -0.12719,
    "best_month_share": 0.1832,
    "since": "2026-11-06T09:15+03:00"
-  },
-  "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": {
-   "t": 1798261547922,
-   "history_days": 674.25819,
-   "median_hold_h": 10.96996,
-   "median_hold_30d_h": 20.80138,
-   "fills_per_hour": 0.1671,
-   "last_fill_ms": 1798204178793,
-   "window_days": 90,
-   "ret_window": -0.14056,
-   "worst_past_window": -0.281,
-   "ret_90": -0.14056,
-   "ret_365": null,
-   "dd_now": 0.13735,
-   "dd_hist": 0.40651,
-   "dd_30": 0.2292,
-   "recent_3m_share": 0.00726,
-   "recent_6m_share": 0.12168,
-   "trader_ret_since": -0.10461,
-   "sharpe": 1.42108,
-   "vol_12m": 0.76167,
-   "months": 22,
-   "profitable_share": 0.68182,
-   "worst_month": -0.20178,
-   "best_month_share": 0.31732,
-   "since": "2026-11-10T09:10+03:00"
-  },
-  "0x782e432267376f377585fc78092d998f8442ab83": {
-   "t": 1798261547922,
-   "history_days": 604.30125,
-   "median_hold_h": 464.94811,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.28897,
-   "last_fill_ms": 1794511181339,
-   "window_days": 150,
-   "ret_window": 1.23088,
-   "worst_past_window": -0.05244,
-   "ret_90": 0.76839,
-   "ret_365": 2.1361,
-   "dd_now": 0.0683,
-   "dd_hist": 1.18742,
-   "dd_30": 0.07811,
-   "recent_3m_share": 0.22176,
-   "recent_6m_share": 0.22176,
-   "trader_ret_since": 0.3355,
-   "sharpe": 2.18692,
-   "vol_12m": 1.01496,
-   "months": 17,
-   "profitable_share": 0.88235,
-   "worst_month": -0.29027,
-   "best_month_share": 0.28115,
-   "since": "2026-11-10T09:10+03:00"
   },
   "0x4101ce19ee81f24da894976e585f1e79119dbd93": {
    "t": 1793945447238,
@@ -17548,110 +13595,6 @@
    "worst_month": -0.16582,
    "best_month_share": 0.4005
   },
-  "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f": {
-   "t": 1798276245629,
-   "history_days": 436.46858,
-   "median_hold_h": 86.13806,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.43004,
-   "last_fill_ms": 1798140951329,
-   "window_days": 150,
-   "ret_window": 0.24996,
-   "worst_past_window": 0.08995,
-   "ret_90": 0.15653,
-   "ret_365": 0.85627,
-   "dd_now": 0.07402,
-   "dd_hist": 0.10517,
-   "dd_30": 0.07679,
-   "recent_3m_share": 0.21709,
-   "recent_6m_share": 0.37002,
-   "trader_ret_since": -0.02512,
-   "sharpe": 1.72569,
-   "vol_12m": 0.34493,
-   "months": 13,
-   "profitable_share": 0.69231,
-   "worst_month": -0.07467,
-   "best_month_share": 0.28109,
-   "since": "2026-11-06T09:15+03:00"
-  },
-  "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": {
-   "t": 1798296344148,
-   "history_days": 135.70815,
-   "median_hold_h": 24.01559,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 1.3848,
-   "last_fill_ms": 1798201696608,
-   "window_days": 90,
-   "ret_window": 1.49675,
-   "worst_past_window": null,
-   "ret_90": 1.49675,
-   "ret_365": null,
-   "dd_now": 0.4442,
-   "dd_hist": 0.33165,
-   "dd_30": 0.60193,
-   "recent_3m_share": 0.4984,
-   "recent_6m_share": 1.0,
-   "trader_ret_since": -0.39658,
-   "sharpe": 3.25886,
-   "vol_12m": 2.58912,
-   "months": 5,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.59298,
-   "since": "2026-11-09T22:50+03:00"
-  },
-  "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": {
-   "t": 1798296658528,
-   "history_days": 681.7229,
-   "median_hold_h": 0.62882,
-   "median_hold_30d_h": 0.62882,
-   "fills_per_hour": 5.60902,
-   "last_fill_ms": 1798123283392,
-   "window_days": 56,
-   "ret_window": -0.1152,
-   "worst_past_window": -0.51669,
-   "ret_90": 0.0195,
-   "ret_365": 6.10622,
-   "dd_now": 0.24716,
-   "dd_hist": 0.53294,
-   "dd_30": 0.4555,
-   "recent_3m_share": 0.02074,
-   "recent_6m_share": 1.09091,
-   "trader_ret_since": -0.24716,
-   "sharpe": 0.80032,
-   "vol_12m": 0.93667,
-   "months": 12,
-   "profitable_share": 0.66667,
-   "worst_month": -0.24869,
-   "best_month_share": 0.63124,
-   "since": "2026-11-09T22:50+03:00"
-  },
-  "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290": {
-   "t": 1798274445013,
-   "history_days": 520.44358,
-   "median_hold_h": 30.64677,
-   "median_hold_30d_h": 30.64677,
-   "fills_per_hour": 1.50453,
-   "last_fill_ms": 1798219976992,
-   "window_days": 90,
-   "ret_window": 0.33146,
-   "worst_past_window": -0.01786,
-   "ret_90": 0.33146,
-   "ret_365": 0.60682,
-   "dd_now": 0.01246,
-   "dd_hist": 1.01214,
-   "dd_30": 0.02175,
-   "recent_3m_share": 0.204,
-   "recent_6m_share": 0.18315,
-   "trader_ret_since": 0.19564,
-   "sharpe": 1.79937,
-   "vol_12m": 0.33293,
-   "months": 18,
-   "profitable_share": 0.77778,
-   "worst_month": -0.08916,
-   "best_month_share": 0.2346,
-   "since": "2026-11-11T09:05+03:00"
-  },
   "0xc45fbcf2cb0abb15a8c2aa1b19e0f3f2ebd82772": {
    "t": 1794463541124,
    "history_days": 427.32478,
@@ -17677,32 +13620,6 @@
    "worst_month": -0.1982,
    "best_month_share": 0.34731
   },
-  "0x24555b39d91e53c4c7811219ece75b15fd9eabc3": {
-   "t": 1798274146980,
-   "history_days": 968.44151,
-   "median_hold_h": 27.87809,
-   "median_hold_30d_h": 24.90696,
-   "fills_per_hour": 1.66441,
-   "last_fill_ms": 1797636042428,
-   "window_days": 90,
-   "ret_window": 0.50619,
-   "worst_past_window": -0.49015,
-   "ret_90": 0.50619,
-   "ret_365": 2.2505,
-   "dd_now": 0.01848,
-   "dd_hist": 0.54865,
-   "dd_30": 0.22046,
-   "recent_3m_share": 0.16846,
-   "recent_6m_share": 0.27332,
-   "trader_ret_since": 0.02376,
-   "sharpe": 1.75545,
-   "vol_12m": 0.50673,
-   "months": 30,
-   "profitable_share": 0.73333,
-   "worst_month": -0.19389,
-   "best_month_share": 0.17418,
-   "since": "2026-12-08T09:00+03:00"
-  },
   "0x3d5f1ad033c4e7c6a6d433d50d694c488dcaebcf": {
    "t": 1794549640245,
    "history_days": 708.3588,
@@ -17727,370 +13644,6 @@
    "profitable_share": 0.63636,
    "worst_month": -0.11486,
    "best_month_share": 0.23177
-  },
-  "0x767f6dcea7e1d520a3b7ac251b30178a79eb2ab0": {
-   "t": 1798302063334,
-   "history_days": 562.75629,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 3.65096,
-   "last_fill_ms": 1795577752013,
-   "window_days": 90,
-   "ret_window": 0.09897,
-   "worst_past_window": 1.35951,
-   "ret_90": 0.09897,
-   "ret_365": null,
-   "dd_now": null,
-   "dd_hist": 0.22841,
-   "dd_30": 0.0,
-   "recent_3m_share": 0.12327,
-   "recent_6m_share": 0.8723,
-   "trader_ret_since": 0.0,
-   "sharpe": 2.36175,
-   "vol_12m": 0.67191,
-   "months": 6,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.39705,
-   "since": "2026-11-22T10:10+03:00"
-  },
-  "0xa080a84c8eeb300316732bea69318bc2c3f258e3": {
-   "t": 1798302063334,
-   "history_days": 555.73407,
-   "median_hold_h": 111.10944,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.74329,
-   "last_fill_ms": 1797301007387,
-   "window_days": 150,
-   "ret_window": -0.04264,
-   "worst_past_window": 0.69917,
-   "ret_90": -0.1621,
-   "ret_365": null,
-   "dd_now": 0.1621,
-   "dd_hist": 0.07653,
-   "dd_30": 0.25289,
-   "recent_3m_share": -0.06624,
-   "recent_6m_share": 0.11838,
-   "trader_ret_since": 0.03688,
-   "sharpe": 1.88756,
-   "vol_12m": 0.94698,
-   "months": 18,
-   "profitable_share": 0.66667,
-   "worst_month": -0.11856,
-   "best_month_share": 0.27982,
-   "since": "2026-12-09T09:00+03:00"
-  },
-  "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352": {
-   "t": 1798268746017,
-   "history_days": 415.38317,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 3.8681,
-   "last_fill_ms": 1798185064207,
-   "window_days": 90,
-   "ret_window": 0.64305,
-   "worst_past_window": -0.05926,
-   "ret_90": 0.64305,
-   "ret_365": 1.06971,
-   "dd_now": 0.01316,
-   "dd_hist": 0.19278,
-   "dd_30": 0.05809,
-   "recent_3m_share": 0.45927,
-   "recent_6m_share": 0.52118,
-   "trader_ret_since": 0.29053,
-   "sharpe": 2.2438,
-   "vol_12m": 0.45504,
-   "months": 14,
-   "profitable_share": 0.71429,
-   "worst_month": -0.05197,
-   "best_month_share": 0.32759,
-   "since": "2026-11-15T11:50+03:00"
-  },
-  "0xed48b856556a69c7c40229c9c4c829b909257c9b": {
-   "t": 1798268746017,
-   "history_days": 751.4165,
-   "median_hold_h": 143.88215,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.0497,
-   "last_fill_ms": 1796973590374,
-   "window_days": 150,
-   "ret_window": 0.67233,
-   "worst_past_window": -0.3477,
-   "ret_90": 0.85352,
-   "ret_365": 1.25914,
-   "dd_now": 0.57004,
-   "dd_hist": 0.24575,
-   "dd_30": 0.52603,
-   "recent_3m_share": 0.37799,
-   "recent_6m_share": 0.42636,
-   "trader_ret_since": 0.26829,
-   "sharpe": 1.63657,
-   "vol_12m": 1.04121,
-   "months": 14,
-   "profitable_share": 0.64286,
-   "worst_month": -0.10381,
-   "best_month_share": 0.54178,
-   "since": "2026-11-15T11:50+03:00"
-  },
-  "0x643430283b19fa5bd70a1138b495c2b43523cdd5": {
-   "t": 1798268746017,
-   "history_days": 968.32623,
-   "median_hold_h": 496.04061,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.55184,
-   "last_fill_ms": 1797981940241,
-   "window_days": 150,
-   "ret_window": 0.09882,
-   "worst_past_window": -1.15523,
-   "ret_90": 0.21186,
-   "ret_365": 0.69884,
-   "dd_now": 0.03569,
-   "dd_hist": 0.50795,
-   "dd_30": 0.04993,
-   "recent_3m_share": 0.12058,
-   "recent_6m_share": 0.07109,
-   "trader_ret_since": 0.16612,
-   "sharpe": 1.02169,
-   "vol_12m": 0.47676,
-   "months": 32,
-   "profitable_share": 0.59375,
-   "worst_month": -0.24486,
-   "best_month_share": 0.34417,
-   "since": "2026-11-15T11:50+03:00"
-  },
-  "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
-   "t": 1798269643477,
-   "history_days": 317.37134,
-   "median_hold_h": 11.97944,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.15289,
-   "last_fill_ms": 1797499635655,
-   "window_days": 90,
-   "ret_window": 0.48001,
-   "worst_past_window": -0.0081,
-   "ret_90": 0.48001,
-   "ret_365": null,
-   "dd_now": 0.09001,
-   "dd_hist": 0.49749,
-   "dd_30": 0.17547,
-   "recent_3m_share": 0.18849,
-   "recent_6m_share": 0.91174,
-   "trader_ret_since": 0.74461,
-   "sharpe": 2.7672,
-   "vol_12m": 3.07358,
-   "months": 8,
-   "profitable_share": 0.875,
-   "worst_month": -0.20649,
-   "best_month_share": 0.42748,
-   "since": "2026-11-15T11:50+03:00"
-  },
-  "0x3f94463f2921e15350550c5664028711d40d5846": {
-   "t": 1798273545781,
-   "history_days": 730.40261,
-   "median_hold_h": 91.75342,
-   "median_hold_30d_h": 18.56617,
-   "fills_per_hour": 0.05861,
-   "last_fill_ms": 1798128305824,
-   "window_days": 150,
-   "ret_window": 0.1667,
-   "worst_past_window": 0.01087,
-   "ret_90": -0.02377,
-   "ret_365": 1.50218,
-   "dd_now": 0.17474,
-   "dd_hist": 0.1402,
-   "dd_30": 0.17591,
-   "recent_3m_share": -0.00087,
-   "recent_6m_share": 0.36026,
-   "trader_ret_since": -0.10968,
-   "sharpe": 1.61061,
-   "vol_12m": 0.42544,
-   "months": 17,
-   "profitable_share": 0.76471,
-   "worst_month": -0.16014,
-   "best_month_share": 0.52302,
-   "since": "2026-11-15T13:15+03:00"
-  },
-  "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379": {
-   "t": 1798273545781,
-   "history_days": 737.44706,
-   "median_hold_h": 271.00717,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.02068,
-   "last_fill_ms": 1798140739049,
-   "window_days": 150,
-   "ret_window": -0.11608,
-   "worst_past_window": 0.08364,
-   "ret_90": -0.16118,
-   "ret_365": 0.18445,
-   "dd_now": 0.39041,
-   "dd_hist": 0.13872,
-   "dd_30": 0.40821,
-   "recent_3m_share": -0.1444,
-   "recent_6m_share": 0.04996,
-   "trader_ret_since": -0.08513,
-   "sharpe": 0.86219,
-   "vol_12m": 0.22635,
-   "months": 23,
-   "profitable_share": 0.73913,
-   "worst_month": -0.35564,
-   "best_month_share": 0.32901,
-   "since": "2026-12-17T09:15+03:00"
-  },
-  "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b": {
-   "t": 1798273545781,
-   "history_days": 968.42483,
-   "median_hold_h": 35.37801,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 1.60136,
-   "last_fill_ms": 1793630780712,
-   "window_days": 90,
-   "ret_window": 0.75611,
-   "worst_past_window": -0.10217,
-   "ret_90": 0.75611,
-   "ret_365": 0.99358,
-   "dd_now": 0.03703,
-   "dd_hist": 0.15205,
-   "dd_30": 0.0,
-   "recent_3m_share": 0.45207,
-   "recent_6m_share": 0.48362,
-   "trader_ret_since": 0.0,
-   "sharpe": 1.5272,
-   "vol_12m": 0.45839,
-   "months": 23,
-   "profitable_share": 0.56522,
-   "worst_month": -0.11623,
-   "best_month_share": 0.41641,
-   "since": "2026-11-22T10:10+03:00"
-  },
-  "0xee11995548560853b96283a5cad964e4f4282b0a": {
-   "t": 1798273545781,
-   "history_days": 359.43456,
-   "median_hold_h": 143.18721,
-   "median_hold_30d_h": 71.91392,
-   "fills_per_hour": 0.49017,
-   "last_fill_ms": 1798244795864,
-   "window_days": 150,
-   "ret_window": 0.31603,
-   "worst_past_window": 0.08356,
-   "ret_90": 0.3277,
-   "ret_365": null,
-   "dd_now": 0.21975,
-   "dd_hist": 0.08368,
-   "dd_30": 0.21666,
-   "recent_3m_share": 0.91837,
-   "recent_6m_share": 0.81691,
-   "trader_ret_since": 0.07823,
-   "sharpe": 1.11517,
-   "vol_12m": 0.42378,
-   "months": 10,
-   "profitable_share": 0.5,
-   "worst_month": -0.04368,
-   "best_month_share": 0.93741,
-   "since": "2026-11-22T10:15+03:00"
-  },
-  "0xadcd5c5880c030364ba88b31b08af06157ff073f": {
-   "t": 1798274146980,
-   "history_days": 268.46374,
-   "median_hold_h": 86.03347,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.07887,
-   "last_fill_ms": 1794664909419,
-   "window_days": 150,
-   "ret_window": 0.81029,
-   "worst_past_window": null,
-   "ret_90": null,
-   "ret_365": null,
-   "dd_now": 0.05788,
-   "dd_hist": 0.09065,
-   "dd_30": 0.29368,
-   "recent_3m_share": 0.35692,
-   "recent_6m_share": 0.69042,
-   "trader_ret_since": -0.05788,
-   "sharpe": 2.35793,
-   "vol_12m": 0.92866,
-   "months": 7,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.34798,
-   "since": "2026-11-15T13:15+03:00"
-  },
-  "0x05524403df1a47515113200210a2a7f8d84144b0": {
-   "t": 1798274146980,
-   "history_days": 450.40818,
-   "median_hold_h": 163.03717,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.03266,
-   "last_fill_ms": 1797438965147,
-   "window_days": 150,
-   "ret_window": 0.48014,
-   "worst_past_window": null,
-   "ret_90": 0.33032,
-   "ret_365": null,
-   "dd_now": 0.00224,
-   "dd_hist": 0.06395,
-   "dd_30": 0.00305,
-   "recent_3m_share": 0.76148,
-   "recent_6m_share": 0.99341,
-   "trader_ret_since": 0.08819,
-   "sharpe": 3.04358,
-   "vol_12m": 0.16525,
-   "months": 5,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.53194,
-   "since": "2026-11-15T13:15+03:00"
-  },
-  "0x5be9286d3c06d92625310e7e8e5f685fdf28a157": {
-   "t": 1798274146980,
-   "history_days": 415.4304,
-   "median_hold_h": 14.72199,
-   "median_hold_30d_h": 11.85798,
-   "fills_per_hour": 0.31274,
-   "last_fill_ms": 1798098148108,
-   "window_days": 90,
-   "ret_window": 0.62843,
-   "worst_past_window": 0.17981,
-   "ret_90": 0.62843,
-   "ret_365": null,
-   "dd_now": 0.0332,
-   "dd_hist": 0.19052,
-   "dd_30": 0.06397,
-   "recent_3m_share": 0.53297,
-   "recent_6m_share": 0.99267,
-   "trader_ret_since": 0.41145,
-   "sharpe": 3.95711,
-   "vol_12m": 0.42681,
-   "months": 12,
-   "profitable_share": 0.75,
-   "worst_month": -0.06006,
-   "best_month_share": 0.27871,
-   "since": "2026-11-15T13:15+03:00"
-  },
-  "0x870f718a84843abc3e22412a9b4dc2924466d448": {
-   "t": 1798275344367,
-   "history_days": 324.50121,
-   "median_hold_h": 38.97604,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.01947,
-   "last_fill_ms": 1796276255019,
-   "window_days": 90,
-   "ret_window": 0.05227,
-   "worst_past_window": 0.0,
-   "ret_90": 0.05227,
-   "ret_365": null,
-   "dd_now": 0.0283,
-   "dd_hist": 0.04377,
-   "dd_30": 0.0283,
-   "recent_3m_share": 0.23389,
-   "recent_6m_share": 0.95427,
-   "trader_ret_since": 0.03332,
-   "sharpe": 2.0365,
-   "vol_12m": 0.17937,
-   "months": 6,
-   "profitable_share": 0.66667,
-   "worst_month": -0.04377,
-   "best_month_share": 0.58241,
-   "since": "2026-11-15T13:15+03:00"
   },
   "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c": {
    "t": 1798300243825,
@@ -18144,32 +13697,6 @@
    "best_month_share": 0.22115,
    "since": "2026-11-21T09:05+03:00"
   },
-  "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": {
-   "t": 1798290346039,
-   "history_days": 968.58317,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 32.89305,
-   "last_fill_ms": 1798240837827,
-   "window_days": 90,
-   "ret_window": 0.18255,
-   "worst_past_window": -0.40031,
-   "ret_90": 0.18255,
-   "ret_365": 2.3318,
-   "dd_now": 0.03194,
-   "dd_hist": 0.30628,
-   "dd_30": 0.03843,
-   "recent_3m_share": 0.59163,
-   "recent_6m_share": 1.16692,
-   "trader_ret_since": 0.04115,
-   "sharpe": 1.46651,
-   "vol_12m": 0.40831,
-   "months": 32,
-   "profitable_share": 0.4375,
-   "worst_month": -0.15091,
-   "best_month_share": 0.70672,
-   "since": "2026-11-22T10:15+03:00"
-  },
   "0xf00eabc409c51cf884ec7861cb839524af6afe3d": {
    "t": 1797055541155,
    "history_days": 471.34978,
@@ -18219,136 +13746,6 @@
    "profitable_share": 0.68,
    "worst_month": -0.34317,
    "best_month_share": 0.4054
-  },
-  "0xcae214dcc97572152a667d7c9c06b39d7790efea": {
-   "t": 1798284944333,
-   "history_days": 527.53732,
-   "median_hold_h": 0.71916,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 1.8834,
-   "last_fill_ms": 1797496732868,
-   "window_days": 56,
-   "ret_window": null,
-   "worst_past_window": -0.01471,
-   "ret_90": null,
-   "ret_365": null,
-   "dd_now": 0.1349,
-   "dd_hist": 0.00808,
-   "dd_30": 0.0,
-   "recent_3m_share": 0.00703,
-   "recent_6m_share": 0.23465,
-   "trader_ret_since": -0.00737,
-   "sharpe": 2.11793,
-   "vol_12m": 0.90613,
-   "months": 12,
-   "profitable_share": 0.75,
-   "worst_month": -0.01509,
-   "best_month_share": 0.2879,
-   "since": "2026-11-27T09:05+03:00"
-  },
-  "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd": {
-   "t": 1798240255543,
-   "history_days": 968.00064,
-   "median_hold_h": 16.47708,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.02721,
-   "last_fill_ms": 1796461287680,
-   "window_days": 90,
-   "ret_window": null,
-   "worst_past_window": -0.0,
-   "ret_90": null,
-   "ret_365": 2.12165,
-   "dd_now": null,
-   "dd_hist": 0.07286,
-   "dd_30": 0.0,
-   "recent_3m_share": 0.3794,
-   "recent_6m_share": 0.3794,
-   "trader_ret_since": 0.0,
-   "sharpe": 3.46216,
-   "vol_12m": 1.19065,
-   "months": 4,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.49807,
-   "since": "2026-12-04T09:05+03:00"
-  },
-  "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa": {
-   "t": 1798240255543,
-   "history_days": 590.02703,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.01261,
-   "last_fill_ms": 1796372746495,
-   "window_days": 90,
-   "ret_window": 0.58048,
-   "worst_past_window": 0.0,
-   "ret_90": 0.58048,
-   "ret_365": null,
-   "dd_now": 0.06586,
-   "dd_hist": 0.00224,
-   "dd_30": 0.08172,
-   "recent_3m_share": 0.43912,
-   "recent_6m_share": 0.43912,
-   "trader_ret_since": 0.03068,
-   "sharpe": 1.68536,
-   "vol_12m": 0.19601,
-   "months": 5,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.4129,
-   "since": "2026-12-04T09:05+03:00"
-  },
-  "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9": {
-   "t": 1798240255543,
-   "history_days": 387.06731,
-   "median_hold_h": null,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.00155,
-   "last_fill_ms": 1797348208272,
-   "window_days": 90,
-   "ret_window": 0.60284,
-   "worst_past_window": -0.08354,
-   "ret_90": 0.60284,
-   "ret_365": 1.1188,
-   "dd_now": 0.00265,
-   "dd_hist": 0.18024,
-   "dd_30": 0.03569,
-   "recent_3m_share": 0.43461,
-   "recent_6m_share": 0.36419,
-   "trader_ret_since": 0.04095,
-   "sharpe": 2.17501,
-   "vol_12m": 0.43612,
-   "months": 13,
-   "profitable_share": 0.84615,
-   "worst_month": -0.11738,
-   "best_month_share": 0.34767,
-   "since": "2026-12-04T09:05+03:00"
-  },
-  "0xe3b36c54a5667b36c46f316962ab19a1de0477cd": {
-   "t": 1798267844888,
-   "history_days": 457.33246,
-   "median_hold_h": 4.87723,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 0.1457,
-   "last_fill_ms": 1798137000476,
-   "window_days": 56,
-   "ret_window": null,
-   "worst_past_window": 0.01575,
-   "ret_90": null,
-   "ret_365": 0.54141,
-   "dd_now": 0.00364,
-   "dd_hist": 0.01964,
-   "dd_30": 0.01255,
-   "recent_3m_share": 0.10374,
-   "recent_6m_share": 0.10374,
-   "trader_ret_since": 0.0172,
-   "sharpe": 4.41264,
-   "vol_12m": 0.29739,
-   "months": 8,
-   "profitable_share": 1.0,
-   "worst_month": 0.0,
-   "best_month_share": 0.26505,
-   "since": "2026-12-11T09:11+03:00"
   },
   "0x54e0643524d6f8e477cd112df3a2261e778d5e92": {
    "t": 1798178443438,
@@ -18527,58 +13924,6 @@
    "worst_month": -0.19055,
    "best_month_share": 0.48683
   },
-  "0x5f96906b85010f729e36d5a4141d027194a47b60": {
-   "t": 1798296344148,
-   "history_days": 527.66093,
-   "median_hold_h": 20.92202,
-   "median_hold_30d_h": 20.92202,
-   "fills_per_hour": 2.93735,
-   "last_fill_ms": 1798229519931,
-   "window_days": 90,
-   "ret_window": 0.29348,
-   "worst_past_window": 0.35399,
-   "ret_90": 0.29348,
-   "ret_365": null,
-   "dd_now": 0.05863,
-   "dd_hist": 0.25004,
-   "dd_30": 0.13063,
-   "recent_3m_share": 0.30443,
-   "recent_6m_share": 0.89741,
-   "trader_ret_since": -0.03708,
-   "sharpe": 1.89566,
-   "vol_12m": 0.83152,
-   "months": 8,
-   "profitable_share": 0.875,
-   "worst_month": -0.13671,
-   "best_month_share": 0.34079,
-   "since": "2026-12-18T09:10+03:00"
-  },
-  "0xdebbea84972174f44778a00521b1b5faa663abbb": {
-   "t": 1798250443479,
-   "history_days": 485.16023,
-   "median_hold_h": 20.58775,
-   "median_hold_30d_h": null,
-   "fills_per_hour": 7.55038,
-   "last_fill_ms": 1798164506079,
-   "window_days": 90,
-   "ret_window": 0.42076,
-   "worst_past_window": 0.45957,
-   "ret_90": 0.42076,
-   "ret_365": null,
-   "dd_now": 0.0077,
-   "dd_hist": 0.21889,
-   "dd_30": 0.08312,
-   "recent_3m_share": 0.4044,
-   "recent_6m_share": 0.86312,
-   "trader_ret_since": 0.01007,
-   "sharpe": 2.92109,
-   "vol_12m": 1.06995,
-   "months": 8,
-   "profitable_share": 0.875,
-   "worst_month": -0.09358,
-   "best_month_share": 0.41241,
-   "since": "2026-12-25T09:00+03:00"
-  },
   "0xe0afe5de6831901db80d7ca9d17475f78b1a870c": {
    "t": 1798178443438,
    "history_days": 750.34495,
@@ -18603,6 +13948,162 @@
    "profitable_share": 0.69565,
    "worst_month": -0.1125,
    "best_month_share": 0.21678
+  },
+  "0xe7640da9c25cd8246319d998cc5a598c994da490": {
+   "t": 1798307744049,
+   "history_days": 415.85537,
+   "median_hold_h": 32.37475,
+   "median_hold_30d_h": null,
+   "fills_per_hour": 0.0629,
+   "last_fill_ms": 1798151379093,
+   "window_days": 90,
+   "ret_window": 0.92882,
+   "worst_past_window": 0.0,
+   "ret_90": 0.92882,
+   "ret_365": 1.79211,
+   "dd_now": 0.00237,
+   "dd_hist": 0.25722,
+   "dd_30": 0.13909,
+   "recent_3m_share": 0.59038,
+   "recent_6m_share": 0.87111,
+   "trader_ret_since": 0.0004,
+   "sharpe": 3.02605,
+   "vol_12m": 0.46381,
+   "months": 8,
+   "profitable_share": 0.875,
+   "worst_month": -0.05418,
+   "best_month_share": 0.44072,
+   "since": "2026-12-26T20:55+03:00"
+  },
+  "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2": {
+   "t": 1798307744049,
+   "history_days": 415.79009,
+   "median_hold_h": 21.2517,
+   "median_hold_30d_h": null,
+   "fills_per_hour": 0.06584,
+   "last_fill_ms": 1798255085717,
+   "window_days": 90,
+   "ret_window": 14.23631,
+   "worst_past_window": -0.16778,
+   "ret_90": 14.23631,
+   "ret_365": 14.15489,
+   "dd_now": 0.15804,
+   "dd_hist": 0.26794,
+   "dd_30": 0.34596,
+   "recent_3m_share": 0.34623,
+   "recent_6m_share": 0.41648,
+   "trader_ret_since": 0.00026,
+   "sharpe": 2.18208,
+   "vol_12m": 2.68928,
+   "months": 14,
+   "profitable_share": 0.64286,
+   "worst_month": -0.20807,
+   "best_month_share": 0.47385,
+   "since": "2026-12-26T20:55+03:00"
+  },
+  "0x8230cf5bc3de7f18889fabdb8e649b3c45ff3650": {
+   "t": 1798307744049,
+   "history_days": 772.8012,
+   "median_hold_h": 8.24535,
+   "median_hold_30d_h": 8.24535,
+   "fills_per_hour": 3.8735,
+   "last_fill_ms": 1798066802061,
+   "window_days": 90,
+   "ret_window": 0.79789,
+   "worst_past_window": 0.65737,
+   "ret_90": 0.79789,
+   "ret_365": null,
+   "dd_now": 0.0429,
+   "dd_hist": 0.31029,
+   "dd_30": 0.24058,
+   "recent_3m_share": 0.37211,
+   "recent_6m_share": 0.72199,
+   "trader_ret_since": 0.00023,
+   "sharpe": 2.90861,
+   "vol_12m": 1.40466,
+   "months": 16,
+   "profitable_share": 0.8125,
+   "worst_month": -0.10528,
+   "best_month_share": 0.266,
+   "since": "2026-12-26T20:55+03:00"
+  },
+  "0xae58db322be15464c1831b29540e42264cff2b23": {
+   "t": 1798307744049,
+   "history_days": 618.8762,
+   "median_hold_h": 98.10684,
+   "median_hold_30d_h": null,
+   "fills_per_hour": 0.45662,
+   "last_fill_ms": 1798093384878,
+   "window_days": 150,
+   "ret_window": 0.07794,
+   "worst_past_window": 0.201,
+   "ret_90": 0.13206,
+   "ret_365": 1.01623,
+   "dd_now": 0.00397,
+   "dd_hist": 0.31049,
+   "dd_30": 0.01163,
+   "recent_3m_share": 0.09556,
+   "recent_6m_share": 0.0679,
+   "trader_ret_since": 0.00027,
+   "sharpe": 1.9061,
+   "vol_12m": 0.40365,
+   "months": 20,
+   "profitable_share": 0.75,
+   "worst_month": -0.13548,
+   "best_month_share": 0.40257,
+   "since": "2026-12-26T20:55+03:00"
+  },
+  "0x3e25caacf141ac3d4b063404ec8a3ffdc8ad8957": {
+   "t": 1798307744049,
+   "history_days": 737.85398,
+   "median_hold_h": 111.48861,
+   "median_hold_30d_h": null,
+   "fills_per_hour": 0.49652,
+   "last_fill_ms": 1798074558969,
+   "window_days": 150,
+   "ret_window": 0.42053,
+   "worst_past_window": null,
+   "ret_90": 0.11184,
+   "ret_365": null,
+   "dd_now": 0.0,
+   "dd_hist": 0.09239,
+   "dd_30": 0.05106,
+   "recent_3m_share": 0.06576,
+   "recent_6m_share": 0.47246,
+   "trader_ret_since": 1e-05,
+   "sharpe": 2.68229,
+   "vol_12m": 0.41512,
+   "months": 14,
+   "profitable_share": 0.64286,
+   "worst_month": -0.05713,
+   "best_month_share": 0.4079,
+   "since": "2026-12-26T20:55+03:00"
+  },
+  "0x7aa0a0da5b17b5528b33d63fa0965b2f1cec7f86": {
+   "t": 1798307744049,
+   "history_days": 387.79704,
+   "median_hold_h": 7.16788,
+   "median_hold_30d_h": null,
+   "fills_per_hour": 0.01217,
+   "last_fill_ms": 1797433615247,
+   "window_days": 56,
+   "ret_window": 0.19391,
+   "worst_past_window": -0.04825,
+   "ret_90": 0.31281,
+   "ret_365": null,
+   "dd_now": 0.0,
+   "dd_hist": 0.05595,
+   "dd_30": 0.00461,
+   "recent_3m_share": 1.04611,
+   "recent_6m_share": 0.88927,
+   "trader_ret_since": 0.0,
+   "sharpe": 2.44128,
+   "vol_12m": 0.18626,
+   "months": 6,
+   "profitable_share": 0.83333,
+   "worst_month": -0.03192,
+   "best_month_share": 0.49005,
+   "since": "2026-12-26T20:55+03:00"
   }
  },
  "rotation": {
@@ -18849,6 +14350,114 @@
     "new",
     "0xdebbea84972174f44778a00521b1b5faa663abbb",
     "0xdebb (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4",
+    "0xd70c (29 ay)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x2396bc99feedc162af809314257571bb7ff07a36",
+    "0x2396"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x9221a960277fe388b899f58117aa9bd298463002",
+    "0x9221"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xd487e26c62ed8c28ce3cc70b5791e501c2934982",
+    "0xd487"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x9db82c502472d76742fdd69609dfcc6e01327401",
+    "0x9db8 (istikrarlı)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f",
+    "0x1271 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290",
+    "0x9d17 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352",
+    "0x21ea (Flood benzeri)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x3f94463f2921e15350550c5664028711d40d5846",
+    "0x3f94 (Flood tarzı)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xcae214dcc97572152a667d7c9c06b39d7790efea",
+    "0xcae2 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd",
+    "0xc49b (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa",
+    "0xa61e (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9",
+    "0x9a03 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xe3b36c54a5667b36c46f316962ab19a1de0477cd",
+    "0xe3b3 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0x5f96906b85010f729e36d5a4141d027194a47b60",
+    "0x5f96 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "remove",
+    "0xdebbea84972174f44778a00521b1b5faa663abbb",
+    "0xdebb (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "manual_up",
+    "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c",
+    "0xa1d4 (oto)"
+   ],
+   [
+    "2026-12-26T20:55+03:00",
+    "manual_up",
+    "0x353bd2e5da5f01707dfad0dd86907561ac66cc38",
+    "0x353b (oto)"
    ]
   ],
   "dropped": {
@@ -18857,13 +14466,63 @@
    "0xd46979f07f5d1e86ae2dcc5e6e0f3af5fe270471": "2026-12-06T09:00+03:00",
    "0xa5fd942d4badbab4fe84a9e10f565dd40d5f15ff": "2026-12-08T09:00+03:00",
    "0x75ee7dfabcbbb47f8b2abaf1f533b59d3e25354f": "2026-12-09T09:00+03:00",
-   "0x70822cb3d038b637dd6c6338f3f1f83f805b2e2d": "2026-12-17T09:15+03:00"
+   "0x70822cb3d038b637dd6c6338f3f1f83f805b2e2d": "2026-12-17T09:15+03:00",
+   "0x015354106478dda69c4aae3c0cf801290b738052": "2026-12-26T20:55+03:00",
+   "0xd70c9e61ba506a8cf1c25b54d14b25abdc048fd4": "2026-12-26T20:55+03:00",
+   "0xe79d69fd1ed52dd14d7f55155259519ea20d0534": "2026-12-26T20:55+03:00",
+   "0x2396bc99feedc162af809314257571bb7ff07a36": "2026-12-26T20:55+03:00",
+   "0x9221a960277fe388b899f58117aa9bd298463002": "2026-12-26T20:55+03:00",
+   "0xa3bd669bbb7fc764ea941587466ac710bb9e3609": "2026-12-26T20:55+03:00",
+   "0xb362c372e0c58bccc5fb47d8f59a1cc00895e63d": "2026-12-26T20:55+03:00",
+   "0x708f713637e28c014705fec1bab002992f53d4ea": "2026-12-26T20:55+03:00",
+   "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0": "2026-12-26T20:55+03:00",
+   "0xd487e26c62ed8c28ce3cc70b5791e501c2934982": "2026-12-26T20:55+03:00",
+   "0xda744273f80b22412417f7cfe0503f3d721f987d": "2026-12-26T20:55+03:00",
+   "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74": "2026-12-26T20:55+03:00",
+   "0x378defc39d5dcdfbecd4f1673a5e228f992fc08e": "2026-12-26T20:55+03:00",
+   "0xc0b2a1ce425d0cd8bc321c445fa6ae0eaed2e688": "2026-12-26T20:55+03:00",
+   "0x9db82c502472d76742fdd69609dfcc6e01327401": "2026-12-26T20:55+03:00",
+   "0x166866a2845506f6b4c817482fe53b4985882ea6": "2026-12-26T20:55+03:00",
+   "0x649156ebf0a350deb18a1e4835873defd4dc5349": "2026-12-26T20:55+03:00",
+   "0x2312171890250347dbf1b082bdf7950504909e92": "2026-12-26T20:55+03:00",
+   "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802": "2026-12-26T20:55+03:00",
+   "0x885989fd94d30c150e6eaf897090509bce4f6aa8": "2026-12-26T20:55+03:00",
+   "0xcefd7652228a8619d0af5b95389cd49387cd30e0": "2026-12-26T20:55+03:00",
+   "0x1271bf72a18549ee6d2ea3ab7e5dd4ae1c4eb05f": "2026-12-26T20:55+03:00",
+   "0x24fb52e17e3d4fd62a119b8f53c1a3f3bfe65c2f": "2026-12-26T20:55+03:00",
+   "0xf3dcaeb909d3d17318c0908a1ec0ca31321e1672": "2026-12-26T20:55+03:00",
+   "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25": "2026-12-26T20:55+03:00",
+   "0x782e432267376f377585fc78092d998f8442ab83": "2026-12-26T20:55+03:00",
+   "0x9d1792626cc8bfb29acc7e5e7a2f706bb6ada290": "2026-12-26T20:55+03:00",
+   "0x767f6dcea7e1d520a3b7ac251b30178a79eb2ab0": "2026-12-26T20:55+03:00",
+   "0xa080a84c8eeb300316732bea69318bc2c3f258e3": "2026-12-26T20:55+03:00",
+   "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352": "2026-12-26T20:55+03:00",
+   "0xed48b856556a69c7c40229c9c4c829b909257c9b": "2026-12-26T20:55+03:00",
+   "0x643430283b19fa5bd70a1138b495c2b43523cdd5": "2026-12-26T20:55+03:00",
+   "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": "2026-12-26T20:55+03:00",
+   "0x3f94463f2921e15350550c5664028711d40d5846": "2026-12-26T20:55+03:00",
+   "0x24555b39d91e53c4c7811219ece75b15fd9eabc3": "2026-12-26T20:55+03:00",
+   "0x9d6ec56cb5080d7fcbad952ec2291f923bc7b379": "2026-12-26T20:55+03:00",
+   "0x5cbdb794b3b36df58a7ce6c1a552f117f061103b": "2026-12-26T20:55+03:00",
+   "0xee11995548560853b96283a5cad964e4f4282b0a": "2026-12-26T20:55+03:00",
+   "0xadcd5c5880c030364ba88b31b08af06157ff073f": "2026-12-26T20:55+03:00",
+   "0x05524403df1a47515113200210a2a7f8d84144b0": "2026-12-26T20:55+03:00",
+   "0x5be9286d3c06d92625310e7e8e5f685fdf28a157": "2026-12-26T20:55+03:00",
+   "0x870f718a84843abc3e22412a9b4dc2924466d448": "2026-12-26T20:55+03:00",
+   "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": "2026-12-26T20:55+03:00",
+   "0xcae214dcc97572152a667d7c9c06b39d7790efea": "2026-12-26T20:55+03:00",
+   "0xc49b6c714feaf22b12eb02a01521dab6edd1fcbd": "2026-12-26T20:55+03:00",
+   "0xa61e3a89cd56ca6ce51b5c8a5c28c93095557cfa": "2026-12-26T20:55+03:00",
+   "0x9a03d70e54de39b2ef6474a0efb4213037edb7c9": "2026-12-26T20:55+03:00",
+   "0xe3b36c54a5667b36c46f316962ab19a1de0477cd": "2026-12-26T20:55+03:00",
+   "0x5f96906b85010f729e36d5a4141d027194a47b60": "2026-12-26T20:55+03:00",
+   "0xdebbea84972174f44778a00521b1b5faa663abbb": "2026-12-26T20:55+03:00"
   },
   "discovery": null,
   "last_discovery": "2026-12-25T09:00+03:00",
   "cap_sig": [
-   7500,
-   25
+   6600,
+   22
   ],
   "last_discovery_report": {
    "t": "2026-12-25T09:00+03:00",
@@ -18894,7 +14553,7 @@
    "left_empty": 0
   },
   "discovery_left_empty": false,
-  "cap_total": 7500.0
+  "cap_total": 6600.0
  },
  "version": 2,
  "candidates": {
@@ -18918,7 +14577,7 @@
     "a": "0x54e0643524d6f8e477cd112df3a2261e778d5e92",
     "score": 3.6421,
     "desc": "geniş grup, Sharpe 3.64, 21 ay geçmiş, kârlı ay %64, en kötü ay −%3.2, swing (60 saat), kaldıraç 1.1x",
-    "role": null
+    "role": "active"
    },
    {
     "a": "0xac5c66fbad98b49979cd1cbaa800ace76e947866",
@@ -18936,25 +14595,25 @@
     "a": "0xdebbea84972174f44778a00521b1b5faa663abbb",
     "score": 2.9093,
     "desc": "çekirdek grup, Sharpe 2.91, 16 ay geçmiş, kârlı ay %88, en kötü ay −%9.4, swing (21 saat), kaldıraç 0.2x",
-    "role": "active"
+    "role": null
    },
    {
     "a": "0xe0afe5de6831901db80d7ca9d17475f78b1a870c",
     "score": 2.8517,
     "desc": "geniş grup, Sharpe 2.85, 25 ay geçmiş, kârlı ay %70, en kötü ay −%11.2, 12 ay +%157.6, swing (25 saat), kaldıraç 0.3x",
-    "role": null
+    "role": "active"
    },
    {
     "a": "0xd93db9fc95c19c1eaab854281890e9e77b18ae3f",
     "score": 2.6022,
     "desc": "geniş grup, Sharpe 2.60, 14 ay geçmiş, kârlı ay %67, en kötü ay −%11.3, 12 ay +%176.0, swing (54 saat), kaldıraç 1.5x",
-    "role": null
+    "role": "active"
    },
    {
     "a": "0x9db82c502472d76742fdd69609dfcc6e01327401",
     "score": 2.5608,
     "desc": "çekirdek grup, Sharpe 2.56, 32 ay geçmiş, kârlı ay %80, en kötü ay −%3.1, 12 ay +%66.3, uzun vadeli, kaldıraç 0.2x",
-    "role": "active"
+    "role": null
    },
    {
     "a": "0xb798aef79972ce8f73d47b9ebbcda6bbb7ec4fbf",
@@ -18972,7 +14631,7 @@
     "a": "0x353bd2e5da5f01707dfad0dd86907561ac66cc38",
     "score": 2.2389,
     "desc": "geniş grup, Sharpe 2.24, 25 ay geçmiş, kârlı ay %70, en kötü ay −%17.3, 12 ay +%44.9, swing (41 saat), kaldıraç 0.0x",
-    "role": "bench"
+    "role": "active"
    },
    {
     "a": "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1",
@@ -18984,13 +14643,13 @@
     "a": "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2",
     "score": 2.2196,
     "desc": "geniş grup, Sharpe 2.22, 14 ay geçmiş, kârlı ay %64, en kötü ay −%20.8, 12 ay +%1616.0, swing (21 saat), kaldıraç 0.0x",
-    "role": null
+    "role": "active"
    },
    {
     "a": "0x3a122449de235a40481689442271c0731b805d69",
     "score": 2.1932,
     "desc": "geniş grup, Sharpe 2.19, 26 ay geçmiş, kârlı ay %68, en kötü ay −%34.3, 12 ay +%40.7, pozisyon (107 saat), kaldıraç 0.0x",
-    "role": null
+    "role": "active"
    },
    {
     "a": "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9",
@@ -19002,23 +14661,23 @@
     "a": "0x782e432267376f377585fc78092d998f8442ab83",
     "score": 2.151,
     "desc": "geniş grup, Sharpe 2.15, 20 ay geçmiş, kârlı ay %88, en kötü ay −%29.0, 12 ay +%204.8, pozisyon (465 saat), kaldıraç 0.7x",
-    "role": "bench"
+    "role": null
    },
    {
     "a": "0x4101ce19ee81f24da894976e585f1e79119dbd93",
     "score": 2.0197,
     "desc": "geniş grup, Sharpe 2.02, 25 ay geçmiş, kârlı ay %68, en kötü ay −%10.3, 12 ay +%92.0, pozisyon (84 saat), kaldıraç 2.2x",
-    "role": null
+    "role": "active"
    }
   ]
  },
- "last_run": "2026-12-26T20:50+03:00",
- "snap_ms": 1798307447053,
+ "last_run": "2026-12-26T20:56+03:00",
+ "snap_ms": 1798307744049,
  "alerts": {
-  "idx": 1.0616059703832141,
+  "idx": 1.0611738453000286,
   "peak": 1.0937073055626236,
-  "prev_eq": 7923.846502444428,
-  "prev_cap": 7500.0,
+  "prev_eq": 7020.621112870005,
+  "prev_cap": 6600.0,
   "dd_sent": 0.0,
   "hist": [
    [
@@ -20288,16 +15947,19 @@
    [
     1798307447053,
     1.0616059703832141
+   ],
+   [
+    1798307744049,
+    1.0611738453000286
    ]
   ],
   "day_sent_ms": 0,
-  "conc": [
-   "xyz:ANT"
-  ]
+  "conc": []
  },
  "patches": [
   "flood-geri-al-2026-11-15",
   "flood-yeniden-aktif-2026-11-22",
-  "ee11-golge-sifirla-2026-11-22"
+  "ee11-golge-sifirla-2026-11-22",
+  "kadro-yenileme-2026-12-26"
  ]
 }
