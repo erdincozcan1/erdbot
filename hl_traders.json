@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 6600,
+  "paper_capital_usd": 6900,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 22,
+    "slots": 23,
     "bench_max": 36
   },
   "traders": [
@@ -104,6 +104,10 @@
     {
       "address": "0x5db22b067c3ec6a8435ec37555abeab44cd58a21",
       "label": "0x5db2 (puan 96)"
+    },
+    {
+      "address": "0x47807d3f6ae34ff6aa1fc8fe4e7b742197c1e125",
+      "label": "0x4780 (yüksek risk)"
     }
   ]
 }
