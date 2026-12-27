@@ -624,7 +624,7 @@ def portfolio_alerts(state: dict, cfg: dict, mids: dict, eq: float, now_ms: int)
     return msgs
 
 
-CONSENSUS_DEFAULTS = {"enabled": True, "min_traders": 3, "repeat_h": 12}
+CONSENSUS_DEFAULTS = {"enabled": True, "min_traders": 3, "cut_steps": [0.25, 0.50, 0.75], "single_dexes": ["xyz"]}
 
 
 def ago_text(ms: float | None, now_ms: int) -> str:
@@ -636,46 +636,125 @@ def ago_text(ms: float | None, now_ms: int) -> str:
     return f"{m:.0f} dk önce açtı" if m < 90 else f"{m / 60:.0f} sa önce açtı" if m < 2880 else f"{m / 1440:.0f} gün önce açtı"
 
 
-def consensus_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) -> list[str]:
-    """Ortak yön bildirimi: listedeki bir trader yeni pozisyon açtığında (ya da yön değiştirdiğinde), aynı varlıkta aynı
-    yönde pozisyonu olan trader sayısı en az min_traders ise haber verir. Yalnızca aktif listedekiler sayılır (gözlem hariç);
-    trader'ın kendi hesabındaki pozisyona bakılır, bizim kopyamıza değil. Aynı varlık ve yön için, sayı artmadıkça
-    repeat_h saat içinde yeniden bildirim gitmez. opened: bu çalışmada açılanlar, {(adres, varlık)}."""
+def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) -> list[str]:
+    """Telegram'a giden işlem bildirimleri. Yalnızca aktif listedekilerin kendi hesaplarındaki pozisyonlara bakılır.
+    1) Ortak yön: bir trader pozisyon açtığında (ya da yön değiştirdiğinde) aynı varlıkta aynı yönde en az min_traders
+       kişi varsa bildirim gider; 4., 5. ... kişi açtıkça yinelenir. Açılışların aynı anda olması gerekmez.
+    2) Ortak yön bildirimi giden bir varlıkta, o trader'lardan biri kapatır ya da küçültürse bildirim gider. Küçültme,
+       pozisyonun ulaştığı en büyük boyuta göre ölçülür; cut_steps basamaklarının (%25, %50, %75) her birinde bir kez.
+    3) Kripto dışı (single_dexes: hisse, endeks, emtia, döviz): kaç kişi olduğuna bakılmadan her açma, küçültme, kapatma.
+    opened: bu çalışmada açılanlar, {(adres, varlık)}.
+    state["signals"]: pos = {"adres|varlık": [yön, açılış ms, en büyük boyut, giriş, bildirilen basamak, son boyut]}, groups = {"varlık|yön": [adresler]}"""
     al = {**CONSENSUS_DEFAULTS, **(cfg.get("consensus") or {})}
     if not al["enabled"]:
         return []
-    st = state.setdefault("consensus", {"since": {}, "sent": {}})
-    since, groups = {}, {}
-    for a in actives(state):
+    first = "signals" not in state
+    st = state.setdefault("signals", {"pos": {}, "groups": {}})
+    if first:                                   # önceki sürümün açılış zamanlarını devral
+        for k, v in ((state.pop("consensus", None) or {}).get("since") or {}).items():
+            st["pos"][k] = [v[0], v[1], None, None, 0, None]
+    act = actives(state)
+    roster = set(act)
+    single = lambda c: ":" in c and c.split(":", 1)[0] in al["single_dexes"]
+    name = lambda c: e(c.split(":", 1)[-1])
+    yon = lambda sd: side(1 if sd == "L" else -1)
+
+    cur, pos, groups, drops = {}, {}, {}, {}
+    for a in act:
         for coin, p in ((state["snapshots"].get(a) or {}).get("positions") or {}).items():
-            if not p.get("szi"):
-                continue
-            sd = "L" if p["szi"] > 0 else "S"
-            k = f"{a}|{coin}"
-            old = st["since"].get(k)
-            t = now_ms if (a, coin) in opened else old[1] if old and old[0] == sd else None
-            since[k] = [sd, t]
-            groups.setdefault((coin, sd), []).append((a, p, t))
-    st["since"] = since
-    st["sent"] = {k: v for k, v in st["sent"].items() if now_ms - v[1] < al["repeat_h"] * 3_600_000}
+            if p.get("szi"):
+                cur[f"{a}|{coin}"] = ("L" if p["szi"] > 0 else "S", abs(p["szi"]), p)
+    # kapanan, yön değiştiren ve küçülenler
+    for k, (sd, t, peak, entry, step, size) in st["pos"].items():
+        a, coin = k.split("|", 1)
+        if a not in roster:
+            continue
+        c = cur.get(k)
+        if c is None or c[0] != sd:
+            drops.setdefault((coin, sd), []).append((a, "close" if c is None else "flip", size, 0.0, entry))
+            continue
+        ent = c[2].get("entry")
+        if not peak or c[1] > peak:                       # yeni zirve: basamaklar baştan sayılır
+            peak, step = c[1], 0
+        hit = sum(1 for x in al["cut_steps"] if c[1] <= peak * (1 - x) * (1 + 1e-9))
+        if hit > step:
+            step = hit
+            drops.setdefault((coin, sd), []).append((a, "cut", peak, c[1], ent))
+        pos[k] = [sd, t, peak, ent, step, c[1]]
+    for k, (sd, sz, p) in cur.items():
+        a, coin = k.split("|", 1)
+        if k not in pos:
+            pos[k] = [sd, now_ms if (a, coin) in opened else None, sz, p.get("entry"), 0, sz]
+        groups.setdefault((coin, sd), []).append((a, p, pos[k][1]))
+    st["pos"] = pos
+
+    def row(a, p, t, new):
+        eq = (state["snapshots"].get(a) or {}).get("equity") or 0
+        share = f" (hesaba oranı %{p['value'] / eq * 100:.0f})" if eq > 0 and p["value"] / eq >= 0.005 else ""
+        return (f"{'🆕' if new else '•'} {link(a, label_of(state, a))}: {usd(p['value'])}{share} · "
+                f"giriş {px(p.get('entry'))} · {ago_text(t, now_ms)}")
+
     msgs = []
+    # A) kapatma / küçültme
+    for (coin, sd), items in sorted(drops.items()):
+        gk = f"{coin}|{sd}"
+        members = st["groups"].get(gk) or []
+        items = [x for x in items if x[0] in members or single(coin)]
+        if not items:
+            continue
+        mid = mids.get(coin)
+        lines = [f"{'📉' if all(x[1] == 'cut' for x in items) else '🔴'} <b>{name(coin)} {yon(sd)}: "
+                 + ("küçültme" if all(x[1] == "cut" for x in items) else "kapanış") + "</b>"]
+        for a, what, ref, now, entry in items:
+            res = ""
+            if mid and entry:
+                res = f" · girişe göre kâr-zarar {pct((mid / entry - 1) * (1 if sd == 'L' else -1))}"
+            if what == "cut":
+                sizes = f" ({usd(ref * mid)} → {usd(now * mid)})" if mid else ""
+                lines.append(f"• {link(a, label_of(state, a))} pozisyonunu zirvesine göre %{(1 - now / ref) * 100:.0f} küçülttü{sizes}{res}")
+            else:
+                size = f" (~{usd(ref * mid)})" if mid and ref else ""
+                lines.append(f"• {link(a, label_of(state, a))} " + ("kapattı" if what == "close" else
+                             f"yön değiştirdi: {yon(sd)} → {yon('S' if sd == 'L' else 'L')}") + size + res)
+        left = [a for a, _, _ in groups.get((coin, sd), [])]
+        lines.append(f"Bu yönde kalan: {len(left)} trader" + (f" ({e(', '.join(a[:6] for a in left[:8]))}"
+                     + (" …" if len(left) > 8 else "") + ")" if left else ""))
+        msgs.append("\n".join(lines))
+    # grup üyeliği: pozisyonu kalmayanlar düşer
+    for gk in list(st["groups"]):
+        coin, sd = gk.rsplit("|", 1)
+        hold = {a for a, _, _ in groups.get((coin, sd), [])}
+        st["groups"][gk] = [a for a in st["groups"][gk] if a in hold]
+        if not st["groups"][gk]:
+            del st["groups"][gk]
+    # B) açılışlar
     for (coin, sd), g in sorted(groups.items()):
         new = [a for a, _, _ in g if (a, coin) in opened]
-        n, last = len(g), st["sent"].get(f"{coin}|{sd}")
-        if not new or n < al["min_traders"] or (last and n <= last[0]):
+        n = len(g)
+        if not new or (n < al["min_traders"] and not single(coin)):
             continue
-        st["sent"][f"{coin}|{sd}"] = [n, now_ms]
-        yon = side(1 if sd == "L" else -1)
-        lines = [f"🎯 <b>Ortak yön: {n} trader {e(coin.replace('xyz:', ''))} {yon}</b>"]
-        for a, p, t in sorted(g, key=lambda x: -(x[2] or 0)):
-            eq = (state["snapshots"].get(a) or {}).get("equity") or 0
-            share = f" (hesaba oranı %{p['value'] / eq * 100:.0f})" if eq > 0 and p["value"] / eq >= 0.005 else ""
-            lines.append(f"{'🆕' if a in new else '•'} {link(a, label_of(state, a))}: {usd(p['value'])}{share} · "
-                         f"giriş {px(p.get('entry'))} · {ago_text(t, now_ms)}")
+        joint = n >= al["min_traders"]
+        if joint:
+            st["groups"][f"{coin}|{sd}"] = [a for a, _, _ in g]
+            lines = [f"🎯 <b>Ortak yön: {n} trader {name(coin)} {yon(sd)}</b>"]
+        else:
+            lines = [f"🏛 <b>Kripto dışı: {name(coin)} {yon(sd)}</b>"]
+        lines += [row(a, p, t, a in new) for a, p, t in sorted(g, key=lambda x: (x[0] not in new, -(x[2] or 0)))]
         other = len(groups.get((coin, "S" if sd == "L" else "L"), []))
         lines.append((f"Şu anki fiyat {px(mids.get(coin))} · " if mids.get(coin) else "")
                      + (f"ters yönde {other} trader var" if other else "ters yönde kimse yok"))
         msgs.append("\n".join(lines))
+    # C) ilk çalışma: zaten en az min_traders kişinin olduğu durumlar takibe alınır, tek mesajla bildirilir
+    if first:
+        have = sorted(((len(g), coin, sd, g) for (coin, sd), g in groups.items()
+                       if len(g) >= al["min_traders"] and f"{coin}|{sd}" not in st["groups"]), key=lambda x: (-x[0], x[1]))
+        if have:
+            lines = [f"📋 <b>Takip başladı: şu an en az {al['min_traders']} trader'ın aynı yönde olduğu {len(have)} durum</b>"]
+            for n, coin, sd, g in have:
+                st["groups"][f"{coin}|{sd}"] = [a for a, _, _ in g]
+                lines.append(f"• {name(coin)} {yon(sd)}: {n} ({e(', '.join(a[:6] for a, _, _ in g))})")
+            lines.append("Bunlarda yeni açılış, küçültme ve kapanışlar bundan sonra tek tek bildirilir.")
+            msgs.append("\n".join(lines))
     return msgs
 
 
@@ -1445,7 +1524,8 @@ def process_events(state: dict, cfg: dict, a: str, old: dict, new: dict, mids: d
         if ev == "CLOSE" and coin in sub["followed"]:
             sub["followed"].remove(coin)
         if active:
-            tg.send("\n".join(lines))
+            if cfg.get("trade_messages", False):      # her tekil işlem için mesaj (kapalı; yerine signal_alerts)
+                tg.send("\n".join(lines))
         else:
             state["watch_events"][a] = state["watch_events"].get(a, 0) + 1
             if cfg_t.get("instant"):
@@ -1554,10 +1634,10 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
         state["snapshots"][a] = new
     state["snap_ms"] = now_ms
     try:
-        for m in consensus_alerts(state, cfg, mids, opened, now_ms):
+        for m in signal_alerts(state, cfg, mids, opened, now_ms):
             tg.send(m + "\n\n" + DISCLAIMER)
     except Exception as ex:                   # bildirim hatası kopyalamayı durdurmasın
-        print(f"[uyarı] ortak yön bildirimi hesaplanamadı: {ex}", file=sys.stderr)
+        print(f"[uyarı] işlem bildirimleri hesaplanamadı: {ex}", file=sys.stderr)
     sweep_dust(state, cfg, mids)              # 1 $ altına düşmüş kalıntı pozisyonları kapat
     if join_lines:
         tg.send("🔗 <b>Açık pozisyonlara katılım</b> (takipten önce açılmış pozisyonlar, o anki fiyattan)\n"
