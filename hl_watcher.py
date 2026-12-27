@@ -625,7 +625,7 @@ def portfolio_alerts(state: dict, cfg: dict, mids: dict, eq: float, now_ms: int)
     return msgs
 
 
-CONSENSUS_DEFAULTS = {"enabled": True, "min_traders": 3, "cut_steps": [0.25, 0.50, 0.75], "single_dexes": ["xyz"]}
+CONSENSUS_DEFAULTS = {"enabled": True, "min_traders": 3, "cut_steps": [0.25, 0.50, 0.75], "single_dexes": ["xyz"], "min_usd": 100, "dust_usd": 10}
 
 
 def ago_text(ms: float | None, now_ms: int) -> str:
@@ -644,6 +644,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
     2) Ortak yön bildirimi giden bir varlıkta, o trader'lardan biri kapatır ya da küçültürse bildirim gider. Küçültme,
        pozisyonun ulaştığı en büyük boyuta göre ölçülür; cut_steps basamaklarının (%25, %50, %75) her birinde bir kez.
     3) Kripto dışı (single_dexes: hisse, endeks, emtia, döviz): kaç kişi olduğuna bakılmadan her açma, küçültme, kapatma.
+    Kırıntılar sayılmaz: yeni pozisyon min_usd'ye ulaşınca "açıldı", dust_usd'nin altına inince "kapandı" sayılır.
     opened: bu çalışmada açılanlar, {(adres, varlık)}.
     state["signals"]: pos = {"adres|varlık": [yön, açılış ms, en büyük boyut, giriş, bildirilen basamak, son boyut]}, groups = {"varlık|yön": [adresler]}"""
     al = {**CONSENSUS_DEFAULTS, **(cfg.get("consensus") or {})}
@@ -651,6 +652,8 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         return []
     first = "signals" not in state
     st = state.setdefault("signals", {"pos": {}, "groups": {}})
+    overview = st.get("v") != 2                 # özet mesajının ayrıntılı hali bir kez gönderilir
+    st["v"] = 2
     if first:                                   # önceki sürümün açılış zamanlarını devral
         for k, v in ((state.pop("consensus", None) or {}).get("since") or {}).items():
             st["pos"][k] = [v[0], v[1], None, None, 0, None]
@@ -660,11 +663,23 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
     name = lambda c: e(c.split(":", 1)[-1])
     yon = lambda sd: side(1 if sd == "L" else -1)
 
-    cur, pos, groups, drops = {}, {}, {}, {}
+    cur, pos, groups, drops, small = {}, {}, {}, {}, set()
+    was_small, opened = set(st.get("small") or []), set(opened)
     for a in act:
         for coin, p in ((state["snapshots"].get(a) or {}).get("positions") or {}).items():
-            if p.get("szi"):
-                cur[f"{a}|{coin}"] = ("L" if p["szi"] > 0 else "S", abs(p["szi"]), p)
+            if not p.get("szi"):
+                continue
+            k, sd = f"{a}|{coin}", "L" if p["szi"] > 0 else "S"
+            tracked = st["pos"].get(k)
+            if p["value"] < (al["dust_usd"] if tracked and tracked[0] == sd else al["min_usd"]):
+                small.add(k)
+                if overview:                        # sürüm geçişi: önceden sayılan kırıntılar sessizce düşer
+                    st["pos"].pop(k, None)
+                continue
+            if k in was_small:                      # kırıntıyken büyüdü: şimdi açılmış say
+                opened.add((a, coin))
+            cur[k] = (sd, abs(p["szi"]), p)
+    st["small"] = sorted(small)
     # kapanan, yön değiştiren ve küçülenler
     for k, (sd, t, peak, entry, step, size) in st["pos"].items():
         a, coin = k.split("|", 1)
@@ -689,11 +704,17 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         groups.setdefault((coin, sd), []).append((a, p, pos[k][1]))
     st["pos"] = pos
 
-    def row(a, p, t, new):
+    def terms(a, p):
+        """Giriş fiyatı, kaldıraç, bakiyenin (hesap değerinin) teminat olarak bağlanan payı, büyüklük."""
         eq = (state["snapshots"].get(a) or {}).get("equity") or 0
-        share = f" (hesaba oranı %{p['value'] / eq * 100:.0f})" if eq > 0 and p["value"] / eq >= 0.005 else ""
-        return (f"{'🆕' if new else '•'} {link(a, label_of(state, a))}: {usd(p['value'])}{share} · "
-                f"giriş {px(p.get('entry'))} · {ago_text(t, now_ms)}")
+        lev = p.get("lev") or 1
+        mg = p.get("margin") or p["value"] / lev
+        r = mg / eq * 100 if eq > 0 else None
+        part = f" · bakiyenin %{r:.0f} kadarı" if r is not None and r >= 1 else " · bakiyenin %1'inden azı" if r is not None else ""
+        return f"giriş {px(p.get('entry'))} · {lev:g}x{part} · {usd(p['value'])}"
+
+    def row(a, p, t, new):
+        return f"{'🆕' if new else '•'} {link(a, label_of(state, a))} · {ago_text(t, now_ms)}\n   {terms(a, p)}"
 
     msgs = []
     # A) kapatma / küçültme
@@ -708,8 +729,10 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
                  + ("küçültme" if all(x[1] == "cut" for x in items) else "kapanış") + "</b>"]
         for a, what, ref, now, entry in items:
             res = ""
+            if entry:
+                res = f" · giriş {px(entry)}"
             if mid and entry:
-                res = f" · girişe göre kâr-zarar {pct((mid / entry - 1) * (1 if sd == 'L' else -1))}"
+                res += f" · girişe göre kâr-zarar {pct((mid / entry - 1) * (1 if sd == 'L' else -1))}"
             if what == "cut":
                 sizes = f" ({usd(ref * mid)} → {usd(now * mid)})" if mid else ""
                 lines.append(f"• {link(a, label_of(state, a))} pozisyonunu zirvesine göre %{(1 - now / ref) * 100:.0f} küçülttü{sizes}{res}")
@@ -745,17 +768,23 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         lines.append((f"Şu anki fiyat {px(mids.get(coin))} · " if mids.get(coin) else "")
                      + (f"ters yönde {other} trader var" if other else "ters yönde kimse yok"))
         msgs.append("\n".join(lines))
-    # C) ilk çalışma: zaten en az min_traders kişinin olduğu durumlar takibe alınır, tek mesajla bildirilir
-    if first:
-        have = sorted(((len(g), coin, sd, g) for (coin, sd), g in groups.items()
-                       if len(g) >= al["min_traders"] and f"{coin}|{sd}" not in st["groups"]), key=lambda x: (-x[0], x[1]))
-        if have:
-            lines = [f"📋 <b>Takip başladı: şu an en az {al['min_traders']} trader'ın aynı yönde olduğu {len(have)} durum</b>"]
-            for n, coin, sd, g in have:
-                st["groups"][f"{coin}|{sd}"] = [a for a, _, _ in g]
-                lines.append(f"• {name(coin)} {yon(sd)}: {n} ({e(', '.join(a[:6] for a, _, _ in g))})")
-            lines.append("Bunlarda yeni açılış, küçültme ve kapanışlar bundan sonra tek tek bildirilir.")
-            msgs.append("\n".join(lines))
+    # C) ilk çalışma: zaten en az min_traders kişinin olduğu durumlar takibe alınır ve ayrıntılı özet gönderilir
+    if first or overview:
+        have = sorted(((len(g), coin, sd, g) for (coin, sd), g in groups.items() if len(g) >= al["min_traders"]),
+                      key=lambda x: (-x[0], x[1]))
+        parts = [f"📋 <b>Şu an en az {al['min_traders']} trader'ın aynı yönde olduğu {len(have)} durum</b>"] if have else []
+        for n, coin, sd, g in have:
+            gk = f"{coin}|{sd}"
+            if first:
+                st["groups"].setdefault(gk, [a for a, _, _ in g])
+            now_px = f" · şu an {px(mids.get(coin))}" if mids.get(coin) else ""
+            block = "\n".join([f"<b>{name(coin)} {yon(sd)}: {n} trader</b>{now_px}"]
+                              + [f"• {e(a[:6])} · {terms(a, p)}" for a, p, _ in sorted(g, key=lambda x: -x[1]["value"])])
+            if len(parts[-1]) + len(block) > 3600:      # Telegram sınırı 4096 karakter
+                parts.append(block)
+            else:
+                parts[-1] += "\n\n" + block
+        msgs += parts
     return msgs
 
 
