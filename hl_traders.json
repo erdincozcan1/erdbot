@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 10500,
+  "paper_capital_usd": 14100,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 35,
+    "slots": 47,
     "bench_max": 36,
     "discovery": {
       "enabled": false
@@ -196,6 +196,66 @@
     {
       "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
       "label": "0x8505 (çok yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0xaf6f7a06f7bfb3bdf7bcd2c751564f4990d1efc7",
+      "label": "0xaf6f",
+      "pin": true
+    },
+    {
+      "address": "0xdb11df3c623e5da9377e92801f6207285dfb3edb",
+      "label": "0xdb11",
+      "pin": true
+    },
+    {
+      "address": "0x5661a070eb13c7c55ac3210b2447d4bea426cbf5",
+      "label": "0x5661 (yalnızca BTC)",
+      "pin": true
+    },
+    {
+      "address": "0x000461a73d3985eef4923655782aa5d0de75c111",
+      "label": "0x0004",
+      "pin": true
+    },
+    {
+      "address": "0x5bdd2a75e66153634ab14f938ebcfa3695f30460",
+      "label": "0x5bdd",
+      "pin": true
+    },
+    {
+      "address": "0xbb29e0d7124f61a4af2f133407b2135854592a80",
+      "label": "0xbb29",
+      "pin": true
+    },
+    {
+      "address": "0x2fcb6898d5a0623de19c3691904927685014c4d8",
+      "label": "0x2fcb (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315",
+      "label": "0x169b",
+      "pin": true
+    },
+    {
+      "address": "0xbc3135e64552c95d11b6cdf930d12608aa8b3cbe",
+      "label": "0xbc31",
+      "pin": true
+    },
+    {
+      "address": "0x71038a3e5fd46ba4ca5edc81339a4d1e9e493104",
+      "label": "0x7103",
+      "pin": true
+    },
+    {
+      "address": "0xf36f6c7e3021377a7df6843504e15bfd19384b9f",
+      "label": "0xf36f",
+      "pin": true
+    },
+    {
+      "address": "0x29754d7a9f9f344327158e2d01508efa415bd558",
+      "label": "0x2975",
       "pin": true
     }
   ]
