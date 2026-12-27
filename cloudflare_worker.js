@@ -454,12 +454,13 @@ function signalData(state, cfg, mids) {
       list.push({ a, c, coin: c.split(":").pop(), xyz: c.includes(":"), side: p.szi > 0 ? "L" : "S", value, entry: p.entry, mark,
                   ret: p.entry ? (mark / p.entry - 1) * Math.sign(p.szi) : 0, pnl: p.szi * (mark - p.entry), lev: p.lev || 1,
                   mg: s.equity > 0 ? (p.margin || p.value / (p.lev || 1)) / s.equity : null, sh: s.equity > 0 ? value / s.equity : null,
-                  t: mem && mem[1] ? mem[1] : null });
+                  t: mem && mem[1] ? mem[1] : null,
+                  nw: !!(sg.since && mem && mem[1] >= sg.since), tr: k in (sg.told || {}) });
     }
   }
   const card = sg.card || null;
   const live = (x) => { const [c, sd] = x.k.split("|"), m = mids[c]; return m ? (m / x.p - 1) * (sd === "L" ? 1 : -1) : x.l; };
-  return { list, rules: al, card: card ? { open: card.open.map(x => ({ ...x, l: live(x) })), hist: card.hist.slice(-200) } : null,
+  return { list, rules: al, since: sg.since || null, card: card ? { open: card.open.map(x => ({ ...x, l: live(x) })), hist: card.hist.slice(-200) } : null,
            weekly: state.weekly ? { sent: state.weekly.sent || null } : null };
 }
 
@@ -712,6 +713,7 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .ev time { font-size: 13px; color: var(--muted); } .ev p { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
 .kind { font-size: 13px; padding: 2px 7px; border-radius: 5px; margin-right: 8px; background: var(--sunk); color: var(--muted); } .kind.out { background: var(--down-soft); color: var(--down); } .kind.in { background: var(--up-soft); color: var(--up); }
 
+.newtag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--gold-soft); color: var(--ink); white-space: nowrap; }
 .empty { padding: 26px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; max-width: 70ch; }
 .empty b { color: var(--ink); display: block; font: 600 17px/1.3 var(--f-head); margin-bottom: 4px; }
 .login { max-width: 400px; margin: 12vh auto; display: grid; gap: 14px; }
@@ -857,7 +859,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     return '<table class="tb"><thead><tr><th>' + first + '</th><th>Giriş fiyatı</th><th>Kaldıraç</th><th>Bağladığı bakiye</th><th>Büyüklük</th><th>Girişten beri</th><th>Ne zaman açtı</th></tr></thead><tbody>' + l.map(function (p) {
       return '<tr><td>' + (who ? out(p.a, id(p.a)) + (sides ? ' <span class="side ' + p.side + '">' + yon(p.side) + '</span>' : "") : '<b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span>') + '</td>' +
         '<td data-l="Giriş">' + px(p.entry) + '</td><td data-l="Kaldıraç"' + (p.lev >= R.high_lev ? ' class="lev-hi"' : "") + '>' + num(p.lev, 0) + 'x</td><td data-l="Bakiye payı">' + share(p.mg) + '</td><td data-l="Büyüklük">' + usd(p.value) + '</td>' +
-        '<td data-l="Girişten beri">' + col(p.ret, pct(p.ret)) + '</td><td data-l="Açılış">' + (p.t ? ago(p.t) : "daha önce") + '</td></tr>'; }).join("") + '</tbody></table>';
+        '<td data-l="Girişten beri">' + col(p.ret, pct(p.ret)) + '</td><td data-l="Açılış">' + (p.nw ? '<span class="newtag">yeni</span> ' : "") + (p.t ? ago(p.t) : "daha önce") + '</td></tr>'; }).join("") + '</tbody></table>';
   }
   function sigs() {
     var G = groups(), R = data.signals.rules, net = G.filter(function (g) { return g.type === "net"; }), split = G.filter(function (g) { return g.type === "split"; }),
@@ -868,19 +870,23 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       (strong.length ? "" : 'Bunlar zaten açık pozisyonlar; biri yeni pozisyon açınca Telegram\'a sinyal gelir.') + '</p></div>';
     var seg = '<div class="seg" role="group" aria-label="Göster">' + [["all", "Tümü"], ["crypto", "Kripto"], ["xyz", "Kripto dışı"]].map(function (f) {
       return '<button data-f="' + f[0] + '" aria-pressed="' + (f[0] === filt) + '">' + f[1] + '</button>'; }).join("") + '</div>';
+    var since = data.signals.since, rec = data.signals.list.filter(function (p) { return (since ? p.nw : p.t) && (filt === "all" || (filt === "xyz") === p.xyz); }).sort(function (a, b) { return b.t - a.t; });
+    var cnt = {}; data.signals.list.forEach(function (p) { var k = p.c + p.side; cnt[k] = (cnt[k] || 0) + 1; });
+    h += '<section><header><div><h2>Yeni pozisyonlar' + (rec.length ? ' (' + rec.length + ')' : "") + '</h2>' + (since ? '<p class="note">' + new Date(since).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ' sonrasında açılanlar. Telegram yalnızca bunları takip eder.</p>' : "") + '</div></header>' +
+      (rec.length ? '<div class="feed">' + rec.slice(0, 5).map(function (p) {
+        return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı' + (p.tr ? ' <span class="newtag">Telegram takip ediyor</span>' : "") + '<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '. Bu yönde ' + cnt[p.c + p.side] + ' trader var.</p></div></div>'; }).join("") + '</div>' +
+        (rec.length > 5 ? '<p class="note">En yeni 5 tanesi gösteriliyor.</p>' : "") : '<div class="empty"><b>Henüz yeni pozisyon açan yok</b>Biri açınca burada görünür.</div>') + '</section>';
     h += '<section><header><div><h2>Aynı taraftalar</h2><p class="note">En az ' + R.min_traders + ' kişi aynı yönde ve ters yöndekilerin en az ' + R.strong_ratio + ' katı. Ayrıntı için satıra dokun.</p></div>' + seg + '</header>' +
       (net.length ? board(net) : '<div class="empty"><b>Burada henüz bir şey yok</b>En az ' + R.min_traders + ' trader aynı yönde buluşunca parite burada görünür.</div>') + '</section>';
     if (split.length) h += '<section><header><div><h2>Bölünmüşler, uzak dur</h2><p class="note">' + R.min_traders + ' veya daha fazla kişi aynı yönde, ama ters yönde de çok kişi var.</p></div></header>' + board(split) + '</section>';
     if (near.length) h += '<section><header><div><h2>Bir kişi daha açarsa sinyal olur</h2></div></header><div class="near">' + near.map(function (g) {
       return '<div><b>' + esc(g.coin) + '</b><span class="side ' + g.side + '">' + yon(g.side) + '</span><span>' + g[g.side].map(function (p) { return id(p.a); }).join(", ") + '</span></div>'; }).join("") + '</div></section>';
     if (few.length) h += '<section><header><div><h2>Kripto dışında diğer pozisyonlar</h2><p class="note">Hisse, endeks, emtia ve döviz. Bunlarda tek kişi açsa bile Telegram\'a haber gelir.</p></div></header>' + board(few) + '</section>';
-    var rec = data.signals.list.filter(function (p) { return p.t && (filt === "all" || (filt === "xyz") === p.xyz); }).sort(function (a, b) { return b.t - a.t; }).slice(0, 12);
-    if (rec.length) h += '<section><header><h2>Son açılan pozisyonlar</h2></header><div class="feed">' + rec.map(function (p) {
-      return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '</p></div></div>'; }).join("") + '</div></section>';
     h += '<details class="help"' + det("help") + '><summary>Bu ekran nasıl okunur?</summary><ul>' +
       '<li><b>Rakamlar</b> o yönde kaç trader olduğunu gösterir. Solda short, sağda long açanlar vardır.</li>' +
       '<li><span class="chip l big">Dolu kutu</span> pozisyonu bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'i olan trader\'dır, yani ciddi girmiştir. <span class="chip l thin">Kesik çizgili</span> olanın pozisyonu küçüktür.</li>' +
       '<li><b>⭐ Güçlü sinyal</b>, ' + R.strong_ratio + ' kat şartı sağlanırken biri bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'iyle yeni pozisyon açtığında oluşur. O yönde ' + R.min_traders + ' kişiden az kalınca biter.</li>' +
+      '<li><b>Telegram</b> yalnızca yeni pozisyonları bildirir: en az ' + R.min_traders + ' kişi aynı yöndeyken biri yeni pozisyon açınca, kripto dışında tek kişi açsa da. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonlar kişi sayımına girer, hareketleri bildirilmez.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
   }
