@@ -40,6 +40,7 @@ import requests
 
 import hl_rotation as rot_mod
 import hl_scanner as scan_mod
+import hl_weekly as weekly_mod
 
 HERE = Path(__file__).resolve().parent
 CONFIG_PATH = HERE / "hl_traders.json"
@@ -1652,7 +1653,7 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
         tg.send(change_message(notes))
 
     # Aday veritabanı: kalan sürede taramaya devam et
-    if rot["enabled"] and db is not None:
+    if rot["enabled"] and db is not None and scan_mod.merged(rot)["enabled"]:
         api = type("Api", (), {})()
         api.leaderboard = lambda: fetch_leaderboard()
         api.portfolio = lambda a: fetch_portfolio(a)
@@ -1663,6 +1664,20 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
         state["candidates"] = scan_mod.summary(db, state["roles"], sc)
         for n in scan_notes:
             tg.send(n)
+
+    # Haftalık yeni trader taraması: yalnızca pazartesi listesi gönderir, kadroya ekleme yapmaz
+    if db is not None:
+        def paged(a, t):
+            _throttle(80)                     # dolu sayfa yaklaşık 120 ağırlık; post() bunun 40'ını sayıyor
+            return fetch_fills_since(a, t)
+        wapi = type("Api", (), {})()
+        wapi.leaderboard, wapi.portfolio, wapi.fills, wapi.fills_since = fetch_leaderboard, fetch_portfolio, fetch_fills, paged
+        wapi.account, wapi.mids = (lambda a: fetch_account(a, dexes)), (lambda: mids)
+        try:
+            for m in weekly_mod.step(state, db, cfg, wapi, now_ms, now_ist(), deadline or (time.time() + 170), (e, link, usd, pct)):
+                tg.send(m)
+        except Exception as ex:               # tarama hatası takibi durdurmasın
+            print(f"[uyarı] haftalık tarama: {ex}", file=sys.stderr)
 
     # Saatlik değer kaydı
     eq = total_equity(state, mids, cfg)
@@ -1719,7 +1734,7 @@ def main() -> int:
     tg = Telegram(token, chat)
     state = load_json(STATE_PATH, None) or init_state(cfg)
     migrate(state, cfg)
-    db = scan_mod.load(DB_PATH) if scan_mod.merged(cfg["_rot"])["enabled"] else None
+    db = scan_mod.load(DB_PATH) if scan_mod.merged(cfg["_rot"])["enabled"] or weekly_mod.merged(cfg)["enabled"] else None
     before = json.dumps(state, sort_keys=True)
     try:
         run(cfg, state, tg, db, started + scan_mod.merged(cfg["_rot"])["run_seconds"])
