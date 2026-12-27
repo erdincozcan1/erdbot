@@ -728,9 +728,9 @@ def card_text(state: dict, cfg: dict, now_ms: int) -> str | None:
 
 def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) -> list[str]:
     """Telegram'a giden işlem bildirimleri. Yalnızca aktif listedekilerin kendi hesaplarındaki pozisyonlara bakılır.
-    1) Ortak yön: bir trader pozisyon açtığında (ya da yön değiştirdiğinde) aynı varlıkta aynı yönde en az min_traders
-       kişi varsa bildirim gider; 4., 5. ... kişi açtıkça yinelenir. Açılışların aynı anda olması gerekmez.
-    2) Kripto dışı (single_dexes: hisse, endeks, emtia, döviz): kaç kişi olduğuna bakılmadan her açılış bildirilir.
+    1) Her açılış: bir trader pozisyon açtığında (ya da yön değiştirdiğinde) kaç kişi olduğuna bakılmadan bildirim gider.
+    2) Yüksek ihtimalli poz: açılış anında aynı varlıkta aynı yönde en az min_traders kişi varsa bildirim bu başlıkla gider;
+       4., 5. ... kişi açtıkça yinelenir. Açılışların aynı anda olması gerekmez. Aynı açılış için ayrıca tekil bildirim gitmez.
     3) Takip: yalnızca bildirimi gitmiş YENİ pozisyonlar (told) büyütülür, küçültülür ya da kapatılırsa bildirim gider. Bu kural
        başlamadan (since) önce açılmış pozisyonlar ve listeye sonradan eklenen trader'ların o anki pozisyonları "eski"dir:
        ortak yön sayımına girerler ama kendi hareketleri bildirilmez. Küçültme en büyük boyuta göre cut_steps basamaklarında
@@ -880,10 +880,10 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         if not st["groups"][gk]:
             del st["groups"][gk]
     # B) açılışlar
-    for (coin, sd), g in sorted(groups.items()):
+    for (coin, sd), g in sorted(groups.items(), key=lambda x: (len(x[1]) < al["min_traders"], x[0])):   # önce yüksek ihtimalliler
         new = [a for a, _, _ in g if (a, coin) in opened]
         n = len(g)
-        if not new or (n < al["min_traders"] and not single(coin)):
+        if not new:
             continue
         joint = n >= al["min_traders"]
         other = len(groups.get((coin, "S" if sd == "L" else "L"), []))
@@ -895,10 +895,10 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
             st["groups"][gk] = [a for a, _, _ in g]
             live[gk] = 1
             card_open(st, gk, strong, mids.get(coin), [a for a, _, _ in g], now_ms)
-            lines = [f"⭐ <b>GÜÇLÜ SİNYAL: {n} trader {name(coin)} {yon(sd)}</b>" if strong else
-                     f"🎯 <b>Ortak yön: {n} trader {name(coin)} {yon(sd)}</b>"]
+            lines = [f"⭐ <b>YÜKSEK İHTİMALLİ POZ (güçlü sinyal): {n} trader {name(coin)} {yon(sd)}</b>" if strong else
+                     f"🎯 <b>YÜKSEK İHTİMALLİ POZ: {n} trader {name(coin)} {yon(sd)}</b>"]
         else:
-            lines = [f"🏛 <b>Kripto dışı: {name(coin)} {yon(sd)}</b>"]
+            lines = [f"🏛 <b>Kripto dışı: {name(coin)} {yon(sd)}</b>" if single(coin) else f"🆕 <b>Yeni pozisyon: {name(coin)} {yon(sd)}</b>"]
         for a, _, _ in g:
             if joint or a in new:
                 follow(a, coin)
