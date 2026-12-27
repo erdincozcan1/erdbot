@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 14700,
+  "paper_capital_usd": 15000,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 49,
+    "slots": 50,
     "bench_max": 36,
     "discovery": {
       "enabled": false
@@ -266,6 +266,11 @@
     {
       "address": "0xe69a487b1b9b74122dc8e6afc5fc046aca799125",
       "label": "0xe69a",
+      "pin": true
+    },
+    {
+      "address": "0x6cd4af7ff851f524042feb123ec40d7ce8a27b4a",
+      "label": "0x6cd4",
       "pin": true
     }
   ]
