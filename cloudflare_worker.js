@@ -986,7 +986,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     var h = '<div class="lead"><h1>' + (run ? "Yeni trader'lar aranıyor" : top.length ? top.length + ' yeni aday bulundu' : "Şu an yeni aday yok") + '</h1><p>Bot her pazar arar, pazartesi 09:00\'dan sonra listeyi Telegram\'a gönderir. Kimseyi kendiliğinden eklemez; beğendiğinin adresini kopyalayıp Claude\'a yazman yeterli.</p></div>';
     if (run) h += '<section><p class="note" style="margin-bottom:8px">' + (c.phase === "scan" ? "Hesapların kâr geçmişi taranıyor" : "Uygun görünenlerin işlemleri inceleniyor") + ': ' + (done || 0).toLocaleString("tr-TR") + ' / ' + (tot || 0).toLocaleString("tr-TR") + '</p><div class="prog"><i style="width:' + (tot ? Math.min(100, done / tot * 100) : 0) + '%"></i></div></section>';
     if (top.length) h += '<section><header><div><h2>Adaylar</h2>' + (c.last_finished_ms ? '<p class="note">Tarama ' + when(new Date(c.last_finished_ms).toISOString()) + ' tarihinde bitti.</p>' : "") + '</div></header><div class="sheet">' + top.map(function (x) {
-      return '<div class="cand"><div class="h">' + out(x.a, id(x.a)) + '<button class="btn" data-copy="' + esc(x.a) + '">Adresi kopyala</button></div><p class="note">' + esc(String(x.desc || "").replace(/ · /g, ", ")) + '</p></div>'; }).join("") + '</div></section>';
+      var d = String(x.desc || "").split(" · ⚠️ ");
+      return '<div class="cand"><div class="h">' + out(x.a, id(x.a)) + '<button class="btn" data-copy="' + esc(x.a) + '">Adresi kopyala</button></div><p class="note">' + esc(d[0].replace(/ · /g, ", ")) + '</p>' + (d[1] ? '<div class="msg warn" style="margin-top:8px">⚠️ ' + esc(d[1].charAt(0).toLocaleUpperCase("tr-TR") + d[1].slice(1)) + '</div>' : "") + '</div>'; }).join("") + '</div></section>';
     return h;
   }
 
