@@ -10,7 +10,8 @@ GitHub Actions'ta 5 dakikada bir çalışır. Hiç işlem açmaz, hiçbir cüzda
   3 kişi olunca "yüksek ihtimalli poz" der (signal_alerts).
 - Sinyal karnesi: her sinyalin sonucunu kaydeder, pazartesi 09:00'dan sonra özetler (card_*).
 - Haftalık yeni trader taraması (hl_weekly.py): pazar arar, pazartesi listeler.
-- Telegram komutları: /durum, /adaylar (Cloudflare Worker kuruluysa cevabı o verir).
+- Trader sıralaması: 3 gün, 1 hafta, 1 ay (refresh_board; sitede ve /siralama komutunda gösterilir).
+- Telegram komutları: /durum, /adaylar (Cloudflare Worker kuruluysa cevabı o verir; /siralama yalnızca Worker'da).
 
 Simülasyondur; gerçek sonuçlar farklı olabilir. Yatırım tavsiyesi değildir.
 
@@ -753,6 +754,59 @@ def refresh_metrics(state: dict, rot: dict, now_ms: int) -> None:
             break
 
 
+BOARD_DAYS = (3, 7, 30)       # sıralama dönemleri (gün)
+BOARD_MIN = 1_000             # bundan küçük bakiyede yüzde anlamsız
+
+
+def board_return(portfolio, start: float, now_ms: int) -> float | None:
+    """Trader'ın start'tan bu yana kendi getirisi (açık pozisyonlar dahil). Her aralığın kârı o aralıktaki bakiyeye bölünüp
+    zincirlenir; böylece para yatırma ve çekme getiriyi bozmaz. start'ı kapsayan en sık kayıt kullanılır."""
+    for pk, ak, slack in (("perpDay", "day", 0), ("perpWeek", "week", 6), ("perpMonth", "month", 24), ("perpAllTime", "allTime", 1e9)):
+        pnl = [(int(t), float(v)) for t, v in rot_mod._period(portfolio, pk).get("pnlHistory") or []]
+        av = [(int(t), float(v)) for t, v in rot_mod._period(portfolio, ak).get("accountValueHistory") or []]
+        if len(pnl) > 1 and av and pnl[0][0] <= start + slack * rot_mod.HOUR_MS:
+            break
+    else:
+        return None
+
+    def at(xs, t):
+        if t <= xs[0][0]:
+            return xs[0][1]
+        for (t0, v0), (t1, v1) in zip(xs, xs[1:]):
+            if t <= t1:
+                return v0 + (v1 - v0) * (t - t0) / (t1 - t0) if t1 > t0 else v1
+        return xs[-1][1]
+
+    idx, seen = 1.0, False
+    prev_t, prev_p = start, at(pnl, start)
+    for t, v in [x for x in pnl if x[0] > start]:
+        base = max(at(av, prev_t), at(av, t) - (v - prev_p))      # aralıkta para yatırıldıysa yatırılmış haliyle
+        if base >= BOARD_MIN:
+            idx *= 1 + max(-0.99, (v - prev_p) / base)
+            seen = True
+        prev_t, prev_p = t, v
+    return round(idx - 1, 5) if seen else None
+
+
+def refresh_board(state: dict, rot: dict, now_ms: int) -> None:
+    """Sıralama verisi: her çalışmada birkaç trader; herkes yaklaşık saatte bir güncellenir. state["board"][adres] =
+    {"t": ölçüm anı, "r": [3 gün, 1 hafta, 1 ay]}. Dönem, trader'ın listeye girdiği andan önce başlamaz."""
+    board = state.setdefault("board", {})
+    for a in [a for a in board if a not in state["roles"]]:
+        del board[a]
+    due = sorted((board.get(a, {}).get("t", 0), a) for a in actives(state))
+    for t, a in due[:15 if due and not due[0][0] else 5]:
+        if now_ms - t < 50 * 60_000 or budget_left(rot) < 200:
+            break
+        try:
+            pf = fetch_portfolio(a)
+            since = dt.datetime.fromisoformat(state["roles"][a]["since"]).timestamp() * 1000
+            board[a] = {"t": now_ms, "r": [board_return(pf, max(since, now_ms - d * 86_400_000), now_ms) for d in BOARD_DAYS]}
+        except Exception as ex:
+            print(f"[uyarı] {a[:8]} sıralama verisi alınamadı: {ex}", file=sys.stderr)
+            break
+
+
 def change_message(notes: list[str]) -> str:
     return "🔁 <b>Liste değişikliği</b>\n\n" + "\n\n".join(notes)
 
@@ -847,6 +901,7 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
                 tg.send(txt + "\n\n" + DISCLAIMER)
     except Exception as ex:
         print(f"[uyarı] sinyal karnesi: {ex}", file=sys.stderr)
+    refresh_board(state, rot, now_ms)         # trader sıralaması (site ve /siralama)
     refresh_metrics(state, rot, now_ms)       # sitedeki trader ölçümleri
     if notes:
         tg.send(change_message(notes))

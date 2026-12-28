@@ -1,7 +1,7 @@
 /**
  * Hyperliquid takip botu — anlık komut yanıtlayıcı (Cloudflare Worker)
  *
- * Telegram'da /durum veya /adaylar yazınca birkaç saniye içinde cevap verir.
+ * Telegram'da /durum, /siralama veya /adaylar yazınca birkaç saniye içinde cevap verir.
  * GitHub deposundaki hl_state.json ve hl_traders.json dosyalarını okur,
  * trader'ların pozisyonlarını Hyperliquid'in o anki fiyatlarıyla değerler ve siteyi (panel) sunar.
  * Hiç işlem açmaz; sadece okur ve mesaj gönderir.
@@ -129,16 +129,17 @@ export default {
       if (!text.startsWith("/")) return new Response("ok");
 
       try {
-        if (text === "/durum" || text === "/adaylar") {
+        if (text === "/durum" || text === "/adaylar" || text === "/siralama" || text === "/sıralama") {
           const { cfg, state } = await loadRepo(env);
           if (!state) {
             await send(env, "Henüz kayıt yok. GitHub'daki bot ilk kez çalıştıktan sonra tekrar dene.");
           } else {
             if (text === "/adaylar") await send(env, candidatesText(state));
+            else if (text !== "/durum") await send(env, boardText(state, cfg) + "\n\n" + DISCLAIMER);
             else await send(env, statusText(state, cfg, await fetchMids(cfg.dexes || [""])) + "\n\n" + DISCLAIMER);
           }
         } else {
-          await send(env, "Komutlar: /durum · /adaylar\nCevaplar birkaç saniye içinde gelir. " +
+          await send(env, "Komutlar: /durum · /siralama · /adaylar\nCevaplar birkaç saniye içinde gelir. " +
                           "Trader hareketleri GitHub botu tarafından birkaç dakikada bir işlenir.");
         }
       } catch (err) {
@@ -237,6 +238,20 @@ function statusText(state, cfg, mids) {
   return lines.join("\n");
 }
 
+// Sıralama: her dönemde en çok kazanan ve kaybeden 5 trader (veriyi hl_watcher.py refresh_board yazar)
+const BOARD = [["Son 3 gün", 3], ["Son 1 hafta", 7], ["Son 1 ay", 30]];
+function boardText(state, cfg) {
+  const L = roster(state, cfg).map(([a, r]) => ({ a, r: ((state.board || {})[a] || {}).r || [], days: r.since ? (Date.now() - Date.parse(r.since)) / 864e5 : null }));
+  const out = ["🏆 <b>Trader sıralaması</b>"];
+  BOARD.forEach(([ad, gun], i) => {
+    const X = L.filter(x => x.r[i] != null), up = X.filter(x => x.r[i] >= 0.0005).sort((a, b) => b.r[i] - a.r[i]).slice(0, 5), dn = X.filter(x => x.r[i] <= -0.0005).sort((a, b) => a.r[i] - b.r[i]).slice(0, 5);
+    const row = (x, n) => `${n + 1}. <a href="https://hyperdash.com/address/${x.a}">${x.a.slice(0, 6)}</a> ${pct(x.r[i])}` + (x.days != null && x.days < gun ? ` <i>(${x.days < 1 ? Math.max(1, Math.round(x.days * 24)) + " saattir" : Math.floor(x.days) + " gündür"} listede)</i>` : "");
+    out.push("", `<b>${ad}</b>`, "📈 En çok kazananlar", ...(up.length ? up.map(row) : ["yok"]), "📉 En çok kaybedenler", ...(dn.length ? dn.map(row) : ["yok"]));
+  });
+  out.push("", "<i>Trader'ın kendi hesabındaki getiri; para yatırma ve çekme ayıklanmış. Listeye yeni girenler, girdikleri andan beri ölçülür.</i>");
+  return out.join("\n");
+}
+
 function candidatesText(state, limit = 15) {
   const c = state.candidates || {};
   if (!c.total && !c.last_finished_ms) return "📚 Aday veritabanı henüz oluşturuluyor. İlk tam tarama yaklaşık 1 gün sürer.";
@@ -304,7 +319,8 @@ function panelData(state, cfg, mids) {
     signals: signalData(state, cfg, mids),
     meta: { last_run: state.last_run || null, now: new Date().toISOString() },
     traders: roster(state, cfg).map(([a, r]) => ({ a, label: r.label || a.slice(0, 8), metrics: met((state.metrics || {})[a]),
-                                                   trader_equity: ((state.snapshots || {})[a] || {}).equity ?? null })),
+                                                   trader_equity: ((state.snapshots || {})[a] || {}).equity ?? null,
+                                                   since: r.since || null, board: (state.board || {})[a] || null })),
     changes: (((state.rotation || {}).changes) || []).slice(-80).reverse().map(c => ({ t: c[0], kind: c[1], a: c[2], label: c[3] || null })),
     candidates: state.candidates || null,
   };
@@ -464,6 +480,15 @@ details.help ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 7px;
 .facts div { display: flex; flex-direction: column; } .facts dt { font-size: 13px; color: var(--muted); } .facts dd { margin: 0; font-weight: 500; }
 select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; max-width: 100%; }
 
+/* Sıralama */
+.boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .boards { grid-template-columns: minmax(0, 1fr); } }
+.boards .sheet { padding: 16px; display: grid; gap: 10px; align-content: start; } .boards h3 { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; counter-reset: r; } .rank li { counter-increment: r; }
+.rank .r-t { display: flex; align-items: baseline; gap: 8px; font-size: 15px; } .rank .r-t::before { content: counter(r); width: 1ch; color: var(--muted); font-size: 13px; }
+.rank .r-t span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .rank .r-t b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rank .r-t a { color: var(--ink); } .rank i { display: block; height: 4px; border-radius: 2px; margin-top: 4px; background: currentColor; opacity: 0.55; }
+
 /* Karne */
 .duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .duel > div { padding: 18px; display: grid; gap: 12px; align-content: start; } .duel > div + div { border-left: 1px solid var(--line); }
@@ -561,7 +586,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     }).catch(function () { if (!data) fail('<b>Bağlantı kurulamadı</b>İnterneti kontrol edip sayfayı yenile.'); });
   }
 
-  var TABS = [["sig", "Sinyaller"], ["tr", "Trader'lar"], ["card", "Karne"], ["new", "Adaylar"]];
+  var TABS = [["sig", "Sinyaller"], ["tr", "Trader'lar"], ["rank", "Sıralama"], ["card", "Karne"], ["new", "Adaylar"]];
   function render() {
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = "sig";
     var lr = data.meta.last_run, mins = lr ? (Date.now() - Date.parse(lr)) / 60000 : 1e9, st = mins < 15 ? "" : mins < 90 ? " stale" : " dead";
@@ -570,7 +595,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<nav class="tabs"><div class="wrap" role="tablist">' + TABS.map(function (t) {
         return '<button role="tab" data-t="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</button>'; }).join("") + '</div></nav>' +
       '<main class="wrap">' + (mins >= 15 && lr ? '<div class="msg warn"><b>Bot ' + ago(lr) + ' çalıştı.</b> Pozisyonlar o andan kalma; yalnızca fiyatlar güncel.</div>' : "") +
-      ({ sig: sigs, tr: traders, card: card, "new": cands })[tab]() +
+      ({ sig: sigs, tr: traders, rank: ranks, card: card, "new": cands })[tab]() +
       '</main><footer class="wrap">Simülasyondur, yatırım tavsiyesi değildir. Pozisyonlar botun 5 dakikada bir okuduğu kayıtlardan, fiyatlar Hyperliquid\'den anlık gelir.</footer>';
     var y = window.scrollY;
     el("app").innerHTML = h;
@@ -723,6 +748,26 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     var outk = { risk: 1, perf: 1, quality: 1, swap: 1, remove: 1 };
     return '<div class="feed">' + data.changes.slice(0, 10).map(function (c) {
       return '<div class="ev"><time>' + when(c.t) + '</time><div><span class="kind ' + (outk[c.kind] ? 'out">Çıkarıldı' : 'in">Eklendi') + '</span>' + out(c.a, esc(c.label || id(c.a))) + '</div></div>'; }).join("") + '</div>';
+  }
+
+  // ---------------------------------------------------------------- Sıralama
+  function ranks() {
+    var B = [["Son 3 gün", 3], ["Son 1 hafta", 7], ["Son 1 ay", 30]], now = Date.now();
+    var L = data.traders.map(function (t) { return { a: t.a, r: (t.board || {}).r || [], at: (t.board || {}).t, d: t.since ? (now - Date.parse(t.since)) / 864e5 : null }; }), M = L.filter(function (x) { return x.at; });
+    if (!M.length) return '<div class="lead"><h1>Sıralama hazırlanıyor</h1><p>Bot trader\'ların getirilerini topluyor. İlk sonuçlar birkaç dakika içinde burada görünür.</p></div>';
+    function pick(i, s) { return M.filter(function (x) { return x.r[i] != null && s * x.r[i] >= 0.0005; }).sort(function (x, y) { return s * (y.r[i] - x.r[i]); }).slice(0, 5); }
+    function rows(l, i, s, max) {
+      if (!l.length) return '<p class="note">' + (s > 0 ? "Bu dönemde kazanan yok." : "Bu dönemde kaybeden yok.") + '</p>';
+      return '<ol class="rank ' + (s > 0 ? "up" : "down") + '">' + l.map(function (x) {
+        return '<li><div class="r-t">' + out(x.a, id(x.a)) + (x.d != null && x.d < B[i][1] ? '<span>' + (x.d < 1 ? Math.max(1, Math.round(x.d * 24)) + " saattir" : Math.floor(x.d) + " gündür") + ' listede</span>' : "") + '<b>' + pct(x.r[i]) + '</b></div><i style="width:' + Math.max(1.5, Math.abs(x.r[i]) / max * 100).toFixed(1) + '%"></i></li>'; }).join("") + '</ol>';
+    }
+    var young = L.filter(function (x) { return x.d != null && x.d < 7; }).length, wait = L.length - M.length, old = Math.min.apply(null, M.map(function (x) { return x.at; }));
+    return '<div class="lead"><h1>Trader sıralaması</h1><p>Listendeki trader\'ların kendi hesaplarındaki getiri; açık pozisyonlar dahil, para yatırma ve çekme ayıklanmış. Listeye dönem başladıktan sonra girenler, girdikleri andan beri ölçülür.</p></div>' +
+      (young > L.length / 2 ? '<div class="msg">' + L.length + ' trader\'ın ' + young + ' tanesi listeye son bir haftada girdi. Bu yüzden üç sıralama şimdilik birbirine benzer, günler geçtikçe ayrışır.</div>' : "") +
+      '<section><div class="boards">' + B.map(function (b, i) {
+        var u = pick(i, 1), d = pick(i, -1), max = Math.max.apply(null, u.concat(d).map(function (x) { return Math.abs(x.r[i]); }).concat([0.0001]));
+        return '<div class="sheet"><h2>' + b[0] + '</h2><h3>En çok kazananlar</h3>' + rows(u, i, 1, max) + '<h3>En çok kaybedenler</h3>' + rows(d, i, -1, max) + '</div>'; }).join("") + '</div>' +
+      '<p class="note" style="margin-top:10px">Her trader yaklaşık saatte bir ölçülür; en eski ölçüm ' + ago(old) + '.' + (wait ? ' ' + wait + ' trader henüz ölçülmedi.' : "") + '</p></section>';
   }
 
   // ---------------------------------------------------------------- Karne
