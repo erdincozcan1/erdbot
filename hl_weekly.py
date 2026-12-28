@@ -36,6 +36,10 @@ DEFAULTS = {
     "max_month_turnover": 60, "max_volume_ratio": 1500,
     "seen_days": 90,                # listelenen trader bu süre boyunca yeniden listelenmez
     "list_max": 15,
+    # "zararını bekletiyor" uyarısı (kasaya oranla): bir ara hold_max kadar zarar, ya da hold_loss zararda en az hold_hours saat,
+    # ya da şu an hold_loss kadar açık zarar
+    "hold_max": 0.20, "hold_loss": 0.10, "hold_hours": 24, "hold_coins": 12,
+    "max_missing": 0.05,            # işlem listesinin bundan büyük kısmı eksikse kopya sonucu yazılmaz
     "cost": 0.00145,                # komisyon + fiyat kayması (işlem hacmine oran)
 }
 
@@ -99,15 +103,15 @@ def style_ok(hs: dict, snap: dict, now_ms: int, c: dict) -> bool:
     return bool(snap.get("positions")) or (lf is not None and lf >= now_ms - c["max_inactive_days"] * DAY)
 
 
-def copy_test(fills: list, portfolio, start: int, end: int, marks: dict, cost: float) -> tuple[float, int]:
-    """start'tan sonra açılan pozisyonlar hesap değerine oranlı kopyalansaydı: (getiri, açılış sayısı)."""
+def equity_at(portfolio):
+    """Hesap değerini zamana göre veren fonksiyon (kayıtlar arasında doğrusal); kayıt yoksa None."""
     pts = {}
     for k in ("allTime", "month"):
         for t, v in R._period(portfolio, k).get("accountValueHistory") or []:
             pts[int(t)] = float(v)
     T = sorted(pts)
     if not T:
-        return 0.0, 0
+        return None
 
     def eq(t):
         if t <= T[0]:
@@ -118,6 +122,14 @@ def copy_test(fills: list, portfolio, start: int, end: int, marks: dict, cost: f
         a, b = T[i - 1], T[i]
         return pts[a] + (pts[b] - pts[a]) * (t - a) / (b - a)
 
+    return eq
+
+
+def copy_test(fills: list, portfolio, start: int, end: int, marks: dict, cost: float) -> tuple[float, int]:
+    """start'tan sonra açılan pozisyonlar hesap değerine oranlı kopyalansaydı: (getiri, açılış sayısı)."""
+    eq = equity_at(portfolio)
+    if eq is None:
+        return 0.0, 0
     ev = {}
     for x in sorted(fills, key=lambda x: x["time"]):
         c = str(x.get("coin") or "")
@@ -159,15 +171,118 @@ def copy_test(fills: list, portfolio, start: int, end: int, marks: dict, cost: f
     return cash + sum(q * (marks.get(c) or last[c]) for c, q in pos.items()) - turn * cost, opens
 
 
-def warnings(m: dict) -> str:
-    out = []
+def missing_share(fills: list) -> float:
+    """İşlem listesindeki kopukluk (hacme oran). Kademeli (TWAP) emirler Hyperliquid'de ayrı tutulur ve bu listede yoktur;
+    kopukluk büyükse kopya denemesi güvenilir değildir."""
+    last, gap, tot = {}, 0.0, 0.0
+    for x in sorted(fills, key=lambda x: x["time"]):
+        c = str(x.get("coin") or "")
+        if not c or c.startswith("@") or "/" in c:
+            continue
+        sp, sz, p = float(x["startPosition"]), float(x["sz"]) * (1 if x["side"] == "B" else -1), float(x["px"])
+        if c in last and abs(sp - last[c]) > 1e-6 * max(1.0, abs(sp), abs(last[c])):
+            gap += abs(sp - last[c]) * p
+        tot += abs(sz) * p
+        last[c] = sp + sz
+    return gap / tot if tot else 0.0
+
+
+def hold_loss(fills: list, portfolio, candles, start: int, end: int, c: dict) -> dict | None:
+    """Son 90 günde açılan pozisyonlarda, kapatılmadan taşınan en büyük geçici zarar (kasaya oranla) ve hold_loss'tan derin
+    zararda geçen süre. candles(coin, start, end) -> [(açılış_ms, en yüksek, en düşük, kapanış)], 4 saatlik. Kapanmış sonuçta
+    görünmeyen "zararı bekletme" alışkanlığını yakalar. Döner: {"m": en kötü oran, "h": saat, "c": varlık, "s": yön} ya da None."""
+    eq = equity_at(portfolio)
+    if eq is None:
+        return None
+    ev = {}
+    for x in sorted(fills, key=lambda x: x["time"]):
+        coin = str(x.get("coin") or "")
+        if not coin or coin.startswith("@") or "/" in coin or x["time"] < start:
+            continue
+        sz, sp, p = float(x["sz"]) * (1 if x["side"] == "B" else -1), float(x["startPosition"]), float(x["px"])
+        q = ev.setdefault(coin, {}).setdefault(x["time"] // BUCKET, [sp, 0.0, 0.0, 0.0, 0.0, 0.0])
+        q[1] = sp + sz
+        i = 2 if sz > 0 else 4
+        q[i] += abs(sz) * p
+        q[i + 1] += abs(sz)
+    # pozisyon dönemleri: [(an, pozisyon, ortalama giriş)], yalnızca başlangıcı görülenler
+    eps = []
+    for coin, bs in ev.items():
+        cur = None
+        for b in sorted(bs):
+            prev, now, bn, bq, sn, sq = bs[b]
+            tol = 1e-9 * max(1.0, abs(prev), abs(now))
+            z0, z1, t = abs(prev) <= tol, abs(now) <= tol, (b + 1) * BUCKET
+            if cur and (z1 or (now > 0) != cur["long"]):
+                cur["end"], cur = t, None
+            if z1:
+                continue
+            px = (bn / bq if bq else sn / sq) if now > 0 else (sn / sq if sq else bn / bq)
+            if cur is None:
+                if z0 or (prev > 0) != (now > 0):
+                    cur = {"coin": coin, "long": now > 0, "path": [(t, now, px)], "end": end, "peak": abs(now) * px / max(1.0, eq(t))}
+                    eps.append(cur)
+                continue
+            _, old, avg = cur["path"][-1]
+            if abs(now) > abs(old):
+                avg = (abs(old) * avg + (abs(now) - abs(old)) * px) / abs(now)
+            cur["path"].append((t, now, avg))
+            cur["peak"] = max(cur["peak"], abs(now) * px / max(1.0, eq(t)))
+    # kasanın %20'sinden küçük pozisyon, hold_loss kadar zarara ancak %50'den büyük ters hareketle ulaşır: bakılmaz
+    big = {}
+    for x in eps:
+        if x["peak"] >= 0.2:
+            big[x["coin"]] = max(big.get(x["coin"], 0), x["peak"])
+    use = set(sorted(big, key=big.get, reverse=True)[: c["hold_coins"]])
+    worst = {"m": 0.0, "h": 0, "c": None, "s": None}
+    step_ms = 4 * 3_600_000
+    for coin in use:
+        cd = candles(coin, start, end)
+        for x in eps:
+            if x["coin"] != coin or x["peak"] < 0.2:
+                continue
+            t0, low, hours = x["path"][0][0], 0.0, 0
+            base0, sg = eq(t0), 1 if x["long"] else -1
+            for ot, hi, lo, cl in cd:
+                ct = min(ot + step_ms, end)
+                if ct <= t0:
+                    continue
+                if ct > x["end"]:
+                    break
+                _, pos, avg = [q for q in x["path"] if q[0] <= ct][-1]
+                still = not any(ot < q[0] <= ct for q in x["path"])     # mum içinde işlem yoksa mumun uç fiyatı da sayılır
+                e = max(eq(ct), base0, 1.0)
+                at_close = (cl - avg) * pos / e
+                low = min(low, at_close, ((lo if sg > 0 else hi) - avg) * pos / e if still else 0.0)
+                hours += 4 * (at_close <= -c["hold_loss"])
+            if (hours >= c["hold_hours"], -low) > (worst["h"] >= c["hold_hours"], -worst["m"]):
+                worst = {"m": round(low, 4), "h": hours, "c": coin, "s": "L" if x["long"] else "S"}
+    return worst
+
+
+def hold_text(m: dict, c: dict) -> str:
+    """Zararını bekletme uyarısı; sorun yoksa boş metin."""
+    h, op, out = m.get("hold"), m.get("open") or 0, []
+    if h and (h["m"] <= -c["hold_max"] or h["h"] >= c["hold_hours"]):
+        out.append(f"{h['c'].split(':')[-1]} {"long'da" if h['s'] == 'L' else "short'ta"} bir ara kasasının %{-h['m'] * 100:.0f} kadarı zararda"
+                   + (f", %{c['hold_loss'] * 100:.0f}'dan derin zararda {h['h']} saat" if h["h"] >= c["hold_hours"] else ""))
+    if op <= -c["hold_loss"]:
+        out.append(f"şu an açık zararı kasasının %{-op * 100:.0f} kadarı")
+    held = (h and h["h"] >= c["hold_hours"]) or op <= -c["hold_loss"]
+    return ("zararını bekletiyor (" if held else "büyük zarara girmiş (") + "; ".join(out) + ")" if out else ""
+
+
+def warnings(m: dict, c: dict) -> str:
+    out = [hold_text(m, c)] if hold_text(m, c) else []
+    if "hold" in m and m["hold"] is None:
+        out.append("zararını bekletip bekletmediği ölçülemedi")
     if m["lev"] > 10:
         out.append(f"kaldıraç çok yüksek ({m['lev']:.0f}x)")
     elif m["lev"] > 5:
         out.append(f"kaldıraç yüksek ({m['lev']:.1f}x)")
     if m["mx"] > 3:
         out.append(f"tek pozisyonu hesabının {m['mx']:.1f} katı")
-    if m["copy"] < 0:
+    if m["copy"] is not None and m["copy"] < 0:
         out.append("kopyası zararda")
     if m["hist"] < 365:
         out.append(f"yalnızca {m['hist'] / 30.4:.0f} aylık geçmiş")
@@ -177,7 +292,7 @@ def warnings(m: dict) -> str:
 
 
 def step(state: dict, db: dict, cfg: dict, api, now_ms: int, now: dt.datetime, deadline: float, fmt, clock=None) -> list[str]:
-    """Bir çalışmalık iş. api: leaderboard(), portfolio(a), fills(a), account(a), fills_since(a, ms), mids().
+    """Bir çalışmalık iş. api: leaderboard(), portfolio(a), fills(a), account(a), fills_since(a, ms), mids(), candles(coin, ms, ms).
     fmt: (e, link, usd, pct) biçimleyicileri. Gönderilecek mesajları döndürür; kadroya dokunmaz."""
     clock = clock or time.time
     c = merged(cfg)
@@ -200,10 +315,23 @@ def step(state: dict, db: dict, cfg: dict, api, now_ms: int, now: dt.datetime, d
     if not cyc or ws.get("sent") == cyc["for"]:
         return []
 
+    old = [x for x in cyc["found"] if "gap" not in x]        # önceki sürümün bulduklarını yeniden dene
+    if old and cyc["phase"] in ("deep", "done"):
+        cyc["found"] = [x for x in cyc["found"] if "gap" in x]
+        cyc["deep"] += [[x["a"], {"history_days": x["hist"], "ret_90": x["r90"], "sharpe": x["s"], "worst_month": x["wm"]}] for x in old]
+        cyc["phase"], cyc["deep_total"] = "deep", cyc.get("deep_total", 0) + len(old)
+
     def retry(name):                    # geçici hata: hesap bir kez kuyruğun sonuna konur
         x = cyc[name][0]
         if len(x) == 2:
             cyc[name].append([*x, 1])
+
+    cache = {}
+
+    def candles(coin, t0, t1):
+        if coin not in cache:
+            cache[coin] = api.candles(coin, t0, t1)
+        return cache[coin]
 
     fails = 0
     while cyc["phase"] == "scan" and clock() < deadline:
@@ -247,12 +375,23 @@ def step(state: dict, db: dict, cfg: dict, api, now_ms: int, now: dt.datetime, d
                     if len(page) < 2000:
                         break
                     t = max(x["time"] for x in page) + 1
-                ret, opens = copy_test(fills, api.portfolio(a), start, now_ms, api.mids(), c["cost"])
-                if opens >= c["min_opens_90d"]:
+                pf = api.portfolio(a)
+                ret, opens = copy_test(fills, pf, start, now_ms, api.mids(), c["cost"])
+                gap = missing_share(fills)
+                if opens >= c["min_opens_90d"] or gap > c["max_missing"]:
+                    hold = None
+                    if gap <= c["max_missing"]:              # eksik işlem listesiyle ortalama giriş hesaplanamaz
+                        try:
+                            hold = hold_loss(fills, pf, candles, start, now_ms, c)
+                        except Exception as ex:              # fiyat gelmezse aday yine listelenir, uyarı "ölçülemedi" olur
+                            print(f"[uyarı] haftalık tarama, zarar bekletme: {ex}", file=sys.stderr)
+                    upnl = sum((p["value"] - abs(p["szi"]) * p["entry"]) * (1 if p["szi"] > 0 else -1)
+                               for p in snap["positions"].values() if p.get("entry"))
                     cross, iso, _ = R.liquidation_risk(snap, 0.10)
                     cyc["found"].append({"a": a, "eq": round(snap["equity"]), "r90": m["ret_90"], "s": m["sharpe"],
-                                         "wm": m["worst_month"], "hist": m["history_days"], "copy": round(ret, 4), "opens": opens,
+                                         "wm": m["worst_month"], "hist": m["history_days"], "copy": round(ret, 4) if gap <= c["max_missing"] else None, "gap": round(gap, 3), "opens": opens,
                                          "lev": round(R.account_leverage(snap), 2), "mx": round(R.max_position_ratio(snap), 2),
+                                         "hold": hold, "open": round(upnl / snap["equity"], 4),
                                          "near": bool(cross) or iso > 0.10})
             fails = 0
         except Exception as ex:
@@ -264,16 +403,17 @@ def step(state: dict, db: dict, cfg: dict, api, now_ms: int, now: dt.datetime, d
                 print(f"[uyarı] haftalık tarama durdu (art arda hata): {ex}", file=sys.stderr)
                 return []
         cyc["deep"].pop(0)
-    top = sorted(cyc["found"], key=lambda x: (x["copy"] <= 0, -x["s"]))
+    top = sorted(cyc["found"], key=lambda x: ((x["copy"] or 0) <= 0, -x["s"]))
     e, link, usd, pct = fmt
-    desc = lambda x: (f"Hesap {usd(x['eq'])} · 3 ay {pct(x['r90'])} · kopyalasaydık {pct(x['copy'])} · Sharpe {x['s']:.2f} · "
+    copied = lambda x: ("kopya sonucu ölçülemedi (kademeli emir kullanıyor)" if x["copy"] is None else f"kopyalasaydık {pct(x['copy'])}")
+    desc = lambda x: (f"Hesap {usd(x['eq'])} · 3 ay {pct(x['r90'])} · {copied(x)} · Sharpe {x['s']:.2f} · "
                       f"en kötü ay {pct(x['wm'])} · kaldıraç {x['lev']:.1f}x")
     # site ve /adaylar komutu bu özeti okur
     state["candidates"] = {"phase": cyc["phase"], "scanned": cyc["total"] - len(cyc["queue"]), "total": cyc["total"],
                            "deep_done": cyc.get("deep_total", 0) - len(cyc["deep"]) if cyc["phase"] != "scan" else 0,
                            "deep_total": cyc.get("deep_total", 0), "started_ms": cyc["started_ms"],
                            "finished_ms": cyc.get("finished_ms"), "last_finished_ms": cyc.get("finished_ms"),
-                           "n_ranked": len(top), "top": [{"a": x["a"], "score": round(x["s"], 2), "desc": desc(x), "role": None}
+                           "n_ranked": len(top), "top": [{"a": x["a"], "score": round(x["s"], 2), "desc": desc(x) + (f" · ⚠️ {hold_text(x, c)}" if hold_text(x, c) else ""), "role": None}
                                                          for x in top[:30]]}
     if cyc["phase"] != "done" or (now.date().isoformat(), now.hour) < (cyc["for"], 9):
         return []
@@ -287,7 +427,7 @@ def step(state: dict, db: dict, cfg: dict, api, now_ms: int, now: dt.datetime, d
         lines.append(f"Listende olmayan <b>{len(top)} yeni aday</b>" + (f" (ilk {c['list_max']}):" if len(top) > c["list_max"] else ":"))
         for i, x in enumerate(top[: c["list_max"]], 1):
             ws["seen"][x["a"]] = now_ms
-            w = warnings(x)
+            w = warnings(x, c)
             lines.append(f"\n{i}. <b>{link(x['a'], x['a'][:6])}</b>\n{e(desc(x))}" + (f"\n⚠️ {e(w)}" if w else ""))
         lines.append("\nHiçbiri listene eklenmedi. Eklemek istediklerini seç; bot kendiliğinden ekleme yapmaz.")
     # Telegram sınırı (4096 karakter) için bölerek gönder
