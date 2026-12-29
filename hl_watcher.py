@@ -41,6 +41,7 @@ import hl_weekly as weekly_mod
 HERE = Path(__file__).resolve().parent
 CONFIG_PATH = HERE / "hl_traders.json"
 STATE_PATH = HERE / "hl_state.json"
+SKILL_BASE_PATH = HERE / "hl_skill_base.json"     # eski işlem sayıları (bkz. refresh_skill)
 DB_PATH = HERE / "hl_db.json"          # aday veritabanı (GitHub Actions önbelleğinde tutulur)
 API = "https://api.hyperliquid.xyz/info"
 IST = dt.timezone(dt.timedelta(hours=3))
@@ -535,8 +536,10 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         part = f" · bakiyenin %{r:.0f} kadarı" if r is not None and r >= 1 else " · bakiyenin %1'inden azı" if r is not None else ""
         return f"giriş {px(p.get('entry'))} · {lev:g}x{part} · {usd(p['value'])}"
 
-    def row(a, p, t, new):
-        return f"{'🆕' if new else '•'} {link(a, label_of(state, a))} · {ago_text(t, now_ms)}\n   {terms(a, p)}"
+    def row(a, p, t, new, coin):
+        sk = skill_of(state, a, coin)
+        return (f"{'🆕' if new else '•'} {link(a, label_of(state, a))} · {ago_text(t, now_ms)}\n   {terms(a, p)}"
+                + (f"\n   {skill_line(coin, sk)}" if sk else ""))
 
     mid_of = lambda v: (sorted(v)[(len(v) - 1) // 2] + sorted(v)[len(v) // 2]) / 2
 
@@ -661,7 +664,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         for a, _, _ in g:
             if joint or a in new:
                 follow(a, coin)
-        rows = [row(a, p, t, a in new) for a, p, t in sorted(g, key=lambda x: (x[0] not in new, -(x[2] or 0)))]
+        rows = [row(a, p, t, a in new, coin) for a, p, t in sorted(g, key=lambda x: (x[0] not in new, -(x[2] or 0)))]
         if not joint:
             lines += rows
         lines.append((f"Şu anki fiyat {px(mids.get(coin))} · " if mids.get(coin) else "")
@@ -807,6 +810,126 @@ def refresh_board(state: dict, rot: dict, now_ms: int) -> None:
             break
 
 
+# --- Paritesinde başarılı trader: bir paritede SKILL_MIN'den fazla işlem kapatıp SKILL_RATE'ten fazlasını kazananlar.
+#     Bir işlem, pozisyonun sıfırdan açılıp tamamen kapanmasıdır (ya da yön değiştirmesi); masraf düşüldükten sonra kârdaysa
+#     kazançtır. Hyperdash'teki "Performans > Varlık Performansı" tablosuyla aynı sayım; kaynak Hyperliquid'in resmi işlem
+#     kayıtlarıdır (Hyperdash bazı işlemleri atlayabiliyor, bu yüzden sayılar biraz farklı olabilir).
+SKILL_MIN, SKILL_RATE = 10, 0.80
+SKILL_SHOW = 5                # sitede en az bu kadar işlemi olan pariteler görünür
+SKILL_EVERY = 6 * 3_600_000   # her trader yaklaşık 6 saatte bir güncellenir
+
+
+def skill_add(rec: dict, fills: list, base: dict, base_t: int) -> None:
+    """Yeni işlem kayıtlarını rec'e ekler. rec: {"f": son kayıt ms, "o": {parite: [kâr, masraf]} süren işlemler,
+    "c": {parite: [işlem, kazanç, net kâr]}}. base'deki sayılar base_t'ye kadar olan işlemleri zaten içerir."""
+    open_, done = rec["o"], rec["c"]
+    for x in sorted(fills, key=lambda x: x["time"]):
+        rec["f"] = max(rec["f"], int(x["time"]))
+        c = str(x.get("coin") or "")
+        if not c or c[0] in "@#" or "/" in c:            # spot
+            continue
+        prev, sz = float(x["startPosition"]), float(x["sz"]) * (1 if x["side"] == "B" else -1)
+        now = prev + sz
+        tol = 1e-9 * max(1.0, abs(prev), abs(sz))
+        z0, z1 = abs(prev) <= tol, abs(now) <= tol
+        flip = not z0 and not z1 and (prev > 0) != (now > 0)
+
+        def close():
+            pnl, fee = open_.pop(c)
+            if c in base and x["time"] <= base_t:
+                return
+            r = done.setdefault(c, [0, 0, 0])
+            r[0] += 1
+            r[1] += pnl - fee > 0
+            r[2] = round(r[2] + pnl - fee)
+
+        if z0:
+            if c in open_:                               # kapanışı kayıtlarda olmayan işlem (kademeli emir)
+                close()
+            open_[c] = [0.0, 0.0]
+        if c in open_:
+            open_[c][0] += float(x.get("closedPnl") or 0)
+            open_[c][1] += float(x.get("fee") or 0)
+            if z1 or flip:
+                close()
+        if flip:
+            open_[c] = [0.0, 0.0]
+
+
+def skill_ok(r: list) -> bool:
+    return r[0] > SKILL_MIN and r[1] / r[0] > SKILL_RATE
+
+
+def skill_of(state: dict, a: str, coin: str) -> list | None:
+    """Trader bu paritede başarılı sayılıyorsa [işlem, kazanç, net kâr]"""
+    r = (((state.get("skill") or {}).get(a) or {}).get("c") or {}).get(coin)
+    return r if r and skill_ok(r) else None
+
+
+def skill_line(coin: str, r: list) -> str:
+    return (f"🏅 {e(coin.split(':')[-1])} paritesinde başarılı trader: {r[0]} işlemde {r[1]} kazanç (%{round(r[1] / r[0] * 100)})"
+            + (" ⚠️ ama toplamda zararda" if r[2] < 0 else ""))
+
+
+def refresh_skill(state: dict, db: dict, rot: dict, now_ms: int, base: dict, fetch) -> list[str]:
+    """İşlem performansını günceller, yeni "başarılı trader"lar için mesaj döner. İlk okumada Hyperliquid'in verdiği bütün
+    geçmiş (en çok son 10.000 kayıt), sonra yalnızca yeni kayıtlar okunur. Geçmişi bundan uzun trader'ların eski sayıları
+    base dosyasındadır: {"t": ms, "d": {adres: {parite: [işlem, kazanç, net kâr]}}}. fetch(adres, başlangıç ms) -> kayıtlar.
+    Ayrıntı db'de (önbellek; silinirse baştan okunur), sitenin göreceği özet state["skill"] içindedir."""
+    recs, pub, act = db.setdefault("skill", {}), state.setdefault("skill", {}), actives(state)
+    for d in (recs, pub):
+        for a in [a for a in d if a not in state["roles"]]:
+            del d[a]
+    for a in sorted(act, key=lambda a: (recs.get(a) or {}).get("t", 0)):
+        rec = recs.get(a)
+        if rec and now_ms - rec["t"] < SKILL_EVERY:
+            break
+        if budget_left(rot) < (150 if rec and rec.get("ok") else 620):
+            break
+        b = base.get("d", {}).get(a) or {}
+        if not rec:
+            rec = recs[a] = {"t": 0, "f": 0, "o": {}, "c": {c: list(v) for c, v in b.items()}}
+        try:
+            for _ in range(12):                          # boş sayfa gelene kadar; Hyperliquid toplam 10.000 kayıt verir
+                xs = fetch(a, rec["f"] + 1)
+                if not xs:
+                    rec["ok"] = 1
+                    break
+                end = max(x["time"] for x in xs)         # sayfanın sonundaki an bölünmüş olabilir: sonraki sayfaya bırak
+                skill_add(rec, [x for x in xs if x["time"] < end] if len(xs) >= 100 and min(x["time"] for x in xs) < end else xs,
+                          b, base.get("t", 0))
+            rec["t"] = now_ms if rec.get("ok") else now_ms - SKILL_EVERY     # bitmediyse sonraki çalışmada sürer
+        except Exception as ex:
+            print(f"[uyarı] {a[:8]} işlem performansı alınamadı: {ex}", file=sys.stderr)
+            rec["t"] = now_ms - SKILL_EVERY + 3_600_000   # bir saat sonra yeniden denenir
+            break
+        if rec.get("ok"):
+            pub[a] = {"t": now_ms, "c": {c: r for c, r in sorted(rec["c"].items(), key=lambda kv: -kv[1][0]) if r[0] >= SKILL_SHOW}}
+    # bildirim: herkes bir kez ölçülünce toplu liste, sonra yalnızca yeni başarılılar
+    told = state.get("skill_told")
+    if told is None and any(a not in recs for a in act):
+        return []
+    first, told = told is None, {a: v for a, v in (told or {}).items() if a in state["roles"]}
+    new = []
+    for a in act:
+        for c, r in ((pub.get(a) or {}).get("c") or {}).items():
+            if skill_ok(r) and c not in told.get(a, []):
+                told.setdefault(a, []).append(c)
+                new.append((a, c, r))
+    state["skill_told"] = told
+    if not new:
+        return []
+    row = lambda a, c, r: (f"• {link(a, label_of(state, a))} · <b>{e(c.split(':')[-1])}</b> · {r[0]} işlemde {r[1]} kazanç (%{round(r[1] / r[0] * 100)}) · "
+                           f"net {usd(r[2], True)}" + (" ⚠️ toplamda zararda" if r[2] < 0 else ""))
+    head = "🏅 <b>Paritesinde başarılı trader'lar</b>" if first else "🏅 <b>Yeni başarılı trader</b>"
+    out = [f"{head}\nBir paritede {SKILL_MIN}'dan fazla işlem yapıp %{SKILL_RATE * 100:.0f}'den fazlasını kazananlar:\n"]
+    for x in sorted(new, key=lambda x: (x[0], -x[2][0])):
+        if len(out[-1]) > 3500:                          # Telegram sınırı 4096 karakter
+            out.append(head + " (devamı)\n")
+        out[-1] += "\n" + row(*x)
+    return out
+
+
 def change_message(notes: list[str]) -> str:
     return "🔁 <b>Liste değişikliği</b>\n\n" + "\n\n".join(notes)
 
@@ -915,6 +1038,11 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
             _throttle(10)                     # 90 günlük 4 saatlik mum yaklaşık 30 ağırlık; post() bunun 20'sini sayıyor
             return [(int(k["t"]), float(k["h"]), float(k["l"]), float(k["c"])) for k in
                     post({"type": "candleSnapshot", "req": {"coin": coin, "interval": "4h", "startTime": int(t0), "endTime": int(t1)}})]
+        try:
+            for m in refresh_skill(state, db, rot, now_ms, load_json(SKILL_BASE_PATH, {}), paged):
+                tg.send(m + "\n\n" + DISCLAIMER)
+        except Exception as ex:               # ölçüm hatası takibi durdurmasın
+            print(f"[uyarı] işlem performansı: {ex}", file=sys.stderr)
         wapi = type("Api", (), {})()
         wapi.candles = candles
         wapi.leaderboard, wapi.portfolio, wapi.fills, wapi.fills_since = fetch_leaderboard, fetch_portfolio, fetch_fills, paged
