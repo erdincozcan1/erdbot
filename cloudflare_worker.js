@@ -629,8 +629,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     }).filter(function (g) { return filt === "all" || (filt === "xyz") === g.xyz; })
       .sort(function (a, b) { return (b.star ? 1 : 0) - (a.star ? 1 : 0) || (b.n - b.o) - (a.n - a.o) || b.n - a.n || a.coin.localeCompare(b.coin); });
   }
-  // Paritesinde başarılı: 10'dan fazla işlem, %80'den fazla kazanç (hl_watcher.py skill_ok ile aynı kural)
-  function good(r) { return r && r[0] > 10 && r[1] / r[0] > 0.8; }
+  // Paritesinde başarılı: 7'den fazla işlem, %80'den fazla kazanç, net kârda (hl_watcher.py skill_ok ile aynı kural)
+  function good(r) { return r && r[0] > 7 && r[1] / r[0] > 0.8 && r[2] > 0; }
   function skillOf(a, c) { var r = ((SK[a] || {}).c || {})[c]; return good(r) ? r : null; }
   function rate(r) { return "%" + Math.round(r[1] / r[0] * 100); }
   function short(c) { return esc(c.split(":").pop()); }
@@ -716,7 +716,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<li><b>⭐ Güçlü sinyal</b>, ' + R.strong_ratio + ' kat şartı sağlanırken biri bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'iyle yeni pozisyon açtığında oluşur. O yönde ' + R.min_traders + ' kişiden az kalınca biter.</li>' +
       '<li><b>Telegram</b> listedeki bir trader yeni pozisyon açınca haber verir, tek kişi bile olsa. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonların hareketleri bildirilmez.</li>' +
       '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer.</li>' +
-      '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 10\'dan fazla işlem yapıp %80\'den fazlasını kazandığını gösterir.</li>' +
+      '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
       '<li><b>Boyut hesabı</b>, o yöndeki trader\'ların pozisyonu bakiyelerinin yüzde kaçı, buna bakar ve tipik olanı ' + money(R.size_balance) + ' bakiyeye uygular. Pozisyon en fazla bakiyenin %' + Math.round(R.size_cap * 100) + '\'i, kaldıraç en fazla ' + R.size_lev + 'x olur. Riski sınırlamak içindir, kazancı artırdığı kanıtlanmadı.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
@@ -760,13 +760,13 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     var X = [], n = L.filter(function (x) { return x.t.skill; }).length;
     L.forEach(function (x) { x.g.forEach(function (c) { X.push({ a: x.t.a, c: c, r: x.c[c], on: x.ps.filter(function (p) { return p.c === c; })[0] }); }); });
     X.sort(function (a, b) { return (b.on ? 1 : 0) - (a.on ? 1 : 0) || b.r[1] / b.r[0] - a.r[1] / a.r[0] || b.r[0] - a.r[0]; });
-    var h = '<section><header><div><h2>🏅 Paritesinde başarılı trader\'lar' + (X.length ? ' (' + X.length + ')' : "") + '</h2><p class="note">Bir paritede 10\'dan fazla işlem yapıp %80\'den fazlasını kazananlar. Yaklaşık 6 saatte bir güncellenir.</p></div></header>';
+    var h = '<section><header><div><h2>🏅 Paritesinde başarılı trader\'lar' + (X.length ? ' (' + X.length + ')' : "") + '</h2><p class="note">Bir paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazanan ve o paritede net kârda olanlar. Yaklaşık 6 saatte bir güncellenir.</p></div></header>';
     if (n < L.length) h += '<p class="note" style="margin-bottom:10px">' + (n ? n + ' trader ölçüldü, ' + (L.length - n) + ' trader sırada.' : 'Bot işlem geçmişlerini okuyor. İlk sonuçlar birkaç dakika içinde burada görünür.') + '</p>';
     if (!X.length) return h + (n ? '<div class="empty"><b>Şu an bu şartı sağlayan yok</b>Biri sağlayınca burada görünür.</div>' : "") + '</section>';
     return h + '<div class="sheet"><table class="tb"><thead><tr><th>Trader</th><th>Parite</th><th>Başarı oranı</th><th>Kazanç / işlem</th><th>Net kâr</th><th>Şu anki pozisyonu</th></tr></thead><tbody>' + X.map(function (x) {
-      return '<tr><td>' + out(x.a, id(x.a)) + '</td><td data-l="Parite"><b>' + short(x.c) + '</b></td><td data-l="Başarı oranı">' + rate(x.r) + '</td><td data-l="Kazanç / işlem">' + x.r[1] + ' / ' + x.r[0] + '</td><td data-l="Net kâr">' + (x.r[2] < 0 ? "⚠️ " : "") + col(x.r[2], usd(x.r[2], true)) + '</td>' +
+      return '<tr><td>' + out(x.a, id(x.a)) + '</td><td data-l="Parite"><b>' + short(x.c) + '</b></td><td data-l="Başarı oranı">' + rate(x.r) + '</td><td data-l="Kazanç / işlem">' + x.r[1] + ' / ' + x.r[0] + '</td><td data-l="Net kâr">' + col(x.r[2], usd(x.r[2], true)) + '</td>' +
         '<td data-l="Pozisyonu">' + (x.on ? '<span class="side ' + x.on.side + '">' + yon(x.on.side) + '</span>' : '<span class="muted">yok</span>') + '</td></tr>'; }).join("") + '</tbody></table></div>' +
-      (X.some(function (x) { return x.r[2] < 0; }) ? '<p class="note" style="margin-top:8px">⚠️ İşlemlerinin çoğunu kazanmış ama kayıpları daha büyük olduğu için o paritede toplamda zararda.</p>' : "") + '</section>';
+      '</section>';
   }
   function perf(c) {
     var K = Object.keys(c).sort(function (a, b) { return c[b][0] - c[a][0]; });

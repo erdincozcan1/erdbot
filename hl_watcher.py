@@ -810,11 +810,12 @@ def refresh_board(state: dict, rot: dict, now_ms: int) -> None:
             break
 
 
-# --- Paritesinde başarılı trader: bir paritede SKILL_MIN'den fazla işlem kapatıp SKILL_RATE'ten fazlasını kazananlar.
+# --- Paritesinde başarılı trader: bir paritede SKILL_MIN'den fazla işlem kapatıp SKILL_RATE'ten fazlasını kazanan
+#     ve o paritede net kârda olanlar.
 #     Bir işlem, pozisyonun sıfırdan açılıp tamamen kapanmasıdır (ya da yön değiştirmesi); masraf düşüldükten sonra kârdaysa
 #     kazançtır. Hyperdash'teki "Performans > Varlık Performansı" tablosuyla aynı sayım; kaynak Hyperliquid'in resmi işlem
 #     kayıtlarıdır (Hyperdash bazı işlemleri atlayabiliyor, bu yüzden sayılar biraz farklı olabilir).
-SKILL_MIN, SKILL_RATE = 10, 0.80
+SKILL_MIN, SKILL_RATE = 7, 0.80
 SKILL_SHOW = 5                # sitede en az bu kadar işlemi olan pariteler görünür
 SKILL_WEIGHT = 400            # bir çalışmada bu kadar API ağırlığı harcanınca kalan trader'lar sonraki çalışmaya kalır
 SKILL_EVERY = 6 * 3_600_000   # her trader yaklaşık 6 saatte bir güncellenir
@@ -858,7 +859,7 @@ def skill_add(rec: dict, fills: list, base: dict, base_t: int) -> None:
 
 
 def skill_ok(r: list) -> bool:
-    return r[0] > SKILL_MIN and r[1] / r[0] > SKILL_RATE
+    return r[0] > SKILL_MIN and r[1] / r[0] > SKILL_RATE and r[2] > 0
 
 
 def skill_of(state: dict, a: str, coin: str) -> list | None:
@@ -868,8 +869,7 @@ def skill_of(state: dict, a: str, coin: str) -> list | None:
 
 
 def skill_line(coin: str, r: list) -> str:
-    return (f"🏅 {e(coin.split(':')[-1])} paritesinde başarılı trader: {r[0]} işlemde {r[1]} kazanç (%{round(r[1] / r[0] * 100)})"
-            + (" ⚠️ ama toplamda zararda" if r[2] < 0 else ""))
+    return (f"🏅 {e(coin.split(':')[-1])} paritesinde başarılı trader: {r[0]} işlemde {r[1]} kazanç (%{round(r[1] / r[0] * 100)})")
 
 
 def refresh_skill(state: dict, db: dict, now_ms: int, base: dict, fetch) -> list[str]:
@@ -922,9 +922,9 @@ def refresh_skill(state: dict, db: dict, now_ms: int, base: dict, fetch) -> list
     if not new:
         return []
     row = lambda a, c, r: (f"• {link(a, label_of(state, a))} · <b>{e(c.split(':')[-1])}</b> · {r[0]} işlemde {r[1]} kazanç (%{round(r[1] / r[0] * 100)}) · "
-                           f"net {usd(r[2], True)}" + (" ⚠️ toplamda zararda" if r[2] < 0 else ""))
+                           f"net {usd(r[2], True)}")
     head = "🏅 <b>Paritesinde başarılı trader'lar</b>" if first else "🏅 <b>Yeni başarılı trader</b>"
-    out = [f"{head}\nBir paritede {SKILL_MIN}'dan fazla işlem yapıp %{SKILL_RATE * 100:.0f}'den fazlasını kazananlar:\n"]
+    out = [f"{head}\nBir paritede {SKILL_MIN}'den fazla işlem yapıp %{SKILL_RATE * 100:.0f}'den fazlasını kazanan ve net kârda olanlar:\n"]
     for x in sorted(new, key=lambda x: (x[0], -x[2][0])):
         if len(out[-1]) > 3500:                          # Telegram sınırı 4096 karakter
             out.append(head + " (devamı)\n")
