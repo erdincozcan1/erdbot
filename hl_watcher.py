@@ -816,6 +816,7 @@ def refresh_board(state: dict, rot: dict, now_ms: int) -> None:
 #     kayıtlarıdır (Hyperdash bazı işlemleri atlayabiliyor, bu yüzden sayılar biraz farklı olabilir).
 SKILL_MIN, SKILL_RATE = 10, 0.80
 SKILL_SHOW = 5                # sitede en az bu kadar işlemi olan pariteler görünür
+SKILL_WEIGHT = 400            # bir çalışmada bu kadar API ağırlığı harcanınca kalan trader'lar sonraki çalışmaya kalır
 SKILL_EVERY = 6 * 3_600_000   # her trader yaklaşık 6 saatte bir güncellenir
 
 
@@ -871,7 +872,7 @@ def skill_line(coin: str, r: list) -> str:
             + (" ⚠️ ama toplamda zararda" if r[2] < 0 else ""))
 
 
-def refresh_skill(state: dict, db: dict, rot: dict, now_ms: int, base: dict, fetch) -> list[str]:
+def refresh_skill(state: dict, db: dict, now_ms: int, base: dict, fetch) -> list[str]:
     """İşlem performansını günceller, yeni "başarılı trader"lar için mesaj döner. İlk okumada Hyperliquid'in verdiği bütün
     geçmiş (en çok son 10.000 kayıt), sonra yalnızca yeni kayıtlar okunur. Geçmişi bundan uzun trader'ların eski sayıları
     base dosyasındadır: {"t": ms, "d": {adres: {parite: [işlem, kazanç, net kâr]}}}. fetch(adres, başlangıç ms) -> kayıtlar.
@@ -880,11 +881,12 @@ def refresh_skill(state: dict, db: dict, rot: dict, now_ms: int, base: dict, fet
     for d in (recs, pub):
         for a in [a for a in d if a not in state["roles"]]:
             del d[a]
+    start = WEIGHT["used"]                               # diğer okumaların payından ayrı sayılır; hız sınırını _throttle korur
     for a in sorted(act, key=lambda a: (recs.get(a) or {}).get("t", 0)):
         rec = recs.get(a)
         if rec and now_ms - rec["t"] < SKILL_EVERY:
             break
-        if budget_left(rot) < (150 if rec and rec.get("ok") else 620):
+        if WEIGHT["used"] - start >= SKILL_WEIGHT:
             break
         b = base.get("d", {}).get(a) or {}
         if not rec:
@@ -1039,7 +1041,7 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
             return [(int(k["t"]), float(k["h"]), float(k["l"]), float(k["c"])) for k in
                     post({"type": "candleSnapshot", "req": {"coin": coin, "interval": "4h", "startTime": int(t0), "endTime": int(t1)}})]
         try:
-            for m in refresh_skill(state, db, rot, now_ms, load_json(SKILL_BASE_PATH, {}), paged):
+            for m in refresh_skill(state, db, now_ms, load_json(SKILL_BASE_PATH, {}), paged):
                 tg.send(m + "\n\n" + DISCLAIMER)
         except Exception as ex:               # ölçüm hatası takibi durdurmasın
             print(f"[uyarı] işlem performansı: {ex}", file=sys.stderr)
