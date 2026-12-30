@@ -739,18 +739,39 @@ def budget_left(rot: dict) -> int:
     return rot["weight_budget"] - WEIGHT["used"]
 
 
+SMALL_ACCOUNT = 50_000        # son 1 ayda bakiyesi bunu hiç aşmayan hesap küçük sayılır
+
+
+def scale_small(portfolio):
+    """hl_rotation'daki ölçüm 20.000 $'ın altındaki bakiyeyi hesaba katmaz; küçük hesaplar bu yüzden ölçülemez. Bakiye ve kâr
+    aynı sayıyla (20) çarpılınca oranlar (getiri, düşüş, Sharpe) aynı kalır, sınır ise bu hesaplar için 1.000 $'a iner.
+    Büyük hesaplara dokunulmaz."""
+    av = [float(v) for _, v in rot_mod._period(portfolio, "month").get("accountValueHistory") or []]
+    if not av or max(av) >= SMALL_ACCOUNT:
+        return portfolio
+    return [[k, {**(d or {}), **{h: [[t, float(v) * 20] for t, v in (d or {}).get(h) or []]
+                                 for h in ("accountValueHistory", "pnlHistory")}}] for k, d in portfolio]
+
+
 def refresh_metrics(state: dict, rot: dict, now_ms: int) -> None:
     """Her çalışmada, API sınırına takılmadan, ölçümü en eski olan birkaç trader'ı günceller."""
-    order = sorted(state["roles"], key=lambda a: (state["metrics"].get(a) or {}).get("t", 0))
+    def age_key(a):                      # "net": son 3 ay para giriş çıkışından arındırılmış; eski ölçümler hemen yenilenir
+        m = state["metrics"].get(a) or {}
+        return m.get("t", 0) if m.get("net") else 0
+
+    order = sorted(state["roles"], key=age_key)
     for a in order:
-        if now_ms - (state["metrics"].get(a) or {}).get("t", 0) < 20 * rot_mod.HOUR_MS:
+        if now_ms - age_key(a) < 20 * rot_mod.HOUR_MS:
             break
         if budget_left(rot) < 160:
             break
         try:
             since = (state["roles"].get(a) or {}).get("since")
             since_ms = int(dt.datetime.fromisoformat(since).timestamp() * 1000) if since else None
-            state["metrics"][a] = rot_mod.analyze(fetch_portfolio(a), fetch_fills(a), now_ms, since_ms)
+            pf = fetch_portfolio(a)
+            m = rot_mod.analyze(scale_small(pf), fetch_fills(a), now_ms, since_ms)
+            m.update(ret_90=net_return(pf, now_ms, 90), net=1)
+            state["metrics"][a] = m
             state["metrics"][a]["since"] = since
         except Exception as ex:
             print(f"[uyarı] {a[:8]} ölçümü alınamadı: {ex}", file=sys.stderr)
@@ -789,6 +810,25 @@ def board_return(portfolio, start: float, now_ms: int) -> float | None:
             seen = True
         prev_t, prev_p = t, v
     return round(idx - 1, 5) if seen else None
+
+
+def net_return(portfolio, now_ms: int, days: int) -> float | None:
+    """Son 'days' günün getirisi; para yatırma ve çekme ayıklanır (board_return). Uzun dönem kayıtları seyrek olduğu için
+    son 1 ay sık kayıtlarla değiştirilir. Geçmiş yetmiyorsa None."""
+    get = lambda k, h: sorted((int(t), float(v)) for t, v in rot_mod._period(portfolio, k).get(h) or [])
+    pnl, av = get("perpAllTime", "pnlHistory"), get("allTime", "accountValueHistory")
+    start = now_ms - days * rot_mod.DAY_MS
+    if len(pnl) < 2 or not av or pnl[0][0] > start + 14 * rot_mod.DAY_MS:
+        return None
+    mp, ma = get("perpMonth", "pnlHistory"), get("month", "accountValueHistory")
+    if len(mp) > 2 and len(ma) > 2 and pnl[0][0] < mp[0][0]:
+        t0 = mp[0][0]
+        i = next((i for i, x in enumerate(pnl) if x[0] >= t0), len(pnl) - 1)
+        (ta, va), (tb, vb) = pnl[i - 1], pnl[i]
+        at0 = va + (vb - va) * (t0 - ta) / (tb - ta) if tb > ta else vb      # aylık kâr 0'dan başlar: uzun dönemin üstüne ekle
+        pnl = [x for x in pnl if x[0] < t0] + [(t, at0 + v - mp[0][1]) for t, v in mp]
+        av = [x for x in av if x[0] < ma[0][0]] + ma
+    return board_return([["perpAllTime", {"pnlHistory": pnl}], ["allTime", {"accountValueHistory": av}]], max(start, pnl[0][0]), now_ms)
 
 
 def refresh_board(state: dict, rot: dict, now_ms: int) -> None:
