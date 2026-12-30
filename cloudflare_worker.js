@@ -315,12 +315,13 @@ function roster(state, cfg) {
 function panelData(state, cfg, mids) {
   const met = (m) => m ? { ret_90: m.ret_90 ?? null, ret_365: m.ret_365, dd_30: m.dd_30 ?? null, profitable_share: m.profitable_share,
                            worst_month: m.worst_month, history_days: m.history_days, sharpe: m.sharpe ?? null } : null;
+  const crowns = new Set((cfg.traders || []).filter(t => t.crown).map(t => t.address.toLowerCase()));   // elle verilen BTC tacı
   return {
     signals: signalData(state, cfg, mids),
     meta: { last_run: state.last_run || null, now: new Date().toISOString() },
     traders: roster(state, cfg).map(([a, r]) => ({ a, label: r.label || a.slice(0, 8), metrics: met((state.metrics || {})[a]),
                                                    trader_equity: ((state.snapshots || {})[a] || {}).equity ?? null,
-                                                   since: r.since || null, board: (state.board || {})[a] || null, skill: (state.skill || {})[a] || null })),
+                                                   since: r.since || null, board: (state.board || {})[a] || null, skill: (state.skill || {})[a] || null, crown: crowns.has(a) })),
     changes: (((state.rotation || {}).changes) || []).slice(-80).reverse().map(c => ({ t: c[0], kind: c[1], a: c[2], label: c[3] || null })),
     candidates: state.candidates || null,
   };
@@ -590,10 +591,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     }).catch(function () { if (!data) fail('<b>Bağlantı kurulamadı</b>İnterneti kontrol edip sayfayı yenile.'); });
   }
 
-  var SK = {};
+  var SK = {}, CR = {};
   var TABS = [["sig", "Sinyaller"], ["tr", "Trader'lar"], ["rank", "Sıralama"], ["rank2", "Sıralama2"], ["new", "Adaylar"]];
   function render() {
-    SK = {}; data.traders.forEach(function (t) { SK[t.a] = t.skill || {}; });
+    SK = {}; CR = {}; data.traders.forEach(function (t) { SK[t.a] = t.skill || {}; CR[t.a] = t.crown; });
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = "sig";
     var lr = data.meta.last_run, mins = lr ? (Date.now() - Date.parse(lr)) / 60000 : 1e9, st = mins < 15 ? "" : mins < 90 ? " stale" : " dead";
     var h = '<div class="top"><div class="wrap"><div class="fresh' + st + '"><i></i>' + (lr ? "Bot " + ago(lr) + " çalıştı" : "Bot henüz çalışmadı") + '</div>' + brand() +
@@ -637,12 +638,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   function good(r) { return r && r[0] > 7 && r[1] / r[0] > 0.8 && r[2] > 0; }
   function skillOf(a, c) { var r = ((SK[a] || {}).c || {})[c]; return good(r) ? r : null; }
   // Adın başındaki simge (hl_watcher.py icon_of ile aynı kural): 🤴 BTC ve ANT, 👑 yalnızca BTC, ✅ yalnızca ANT
-  function iconFor(c) {
+  function iconFor(c, crown) {   // crown: liste dosyasında elle verilen BTC tacı
     var b = c.BTC, n = c["xyz:ANT"];
-    if (n && n[0] >= 5 && n[1] / n[0] >= 0.6 && n[2] > 0) return b && b[0] > 7 && b[1] / b[0] > 0.5 && b[2] > 0 ? "🤴 " : "✅ ";
-    return good(b) ? "👑 " : "";
+    if (n && n[0] >= 5 && n[1] / n[0] >= 0.6 && n[2] > 0) return crown || b && b[0] > 7 && b[1] / b[0] > 0.5 && b[2] > 0 ? "🤴 " : "✅ ";
+    return crown || good(b) ? "👑 " : "";
   }
-  function iconOf(a) { return iconFor((SK[a] || {}).c || {}); }
+  function iconOf(a) { return iconFor((SK[a] || {}).c || {}, CR[a]); }
   function rate(r) { return "%" + Math.round(r[1] / r[0] * 100); }
   function short(c) { return esc(c.split(":").pop()); }
   function yon(s) { return s === "L" ? "long" : "short"; }
@@ -742,7 +743,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<li><b>Telegram</b> listedeki bir trader yeni pozisyon açınca haber verir, tek kişi bile olsa. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonların hareketleri bildirilmez.</li>' +
       '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer. Bu ekranda, en az ' + R.min_traders + ' kişi aynı yöndeyken ters yönde hiç kimse yoksa paritenin altında da görünür.</li>' +
       '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
-      '<li><b>👑</b> BTC\'de 🏅 şartını sağlıyor. <b>✅</b> ANT\'te başarılı: en az 5 işlem, en az %60 kazanç, net kâr. <b>🤴</b> ANT\'te başarılı ve BTC\'de de işlemlerinin yarısından fazlasını kazanıp net kârda.</li>' +
+      '<li><b>👑</b> BTC\'de 🏅 şartını sağlıyor ya da tacı sen verdin. <b>✅</b> ANT\'te başarılı: en az 5 işlem, en az %60 kazanç, net kâr. <b>🤴</b> ANT\'te başarılı ve BTC\'de de işlemlerinin yarısından fazlasını kazanıp net kârda.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
   }
@@ -787,7 +788,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     X.sort(function (a, b) { return (b.on ? 1 : 0) - (a.on ? 1 : 0) || b.r[1] / b.r[0] - a.r[1] / a.r[0] || b.r[0] - a.r[0]; });
     var h = '<section><header><div><h2>🏅 Paritesinde başarılı trader\'lar' + (X.length ? ' (' + X.length + ')' : "") + '</h2><p class="note">Bir paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazanan ve o paritede net kârda olanlar. Yaklaşık 6 saatte bir güncellenir.</p></div></header>';
     if (n < L.length) h += '<p class="note" style="margin-bottom:10px">' + (n ? n + ' trader ölçüldü, ' + (L.length - n) + ' trader sırada.' : 'Bot işlem geçmişlerini okuyor. İlk sonuçlar birkaç dakika içinde burada görünür.') + '</p>';
-    var I = [["🤴 ", "BTC ve ANT"], ["👑 ", "BTC"], ["✅ ", "ANT"]].map(function (k) { return [k, L.filter(function (x) { return iconFor(x.c) === k[0]; }).map(function (x) { return out(x.t.a, x.t.a.slice(0, 6)); })]; }).filter(function (k) { return k[1].length; });
+    var I = [["🤴 ", "BTC ve ANT"], ["👑 ", "BTC"], ["✅ ", "ANT"]].map(function (k) { return [k, L.filter(function (x) { return iconOf(x.t.a) === k[0]; }).map(function (x) { return out(x.t.a, x.t.a.slice(0, 6)); })]; }).filter(function (k) { return k[1].length; });
     if (I.length) h += '<div class="msg icons">' + I.map(function (k) { return '<div><b>' + k[0][0] + k[0][1] + '</b> ' + k[1].join(", ") + '</div>'; }).join("") + '</div>';
     if (!X.length) return h + (n ? '<div class="empty"><b>Şu an bu şartı sağlayan yok</b>Biri sağlayınca burada görünür.</div>' : "") + '</section>';
     return h + '<div class="sheet"><table class="tb"><thead><tr><th>Trader</th><th>Parite</th><th>Başarı oranı</th><th>Kazanç / işlem</th><th>Net kâr</th><th>Şu anki pozisyonu</th></tr></thead><tbody>' + X.map(function (x) {

@@ -624,12 +624,14 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
 
 def icon_of(state: dict, a: str) -> str:
     """Adın başındaki simge (sitedeki iconFor ile aynı kural). 👑 BTC'de 🏅 şartını sağlayan; ✅ ANT'te başarılı: en az 5 işlem,
-    en az %60 kazanç, net kâr; 🤴 ANT'te başarılı ve BTC'de de 7'den fazla işlemin yarısından çoğunu kazanıp net kârda olan."""
+    en az %60 kazanç, net kâr; 🤴 ANT'te başarılı ve BTC'de de 7'den fazla işlemin yarısından çoğunu kazanıp net kârda olan.
+    Liste dosyasında "crown": true yazılan trader BTC'de başarılı sayılır (elle verilen taç)."""
+    crown = (state.get("roles", {}).get(a) or {}).get("crown")
     c = ((state.get("skill") or {}).get(a) or {}).get("c") or {}
     btc, ant = c.get("BTC"), c.get("xyz:ANT")
     if ant and ant[0] >= 5 and ant[1] / ant[0] >= 0.6 and ant[2] > 0:
-        return "🤴 " if btc and btc[0] > SKILL_MIN and btc[1] / btc[0] > 0.5 and btc[2] > 0 else "✅ "
-    return "👑 " if btc and skill_ok(btc) else ""
+        return "🤴 " if crown or btc and btc[0] > SKILL_MIN and btc[1] / btc[0] > 0.5 and btc[2] > 0 else "✅ "
+    return "👑 " if crown or btc and skill_ok(btc) else ""
 
 
 def label_of(state: dict, a: str) -> str:
@@ -658,7 +660,7 @@ def sync_config(state: dict, cfg: dict) -> list[str]:
         if a not in state["roles"] and state["snapshots"]:
             state["rotation"]["changes"].append([iso(), "new", a, t.get("label") or a[:8]])     # sitedeki değişiklik listesi için
         r = state["roles"].setdefault(a, {"label": a[:8], "source": "config", "since": iso()})
-        r.update(role="active" if t.get("copy", True) else "bench", label=t.get("label") or r["label"], pin=bool(t.get("pin")))
+        r.update(role="active" if t.get("copy", True) else "bench", label=t.get("label") or r["label"], pin=bool(t.get("pin")), crown=bool(t.get("crown")))
         state["rotation"]["dropped"].pop(a, None)
     return notes
 
