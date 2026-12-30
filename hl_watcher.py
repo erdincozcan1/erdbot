@@ -663,8 +663,18 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
     return msgs
 
 
+def icon_of(state: dict, a: str) -> str:
+    """Adın başındaki simge (sitedeki iconFor ile aynı kural). 👑 BTC'de 🏅 şartını sağlayan; ✅ ANT'te başarılı: en az 5 işlem,
+    en az %60 kazanç, net kâr; 🤴 ANT'te başarılı ve BTC'de de 7'den fazla işlemin yarısından çoğunu kazanıp net kârda olan."""
+    c = ((state.get("skill") or {}).get(a) or {}).get("c") or {}
+    btc, ant = c.get("BTC"), c.get("xyz:ANT")
+    if ant and ant[0] >= 5 and ant[1] / ant[0] >= 0.6 and ant[2] > 0:
+        return "🤴 " if btc and btc[0] > SKILL_MIN and btc[1] / btc[0] > 0.5 and btc[2] > 0 else "✅ "
+    return "👑 " if btc and skill_ok(btc) else ""
+
+
 def label_of(state: dict, a: str) -> str:
-    return (state["roles"].get(a) or {}).get("label") or a[:8]
+    return icon_of(state, a) + ((state["roles"].get(a) or {}).get("label") or a[:8])
 
 
 # --------------------------------------------------------------------------- #

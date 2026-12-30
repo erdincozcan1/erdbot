@@ -516,6 +516,7 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .nr { display: grid; grid-template-columns: 76px 150px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .nr:first-child { padding-top: 0; } .nr:last-child { border-bottom: 0; padding-bottom: 0; }
 .nr b { font-family: var(--f-head); font-size: 16px; font-weight: 600; } .nr p { margin: 0; color: var(--muted); }
 @media (max-width: 640px) { .nr { grid-template-columns: auto 1fr; } .nr p { grid-column: 1 / -1; } }
+.icons { display: grid; gap: 4px; margin-bottom: 10px; }
 .hot { display: block; margin: 3px auto 0; width: fit-content; font-size: 11.5px !important; line-height: 1.25; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--gold-soft); color: var(--ink) !important; text-align: center; }
 .b-row.star .hot { background: var(--surface); }
 .newtag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--gold-soft); color: var(--ink); white-space: nowrap; }
@@ -569,7 +570,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     return m < 1 ? "az önce" : m < 90 ? m + " dk önce" : m < 2880 ? Math.round(m / 60) + " saat önce" : Math.round(m / 1440) + " gün önce";
   }
   function hd(a) { return "https://hyperdash.com/address/" + a; }
-  function id(a) { return a.slice(0, 6); }
+  function id(a) { return iconOf(a) + a.slice(0, 6); }
   function out(a, t) { return '<a href="' + hd(a) + '" target="_blank" rel="noopener">' + t + '</a>'; }
   function brand() { return '<div class="brand"><img src="' + LOGO + '" alt="">Astral</div>'; }
 
@@ -641,13 +642,20 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   // Paritesinde başarılı: 7'den fazla işlem, %80'den fazla kazanç, net kârda (hl_watcher.py skill_ok ile aynı kural)
   function good(r) { return r && r[0] > 7 && r[1] / r[0] > 0.8 && r[2] > 0; }
   function skillOf(a, c) { var r = ((SK[a] || {}).c || {})[c]; return good(r) ? r : null; }
+  // Adın başındaki simge (hl_watcher.py icon_of ile aynı kural): 🤴 BTC ve ANT, 👑 yalnızca BTC, ✅ yalnızca ANT
+  function iconFor(c) {
+    var b = c.BTC, n = c["xyz:ANT"];
+    if (n && n[0] >= 5 && n[1] / n[0] >= 0.6 && n[2] > 0) return b && b[0] > 7 && b[1] / b[0] > 0.5 && b[2] > 0 ? "🤴 " : "✅ ";
+    return good(b) ? "👑 " : "";
+  }
+  function iconOf(a) { return iconFor((SK[a] || {}).c || {}); }
   function rate(r) { return "%" + Math.round(r[1] / r[0] * 100); }
   function short(c) { return esc(c.split(":").pop()); }
   function yon(s) { return s === "L" ? "long" : "short"; }
   function pan(g, s) {
     var R = data.signals.rules, l = g[s];
     return '<div class="pan ' + (s === "L" ? "l" : "s") + (l.length ? "" : " none") + (g.side !== s ? " weak" : "") + '"><span class="n">' + l.length + '</span><span class="chips">' + l.map(function (p) {
-      return '<span class="chip ' + (p.sh >= R.strong_share ? "big" : "thin") + '">' + (skillOf(p.a, p.c) ? "🏅" : "") + '<i>0x</i>' + p.a.slice(2, 6) + '</span>'; }).join("") + '</span></div>';
+      return '<span class="chip ' + (p.sh >= R.strong_share ? "big" : "thin") + '">' + iconOf(p.a) + (skillOf(p.a, p.c) ? "🏅" : "") + '<i>0x</i>' + p.a.slice(2, 6) + '</span>'; }).join("") + '</span></div>';
   }
   function board(list) {
     return '<div class="board"><div class="b-head"><span>Short açanlar</span><span>Parite</span><span>Long açanlar</span></div>' + list.map(function (g) {
@@ -740,6 +748,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<li><b>Telegram</b> listedeki bir trader yeni pozisyon açınca haber verir, tek kişi bile olsa. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonların hareketleri bildirilmez.</li>' +
       '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer. Bu ekranda, en az ' + R.min_traders + ' kişi aynı yöndeyken ters yönde hiç kimse yoksa paritenin altında da görünür.</li>' +
       '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
+      '<li><b>👑</b> BTC\'de 🏅 şartını sağlıyor. <b>✅</b> ANT\'te başarılı: en az 5 işlem, en az %60 kazanç, net kâr. <b>🤴</b> ANT\'te başarılı ve BTC\'de de işlemlerinin yarısından fazlasını kazanıp net kârda.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
   }
@@ -784,6 +793,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     X.sort(function (a, b) { return (b.on ? 1 : 0) - (a.on ? 1 : 0) || b.r[1] / b.r[0] - a.r[1] / a.r[0] || b.r[0] - a.r[0]; });
     var h = '<section><header><div><h2>🏅 Paritesinde başarılı trader\'lar' + (X.length ? ' (' + X.length + ')' : "") + '</h2><p class="note">Bir paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazanan ve o paritede net kârda olanlar. Yaklaşık 6 saatte bir güncellenir.</p></div></header>';
     if (n < L.length) h += '<p class="note" style="margin-bottom:10px">' + (n ? n + ' trader ölçüldü, ' + (L.length - n) + ' trader sırada.' : 'Bot işlem geçmişlerini okuyor. İlk sonuçlar birkaç dakika içinde burada görünür.') + '</p>';
+    var I = [["🤴 ", "BTC ve ANT"], ["👑 ", "BTC"], ["✅ ", "ANT"]].map(function (k) { return [k, L.filter(function (x) { return iconFor(x.c) === k[0]; }).map(function (x) { return out(x.t.a, x.t.a.slice(0, 6)); })]; }).filter(function (k) { return k[1].length; });
+    if (I.length) h += '<div class="msg icons">' + I.map(function (k) { return '<div><b>' + k[0][0] + k[0][1] + '</b> ' + k[1].join(", ") + '</div>'; }).join("") + '</div>';
     if (!X.length) return h + (n ? '<div class="empty"><b>Şu an bu şartı sağlayan yok</b>Biri sağlayınca burada görünür.</div>' : "") + '</section>';
     return h + '<div class="sheet"><table class="tb"><thead><tr><th>Trader</th><th>Parite</th><th>Başarı oranı</th><th>Kazanç / işlem</th><th>Net kâr</th><th>Şu anki pozisyonu</th></tr></thead><tbody>' + X.map(function (x) {
       return '<tr><td>' + out(x.a, id(x.a)) + '</td><td data-l="Parite"><b>' + short(x.c) + '</b></td><td data-l="Başarı oranı">' + rate(x.r) + '</td><td data-l="Kazanç / işlem">' + x.r[1] + ' / ' + x.r[0] + '</td><td data-l="Net kâr">' + col(x.r[2], usd(x.r[2], true)) + '</td>' +
