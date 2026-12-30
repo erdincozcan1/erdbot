@@ -513,6 +513,8 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .ev time { font-size: 13px; color: var(--muted); } .ev p { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
 .kind { font-size: 13px; padding: 2px 7px; border-radius: 5px; margin-right: 8px; background: var(--sunk); color: var(--muted); } .kind.out { background: var(--down-soft); color: var(--down); } .kind.in { background: var(--up-soft); color: var(--up); }
 
+.hot { display: block; margin: 3px auto 0; width: fit-content; font-size: 11.5px !important; line-height: 1.25; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--gold-soft); color: var(--ink) !important; text-align: center; }
+.b-row.star .hot { background: var(--surface); }
 .newtag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--gold-soft); color: var(--ink); white-space: nowrap; }
 .empty { padding: 26px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; max-width: 70ch; }
 .empty b { color: var(--ink); display: block; font: 600 17px/1.3 var(--f-head); margin-bottom: 4px; }
@@ -628,7 +630,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       var g = by[c]; ["L", "S"].forEach(function (s) { g[s].sort(function (a, b) { return (b.sh || 0) - (a.sh || 0); }); });
       g.side = g.L.length >= g.S.length ? "L" : "S"; g.n = g[g.side].length; g.o = g[g.side === "L" ? "S" : "L"].length;
       g.type = g.n >= R.min_traders ? (g.n >= R.strong_ratio * g.o ? "net" : "split") : g.n === R.min_traders - 1 && g.o <= 1 ? "near" : "few";
-      g.star = star[c + "|" + g.side] || null;
+      g.star = star[c + "|" + g.side] || null; g.one = g.n >= R.min_traders && !g.o;   // one: ters yönde kimse yok
       return g;
     }).filter(function (g) { return filt === "all" || (filt === "xyz") === g.xyz; })
       .sort(function (a, b) { return (b.star ? 1 : 0) - (a.star ? 1 : 0) || (b.n - b.o) - (a.n - a.o) || b.n - a.n || a.coin.localeCompare(b.coin); });
@@ -646,7 +648,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   }
   function board(list) {
     return '<div class="board"><div class="b-head"><span>Short açanlar</span><span>Parite</span><span>Long açanlar</span></div>' + list.map(function (g) {
-      return '<details class="b-row' + (g.star ? " star" : "") + '"' + det("g" + g.c) + '><summary>' + pan(g, "S") + '<div class="pivot"><b>' + (g.star ? "⭐ " : "") + esc(g.coin) + '</b><span>' + px(g.mark) + '</span></div>' + pan(g, "L") +
+      return '<details class="b-row' + (g.star ? " star" : "") + '"' + det("g" + g.c) + '><summary>' + pan(g, "S") + '<div class="pivot"><b>' + (g.star ? "⭐ " : "") + esc(g.coin) + '</b><span>' + px(g.mark) + '</span>' + (g.one ? '<span class="hot">🎯 yüksek ihtimalli</span>' : "") + '</div>' + pan(g, "L") +
         '</summary><div class="b-body">' + gbody(g) + '</div></details>'; }).join("") + '</div>';
   }
   function mid(v) { v = v.slice().sort(function (a, b) { return a - b; }); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; }
@@ -668,6 +670,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   function gbody(g) {
     var R = data.signals.rules, h = "", hi = g[g.side].filter(function (p) { return p.lev >= R.high_lev; });
     if (g.star) h += '<div class="msg gold"><b>Güçlü sinyal sürüyor.</b> ' + ago(g.star.t) + ' ' + px(g.star.p) + ' fiyatından geldi; o zamandan beri ' + col(g.star.l - R.card_cost, pct(g.star.l - R.card_cost)) + ' (kaldıraçsız, masraf dahil).</div>';
+    if (g.one) h += '<div class="msg gold"><b>🎯 Yüksek ihtimalli poz:</b> ' + g.n + ' kişi ' + yon(g.side) + ', ters yönde kimse yok.' + (g[g.side].some(function (p) { return p.tr; }) ? "" : " Hepsi eski pozisyon olduğu için Telegram bildirimi gitmedi.") + '</div>';
     if (g.type === "split") h += '<div class="msg warn"><b>Trader\'lar bölünmüş:</b> ' + g.S.length + ' short, ' + g.L.length + ' long. Geçmiş testte bu tür sinyaller kazandırmadı.</div>';
     h += sizeBox(g);
     h += ptable(g[g.side].concat(g[g.side === "L" ? "S" : "L"]), true, g.S.length && g.L.length);
@@ -708,7 +711,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<li><span class="chip l big">Dolu kutu</span> pozisyonu bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'i olan trader\'dır, yani ciddi girmiştir. <span class="chip l thin">Kesik çizgili</span> olanın pozisyonu küçüktür.</li>' +
       '<li><b>⭐ Güçlü sinyal</b>, ' + R.strong_ratio + ' kat şartı sağlanırken biri bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'iyle yeni pozisyon açtığında oluşur. O yönde ' + R.min_traders + ' kişiden az kalınca biter.</li>' +
       '<li><b>Telegram</b> listedeki bir trader yeni pozisyon açınca haber verir, tek kişi bile olsa. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonların hareketleri bildirilmez.</li>' +
-      '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer.</li>' +
+      '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer. Bu ekranda, en az ' + R.min_traders + ' kişi aynı yöndeyken ters yönde hiç kimse yoksa paritenin altında da görünür.</li>' +
       '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
