@@ -8,7 +8,7 @@ GitHub Actions'ta 5 dakikada bir çalışır. Hiç işlem açmaz, hiçbir cüzda
   bot kendiliğinden kimseyi eklemez ya da çıkarmaz.
 - Yeni pozisyonları ve onların büyütülmesini, küçültülmesini, kapatılmasını Telegram'a bildirir; aynı yönde en az
   3 kişi olunca "yüksek ihtimalli poz" der (signal_alerts).
-- Sinyal karnesi: her sinyalin sonucunu kaydeder, pazartesi 09:00'dan sonra özetler (card_*).
+- Sinyal kaydı (card_*): süren sinyalleri ve sonuçlarını tutar; ⭐ işareti, /durum ve "sinyal bitti" mesajı bunu kullanır.
 - Haftalık yeni trader taraması (hl_weekly.py): pazar arar, pazartesi listeler.
 - Trader sıralaması: 3 gün, 1 hafta, 1 ay (refresh_board; sitede ve /siralama komutunda gösterilir).
 - Telegram komutları: /durum, /adaylar (Cloudflare Worker kuruluysa cevabı o verir; /siralama yalnızca Worker'da).
@@ -327,7 +327,7 @@ def ago_text(ms: float | None, now_ms: int) -> str:
     return f"{m:.0f} dk önce açtı" if m < 90 else f"{m / 60:.0f} sa önce açtı" if m < 2880 else f"{m / 1440:.0f} gün önce açtı"
 
 
-# --- Sinyal karnesi: her ortak yön sinyaline sanal olarak girilir, o yönde min_traders'tan az kişi kalınca çıkılır.
+# --- Sinyal kaydı: her ortak yön sinyaline sanal olarak girilir, o yönde min_traders'tan az kişi kalınca çıkılır.
 #     Güçlü ve zayıf sinyaller ayrı tutulur; aynı varlık ve yönde her türden aynı anda tek kayıt açık olur.
 #     Kayıt: k varlık|yön, g 1 güçlü / 0 zayıf, t giriş ms, p giriş fiyatı, h o andaki trader'lar, m en kötü an,
 #     l son getiri, d 1 günlük getiri, r sonuç, e çıkış ms. Getiriler brüt; masraf raporda düşülür (fonlama hariç).
@@ -374,47 +374,6 @@ def card_update(st: dict, groups: dict, mids: dict, al: dict, now_ms: int) -> No
     book["hist"] = book["hist"][-al["card_keep"]:]
 
 
-def card_text(state: dict, cfg: dict, now_ms: int) -> str | None:
-    """Pazartesi raporu: güçlü ve zayıf sinyallerin sanal sonucu ve trader'ların katkısı."""
-    al = {**CONSENSUS_DEFAULTS, **(cfg.get("consensus") or {})}
-    book = (state.get("signals") or {}).get("card")
-    if not book or not (book["open"] or book["hist"]):
-        return None
-    cost = al["card_cost"]
-    avg = lambda v: sum(v) / len(v)
-    lines = ["📒 <b>Sinyal karnesi</b>", "Her sinyale kaldıraçsız girilip sinyal bitince çıkılsaydı (masraf dahil, fonlama hariç):"]
-    for g, ad in ((1, "⭐ Güçlü"), (0, "🎯 Zayıf")):
-        h = [x for x in book["hist"] if x["g"] == g]
-        o = [x for x in book["open"] if x["g"] == g]
-        lines.append(f"\n<b>{ad}</b>: {len(h)} biten, {len(o)} süren sinyal")
-        if h:
-            r = [x["r"] - cost for x in h]
-            wk = [x["r"] - cost for x in h if x["e"] >= now_ms - 7 * 86_400_000]
-            lines.append(f"• Kazandıran %{100 * sum(v > 0 for v in r) / len(r):.0f} · ortalama {pct(avg(r))} · "
-                         f"her birine 100$ ile girilse {usd(100 * sum(r), True)}")
-            if wk and len(wk) < len(r):
-                lines.append(f"• Son 7 gün: {len(wk)} sinyal, ortalama {pct(avg(wk))}")
-            lines.append(f"• En iyi {pct(max(r))} · en kötü {pct(min(r))} · bitmeden %10'dan fazla terse giden: "
-                         f"{sum(x['m'] <= -0.10 for x in h)}")
-        d = [x["d"] - cost for x in h + o if x.get("d") is not None]
-        if d:
-            lines.append(f"• 1 gün tutulsaydı: {len(d)} sinyal, ortalama {pct(avg(d))}")
-        if o:
-            lines.append(f"• Sürenler şu an ortalama {pct(avg([x['l'] - cost for x in o]))}")
-    by = {}
-    for x in book["hist"]:
-        for a in x["h"]:
-            by.setdefault(a, []).append(x["r"] - cost)
-    rank = sorted(((avg(v), len(v), a) for a, v in by.items() if len(v) >= 5), reverse=True)
-    if len(rank) >= 6:
-        f = lambda z: ", ".join(f"{e(a[:6])} {pct(m)} ({n})" for m, n, a in z)
-        lines.append(f"\n<b>Trader'lar</b> (içinde oldukları sinyallerin ortalaması, sayısı)\n• En iyi: {f(rank[:4])}\n• En zayıf: {f(rank[::-1][:4])}")
-    n = sum(x["g"] for x in book["hist"])
-    if n < 50:
-        lines.append(f"\nGüvenilir bir karar için en az 50 biten güçlü sinyal gerekir; şu an {n}.")
-    return "\n".join(lines)
-
-
 def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) -> list[str]:
     """Telegram'a giden işlem bildirimleri. Yalnızca aktif listedekilerin kendi hesaplarındaki pozisyonlara bakılır.
     1) Her açılış: bir trader pozisyon açtığında (ya da yön değiştirdiğinde) kaç kişi olduğuna bakılmadan bildirim gider.
@@ -426,7 +385,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
        (%25, %50, %75), büyütme son bildirilen boyuta göre her grow_step (%50) artışta bir kez yazılır.
     4) Güçlü sinyal (⭐): o yöndekiler ters yöndekilerin en az strong_ratio katı VE yeni açanın pozisyonu hesap değerinin en az
        strong_share'i. Bölünmüş durumlar uyarı, high_lev ve üstü kaldıraçlar not olarak yazılır.
-    5) Bildirimi gitmiş bir sinyalde o yönde min_traders'tan az kişi kalınca "sinyal bitti" bildirimi gider. Sinyal karnesi: card_* fonksiyonları.
+    5) Bildirimi gitmiş bir sinyalde o yönde min_traders'tan az kişi kalınca "sinyal bitti" bildirimi gider. Sinyal kaydı: card_* fonksiyonları.
     Kırıntılar sayılmaz: yeni pozisyon min_usd'ye ulaşınca "açıldı", dust_usd'nin altına inince "kapandı" sayılır.
     opened: bu çalışmada açılanlar, {(adres, varlık)}.
     state["signals"]: pos = {"adres|varlık": [yön, açılış ms, en büyük boyut, giriş, bildirilen basamak, son boyut]}, groups = {"varlık|yön": [adresler]},
@@ -1062,16 +1021,6 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
             tg.send(m + "\n\n" + DISCLAIMER)
     except Exception as ex:                   # bildirim hatası takibi durdurmasın
         print(f"[uyarı] işlem bildirimleri hesaplanamadı: {ex}", file=sys.stderr)
-    try:                                      # sinyal karnesi: pazartesi 09:00'dan sonra bir kez
-        day = now_ist()
-        book = (state.get("signals") or {}).get("card")
-        if book and day.weekday() == 0 and day.hour >= 9 and book.get("week") != day.date().isoformat():
-            txt = card_text(state, cfg, now_ms)
-            book["week"] = day.date().isoformat()
-            if txt:
-                tg.send(txt + "\n\n" + DISCLAIMER)
-    except Exception as ex:
-        print(f"[uyarı] sinyal karnesi: {ex}", file=sys.stderr)
     refresh_board(state, rot, now_ms)         # trader sıralaması (site ve /siralama)
     refresh_metrics(state, rot, now_ms)       # sitedeki trader ölçümleri
     if notes:
