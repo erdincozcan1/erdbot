@@ -513,6 +513,9 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .ev time { font-size: 13px; color: var(--muted); } .ev p { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
 .kind { font-size: 13px; padding: 2px 7px; border-radius: 5px; margin-right: 8px; background: var(--sunk); color: var(--muted); } .kind.out { background: var(--down-soft); color: var(--down); } .kind.in { background: var(--up-soft); color: var(--up); }
 
+.nr { display: grid; grid-template-columns: 76px 150px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .nr:first-child { padding-top: 0; } .nr:last-child { border-bottom: 0; padding-bottom: 0; }
+.nr b { font-family: var(--f-head); font-size: 16px; font-weight: 600; } .nr p { margin: 0; color: var(--muted); }
+@media (max-width: 640px) { .nr { grid-template-columns: auto 1fr; } .nr p { grid-column: 1 / -1; } }
 .hot { display: block; margin: 3px auto 0; width: fit-content; font-size: 11.5px !important; line-height: 1.25; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--gold-soft); color: var(--ink) !important; text-align: center; }
 .b-row.star .hot { background: var(--surface); }
 .newtag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--gold-soft); color: var(--ink); white-space: nowrap; }
@@ -667,10 +670,28 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     return '<div class="msg">' +
       '<p class="note"><b>Ne kadar ciddiler?</b> ' + (s.m >= R.size_big ? "Yüksek" : s.m >= R.size_min ? "Orta" : "Düşük") + ': ' + parts.join(", ") + '.</p></div>';
   }
+  // Fiyat, o yöndeki trader'lardan kimlerin giriş fiyatına en fazla NEAR kadar uzak; hangi yönde daha çok kişiye yakınsa o yön
+  var NEAR = 0.02;
+  function nearOf(g) {
+    var R = data.signals.rules, w = {};
+    ["L", "S"].forEach(function (s) { w[s] = g[s].filter(function (p) { return p.entry && Math.abs(p.mark / p.entry - 1) <= NEAR; }).sort(function (a, b) { return Math.abs(a.mark / a.entry - 1) - Math.abs(b.mark / b.entry - 1); }); });
+    if (Math.max(g.L.length, g.S.length) < R.min_traders || !(w.L.length + w.S.length)) return null;
+    if (w.L.length === w.S.length) return { tie: 1, w: w };
+    var s = w.L.length > w.S.length ? "L" : "S", o = s === "L" ? "S" : "L";
+    if (g[s].length < R.min_traders) return null;
+    return { s: s, w: w, ok: g[s].length >= R.strong_ratio * g[o].length };
+  }
+  function nearText(g, x) {
+    var n = x.w[x.s].length, o = x.w[x.s === "L" ? "S" : "L"].length;
+    return 'Fiyat, ' + g[x.s].length + ' ' + yon(x.s) + ' açandan ' + n + ' kişinin girişine yakın: ' + x.w[x.s].slice(0, 4).map(function (p) {
+      var d = p.mark / p.entry - 1; return id(p.a) + ' (' + px(p.entry) + ', fiyat ' + (Math.abs(d) < 0.0005 ? 'aynı' : '%' + (Math.abs(d) * 100).toFixed(1).replace(".", ",") + (d > 0 ? ' üstünde' : ' altında')) + ')'; }).join(", ") + (n > 4 ? " …" : "") + '.' + (o ? ' Ters yönde ' + o + ' kişinin girişine yakın.' : "") +
+      (x.ok ? "" : ' Ama trader\'lar bölünmüş (' + g.S.length + ' short, ' + g.L.length + ' long).');
+  }
   function gbody(g) {
     var R = data.signals.rules, h = "", hi = g[g.side].filter(function (p) { return p.lev >= R.high_lev; });
     if (g.star) h += '<div class="msg gold"><b>Güçlü sinyal sürüyor.</b> ' + ago(g.star.t) + ' ' + px(g.star.p) + ' fiyatından geldi; o zamandan beri ' + col(g.star.l - R.card_cost, pct(g.star.l - R.card_cost)) + ' (kaldıraçsız, masraf dahil).</div>';
     if (g.one) h += '<div class="msg gold"><b>🎯 Yüksek ihtimalli poz:</b> ' + g.n + ' kişi ' + yon(g.side) + ', ters yönde kimse yok.' + (g[g.side].some(function (p) { return p.tr; }) ? "" : " Hepsi eski pozisyon olduğu için Telegram bildirimi gitmedi.") + '</div>';
+    var nr = nearOf(g); if (nr && !nr.tie) h += '<div class="msg"><b>📍 ' + (nr.ok ? yon(nr.s) + ' düşünülebilir.' : 'Net değil.') + '</b> ' + nearText(g, nr) + '</div>';
     if (g.type === "split") h += '<div class="msg warn"><b>Trader\'lar bölünmüş:</b> ' + g.S.length + ' short, ' + g.L.length + ' long. Geçmiş testte bu tür sinyaller kazandırmadı.</div>';
     h += sizeBox(g);
     h += ptable(g[g.side].concat(g[g.side === "L" ? "S" : "L"]), true, g.S.length && g.L.length);
@@ -700,6 +721,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       (rec.length ? '<div class="feed">' + rec.slice(0, 5).map(function (p) {
         return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı' + (cnt[p.c + p.side] >= R.min_traders ? ' <span class="newtag">🎯 yüksek ihtimalli</span>' : "") + (skillOf(p.a, p.c) ? ' <span class="newtag">🏅 bu paritede başarılı</span>' : "") + (p.tr ? ' <span class="newtag">Telegram takip ediyor</span>' : "") + '<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '. Bu yönde ' + cnt[p.c + p.side] + ' trader var.</p></div></div>'; }).join("") + '</div>' +
         (rec.length > 5 ? '<p class="note">En yeni 5 tanesi gösteriliyor.</p>' : "") : '<div class="empty"><b>Henüz yeni pozisyon açan yok</b>Biri açınca burada görünür.</div>') + '</section>';
+    var N = G.map(function (g) { return { g: g, x: nearOf(g) }; }).filter(function (v) { return v.x; }), T = N.filter(function (v) { return v.x.tie; });
+    N = N.filter(function (v) { return !v.x.tie; }).sort(function (a, b) { return (b.x.ok ? 1 : 0) - (a.x.ok ? 1 : 0) || b.x.w[b.x.s].length - a.x.w[a.x.s].length || b.g.n - a.g.n; });
+    if (N.length || T.length) h += '<section><header><div><h2>📍 Fiyatı girişe yakın olanlar' + (N.length ? ' (' + N.length + ')' : "") + '</h2><p class="note">Şu anki fiyat, trader\'ların giriş fiyatına en fazla %' + NEAR * 100 + ' uzakta. Hangi yönde daha çok kişinin girişine yakınsa o yön yazar.</p></div></header><div class="sheet">' +
+      N.map(function (v) { return '<div class="nr"><b>' + esc(v.g.coin) + '</b><span>' + (v.x.ok ? '<span class="side ' + v.x.s + '">' + yon(v.x.s) + ' düşünülebilir</span>' : '<span class="newtag">net değil</span>') + '</span><p>' + nearText(v.g, v.x) + '</p></div>'; }).join("") +
+      (T.length ? '<p class="note"' + (N.length ? ' style="padding-top:10px"' : "") + '>İki yöne de eşit yakın, net değil: ' + T.map(function (v) { return esc(v.g.coin); }).join(", ") + '.</p>' : "") + '</div>' +
+      '<p class="note" style="margin-top:8px">Yalnızca fiyat bilgisidir. Geçmiş testte girişe yakın olmanın kazancı artırdığı görülmedi.</p></section>';
     h += '<section><header><div><h2>Aynı taraftalar</h2><p class="note">En az ' + R.min_traders + ' kişi aynı yönde ve ters yöndekilerin en az ' + R.strong_ratio + ' katı. Ayrıntı için satıra dokun.</p></div>' + seg + '</header>' +
       (net.length ? board(net) : '<div class="empty"><b>Burada henüz bir şey yok</b>En az ' + R.min_traders + ' trader aynı yönde buluşunca parite burada görünür.</div>') + '</section>';
     if (split.length) h += '<section><header><div><h2>Bölünmüşler, uzak dur</h2><p class="note">' + R.min_traders + ' veya daha fazla kişi aynı yönde, ama ters yönde de çok kişi var.</p></div></header>' + board(split) + '</section>';
