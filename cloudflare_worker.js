@@ -283,7 +283,7 @@ function json(obj, status = 200) {
 // ve sinyal karnesi. Eşikler hl_watcher.py CONSENSUS_DEFAULTS ile aynıdır; ayarda "consensus" varsa o geçerlidir.
 function signalData(state, cfg, mids) {
   const al = Object.assign({ min_traders: 3, strong_ratio: 2, strong_share: 0.05, high_lev: 10, card_cost: 0.0029, min_usd: 100,
-                              size_balance: 10000, size_cap: 0.15, size_lev: 3, size_min: 0.02, size_big: 0.10 }, cfg.consensus || {});
+                              size_min: 0.02, size_big: 0.10 }, cfg.consensus || {});
   const sg = state.signals || {}, small = new Set(sg.small || []), list = [];
   for (const [a, r] of Object.entries(state.roles || {})) {
     if (r.role !== "active") continue;
@@ -513,8 +513,6 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .ev time { font-size: 13px; color: var(--muted); } .ev p { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
 .kind { font-size: 13px; padding: 2px 7px; border-radius: 5px; margin-right: 8px; background: var(--sunk); color: var(--muted); } .kind.out { background: var(--down-soft); color: var(--down); } .kind.in { background: var(--up-soft); color: var(--up); }
 
-.calc { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 8px 0 0; }
-.calc div { min-width: 0; } .calc dt { font-size: 13px; color: var(--muted); } .calc dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .newtag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--gold-soft); color: var(--ink); white-space: nowrap; }
 .empty { padding: 26px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; max-width: 70ch; }
 .empty b { color: var(--ink); display: block; font: 600 17px/1.3 var(--f-head); margin-bottom: 4px; }
@@ -651,32 +649,21 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       return '<details class="b-row' + (g.star ? " star" : "") + '"' + det("g" + g.c) + '><summary>' + pan(g, "S") + '<div class="pivot"><b>' + (g.star ? "⭐ " : "") + esc(g.coin) + '</b><span>' + px(g.mark) + '</span></div>' + pan(g, "L") +
         '</summary><div class="b-body">' + gbody(g) + '</div></details>'; }).join("") + '</div>';
   }
-  function money(x, sign) { return (x < 0 ? "−" : sign && x > 0 ? "+" : "") + Math.round(Math.abs(x)).toLocaleString("tr-TR") + " $"; }
   function mid(v) { v = v.slice().sort(function (a, b) { return a - b; }); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; }
-  // Boyut hesabı: hl_watcher.py size_of / size_text / card_cash ile aynı kural
+  // Trader'lar bakiyelerine göre ne kadar büyük girmiş
   function sizeOf(g) {
     var R = data.signals.rules, l = g[g.side], ex = l.filter(function (p) { return p.sh != null; }).map(function (p) { return p.sh; });
     if (g.type !== "net" || !ex.length) return null;
     var m = mid(ex), s = { m: m, big: l.filter(function (p) { return p.sh >= R.size_big; }), low: ex.filter(function (x) { return x < R.size_min; }).length, n: ex.length };
-    if (m >= R.size_min) { s.z = Math.min(m, R.size_cap); s.lev = Math.max(1, Math.min(R.size_lev, Math.floor(mid(l.map(function (p) { return p.lev; }))))); }
     return s;
-  }
-  function calc(s) {
-    var B = data.signals.rules.size_balance;
-    return '<dl class="calc"><div><dt>Teminat</dt><dd>' + money(B * s.z / s.lev) + '</dd></div><div><dt>Kaldıraç</dt><dd>en fazla ' + s.lev + 'x</dd></div><div><dt>Pozisyon</dt><dd>' + money(B * s.z) + '</dd></div><div><dt>%10 terse giderse kayıp</dt><dd>' + money(B * s.z * 0.1) + '</dd></div></dl>';
   }
   function sizeBox(g) {
     var R = data.signals.rules, s = sizeOf(g); if (!s) return "";
     var mids = s.n - s.big.length - s.low, parts = [];
     if (s.big.length) parts.push(s.big.length + ' kişi büyük girmiş (' + s.big.slice(0, 3).map(function (p) { return id(p.a) + ' pozisyonu bakiyesinin %' + Math.round(p.sh * 100) + ' kadarı'; }).join(", ") + (s.big.length > 3 ? " …" : "") + ')');
     if (mids) parts.push(mids + ' kişi orta'); if (s.low) parts.push(s.low + ' kişi küçük');
-    return '<div class="msg">' + (s.z ? '<b>' + money(R.size_balance) + ' bakiye için hesap</b>' + calc(s) : '<b>Boyut hesabı yok:</b> trader\'ların çoğu bakiyesinin %' + R.size_min * 100 + '\'sinden azıyla girmiş.') +
+    return '<div class="msg">' +
       '<p class="note"><b>Ne kadar ciddiler?</b> ' + (s.m >= R.size_big ? "Yüksek" : s.m >= R.size_min ? "Orta" : "Düşük") + ': ' + parts.join(", ") + '.</p></div>';
-  }
-  function cash(x, ret) {
-    var R = data.signals.rules; if (!x.z) return null;
-    if (x.v > 1 && Math.min(x.m, ret) <= -(1 / x.v - 0.02)) return -R.size_balance * x.z / x.v;
-    return R.size_balance * x.z * (ret - R.card_cost);
   }
   function gbody(g) {
     var R = data.signals.rules, h = "", hi = g[g.side].filter(function (p) { return p.lev >= R.high_lev; });
@@ -723,7 +710,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<li><b>Telegram</b> listedeki bir trader yeni pozisyon açınca haber verir, tek kişi bile olsa. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonların hareketleri bildirilmez.</li>' +
       '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer.</li>' +
       '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
-      '<li><b>Boyut hesabı</b>, o yöndeki trader\'ların pozisyonu bakiyelerinin yüzde kaçı, buna bakar ve tipik olanı ' + money(R.size_balance) + ' bakiyeye uygular. Pozisyon en fazla bakiyenin %' + Math.round(R.size_cap * 100) + '\'i, kaldıraç en fazla ' + R.size_lev + 'x olur. Riski sınırlamak içindir, kazancı artırdığı kanıtlanmadı.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
   }
@@ -830,20 +816,19 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     function avg(v) { return v.reduce(function (a, b) { return a + b; }, 0) / v.length; }
     function name(k) { var x = k.split("|"); return '<b>' + esc(x[0].split(":").pop()) + '</b> <span class="side ' + x[1] + '">' + yon(x[1]) + '</span>'; }
     function side(g) {
-      var H = C.hist.filter(function (x) { return x.g === g; }), O = C.open.filter(function (x) { return x.g === g; }), r = H.map(function (x) { return x.r - cost; }), z = H.map(function (x) { return cash(x, x.r); }).filter(function (v) { return v != null; }), d = H.concat(O).filter(function (x) { return x.d != null; }).map(function (x) { return x.d - cost; });
+      var H = C.hist.filter(function (x) { return x.g === g; }), O = C.open.filter(function (x) { return x.g === g; }), r = H.map(function (x) { return x.r - cost; }), d = H.concat(O).filter(function (x) { return x.d != null; }).map(function (x) { return x.d - cost; });
       return '<div class="' + (g ? "strong" : "") + '"><h2>' + (g ? "⭐ Güçlü sinyaller" : "Zayıf sinyaller") + '</h2>' +
         (r.length ? '<div><div class="res ' + cls(avg(r)) + '">' + pct(avg(r)) + '</div><p class="note">sinyal başına ortalama</p></div>' : '<p class="note">Henüz biten yok.</p>') +
         '<dl class="facts"><div><dt>Biten / süren</dt><dd>' + H.length + ' / ' + O.length + '</dd></div>' + (r.length ? '<div><dt>Kazandıran</dt><dd>%' + Math.round(r.filter(function (v) { return v > 0; }).length / r.length * 100) + '</dd></div><div><dt>En iyi, en kötü</dt><dd>' + pct(Math.max.apply(null, r)) + ', ' + pct(Math.min.apply(null, r)) + '</dd></div>' +
-          '<div><dt>%10\'dan çok terse giden</dt><dd>' + H.filter(function (x) { return x.m <= -0.1; }).length + '</dd></div>' : "") + (d.length ? '<div><dt>1 gün tutulsaydı</dt><dd>' + pct(avg(d)) + '</dd></div>' : "") +
-          (z.length ? '<div><dt>' + money(data.signals.rules.size_balance) + ' bakiyede, boyut hesabıyla</dt><dd>' + col(z.reduce(function (a, b) { return a + b; }, 0), money(z.reduce(function (a, b) { return a + b; }, 0), true)) + ' (' + z.length + ' sinyal)</dd></div>' : "") + '</dl></div>';
+          '<div><dt>%10\'dan çok terse giden</dt><dd>' + H.filter(function (x) { return x.m <= -0.1; }).length + '</dd></div>' : "") + (d.length ? '<div><dt>1 gün tutulsaydı</dt><dd>' + pct(avg(d)) + '</dd></div>' : "") + '</dl></div>';
     }
     var n = C.hist.filter(function (x) { return x.g; }).length;
-    var h = '<div class="lead"><h1>' + (n < need ? "Karar için daha erken" : "Karne karar vermeye yetecek kadar doldu") + '</h1><p>' + need + ' biten güçlü sinyalden ' + n + ' tanesi tamam. Sonuçlar kaldıraçsız, masraf dahil, fonlama hariç. "Hesapla" sütunu, ' + money(data.signals.rules.size_balance) + ' bakiyede botun boyut hesabıyla girilseydi ne olacağını gösterir.</p><div class="prog" role="img" aria-label="' + n + ' / ' + need + '"><i style="width:' + Math.min(100, n / need * 100) + '%"></i></div></div>' +
+    var h = '<div class="lead"><h1>' + (n < need ? "Karar için daha erken" : "Karne karar vermeye yetecek kadar doldu") + '</h1><p>' + need + ' biten güçlü sinyalden ' + n + ' tanesi tamam. Sonuçlar kaldıraçsız, masraf dahil, fonlama hariç.</p><div class="prog" role="img" aria-label="' + n + ' / ' + need + '"><i style="width:' + Math.min(100, n / need * 100) + '%"></i></div></div>' +
       '<div class="duel">' + side(1) + side(0) + '</div>';
-    if (C.open.length) h += '<section><header><h2>Süren sinyaller</h2></header><div class="sheet"><table class="tb"><thead><tr><th>Sinyal</th><th>Tür</th><th>Geldiği fiyat</th><th>Ne zaman</th><th>Şu ana kadar</th><th>Hesapla</th><th>En kötü an</th></tr></thead><tbody>' + C.open.slice().sort(function (a, b) { return b.t - a.t; }).map(function (x) {
-      return '<tr><td>' + name(x.k) + '</td><td data-l="Tür">' + (x.g ? "⭐ güçlü" : "zayıf") + '</td><td data-l="Geldiği fiyat">' + px(x.p) + '</td><td data-l="Ne zaman">' + ago(x.t) + '</td><td data-l="Şu ana kadar">' + col(x.l - cost, pct(x.l - cost)) + '</td><td data-l="Hesapla">' + (x.z ? col(cash(x, x.l), money(cash(x, x.l), true)) : "–") + '</td><td data-l="En kötü an">' + pct(x.m) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
-    if (C.hist.length) h += '<section><header><h2>Son biten sinyaller</h2></header><div class="sheet"><table class="tb"><thead><tr><th>Sinyal</th><th>Tür</th><th>Sürdü</th><th>Bitti</th><th>Sonuç</th><th>Hesapla</th><th>En kötü an</th></tr></thead><tbody>' + C.hist.slice(-25).reverse().map(function (x) {
-      var s = (x.e - x.t) / 36e5; return '<tr><td>' + name(x.k) + '</td><td data-l="Tür">' + (x.g ? "⭐ güçlü" : "zayıf") + '</td><td data-l="Sürdü">' + (s < 48 ? Math.max(1, Math.round(s)) + " saat" : Math.round(s / 24) + " gün") + '</td><td data-l="Bitti">' + ago(x.e) + '</td><td data-l="Sonuç">' + col(x.r - cost, pct(x.r - cost)) + '</td><td data-l="Hesapla">' + (x.z ? col(cash(x, x.r), money(cash(x, x.r), true)) : "–") + '</td><td data-l="En kötü an">' + pct(x.m) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
+    if (C.open.length) h += '<section><header><h2>Süren sinyaller</h2></header><div class="sheet"><table class="tb"><thead><tr><th>Sinyal</th><th>Tür</th><th>Geldiği fiyat</th><th>Ne zaman</th><th>Şu ana kadar</th><th>En kötü an</th></tr></thead><tbody>' + C.open.slice().sort(function (a, b) { return b.t - a.t; }).map(function (x) {
+      return '<tr><td>' + name(x.k) + '</td><td data-l="Tür">' + (x.g ? "⭐ güçlü" : "zayıf") + '</td><td data-l="Geldiği fiyat">' + px(x.p) + '</td><td data-l="Ne zaman">' + ago(x.t) + '</td><td data-l="Şu ana kadar">' + col(x.l - cost, pct(x.l - cost)) + '</td><td data-l="En kötü an">' + pct(x.m) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
+    if (C.hist.length) h += '<section><header><h2>Son biten sinyaller</h2></header><div class="sheet"><table class="tb"><thead><tr><th>Sinyal</th><th>Tür</th><th>Sürdü</th><th>Bitti</th><th>Sonuç</th><th>En kötü an</th></tr></thead><tbody>' + C.hist.slice(-25).reverse().map(function (x) {
+      var s = (x.e - x.t) / 36e5; return '<tr><td>' + name(x.k) + '</td><td data-l="Tür">' + (x.g ? "⭐ güçlü" : "zayıf") + '</td><td data-l="Sürdü">' + (s < 48 ? Math.max(1, Math.round(s)) + " saat" : Math.round(s / 24) + " gün") + '</td><td data-l="Bitti">' + ago(x.e) + '</td><td data-l="Sonuç">' + col(x.r - cost, pct(x.r - cost)) + '</td><td data-l="En kötü an">' + pct(x.m) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
     return h;
   }
 
