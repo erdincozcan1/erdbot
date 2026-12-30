@@ -315,7 +315,7 @@ def actives(state: dict) -> list[str]:
 
 CONSENSUS_DEFAULTS = {"enabled": True, "min_traders": 3, "cut_steps": [0.25, 0.50, 0.75], "single_dexes": ["xyz"], "min_usd": 100, "dust_usd": 10,
                       "grow_step": 0.50, "strong_ratio": 2, "strong_share": 0.05, "high_lev": 10,
-                      "size_balance": 10000, "size_cap": 0.15, "size_lev": 3, "size_min": 0.02, "size_big": 0.10, "card_cost": 0.0029, "card_keep": 500}
+                      "size_min": 0.02, "size_big": 0.10, "card_cost": 0.0029, "card_keep": 500}
 
 
 def ago_text(ms: float | None, now_ms: int) -> str:
@@ -332,25 +332,10 @@ def ago_text(ms: float | None, now_ms: int) -> str:
 #     Kayıt: k varlık|yön, g 1 güçlü / 0 zayıf, t giriş ms, p giriş fiyatı, h o andaki trader'lar, m en kötü an,
 #     l son getiri, d 1 günlük getiri, r sonuç, e çıkış ms. Getiriler brüt; masraf raporda düşülür (fonlama hariç).
 
-def money(x: float, sign: bool = False) -> str:
-    """Boyut hesabı için kuruşsuz tutar: 10.000 $"""
-    return ("+" if sign and x > 0 else "−" if x < 0 else "") + f"{abs(x):,.0f}".replace(",", ".") + " $"
-
-
-def card_open(st: dict, gk: str, strong: bool, mid: float | None, holders: list, now_ms: int, size: tuple | None = None) -> None:
+def card_open(st: dict, gk: str, strong: bool, mid: float | None, holders: list, now_ms: int) -> None:
     book = st.setdefault("card", {"open": [], "hist": [], "week": None})
     if mid and not any(x["k"] == gk and x["g"] == int(strong) for x in book["open"]):
-        book["open"].append({"k": gk, "g": int(strong), "t": now_ms, "p": mid, "h": [a[:8] for a in holders], "m": 0.0, "l": 0.0,
-                             **({"z": round(size[0], 4), "v": size[1]} if size else {})})   # z: pozisyon / bakiye, v: kaldıraç
-
-
-def card_cash(x: dict, ret: float, al: dict) -> float | None:
-    """Botun boyut hesabıyla girilseydi size_balance dolarlık bakiyedeki sonuç. Yolda silindiyse teminatın tamamı kayıp."""
-    if not x.get("z"):
-        return None
-    if x["v"] > 1 and min(x["m"], ret) <= -(1 / x["v"] - 0.02):
-        return -al["size_balance"] * x["z"] / x["v"]
-    return al["size_balance"] * x["z"] * (ret - al["card_cost"])
+        book["open"].append({"k": gk, "g": int(strong), "t": now_ms, "p": mid, "h": [a[:8] for a in holders], "m": 0.0, "l": 0.0})
 
 
 def card_ret(x: dict, mid: float) -> float:
@@ -362,8 +347,7 @@ def card_result(st: dict, gk: str, mid: float | None, al: dict) -> str:
     if not xs or not mid:
         return ""
     return ", ".join(f"{'güçlü' if x['g'] else 'zayıf'} sinyalde {pct(card_ret(x, mid) - al['card_cost'])}" for x in sorted(xs, key=lambda x: -x["g"])) \
-        + " (masraf dahil, kaldıraçsız)" + "".join(f"\n{money(al['size_balance'])} bakiyede boyut hesabıyla: {money(c, True)}"
-                                                   for c in [card_cash(x, card_ret(x, mid), al) for x in sorted(xs, key=lambda x: -x["g"])][:1] if c is not None)
+        + " (masraf dahil, kaldıraçsız)"
 
 
 def card_update(st: dict, groups: dict, mids: dict, al: dict, now_ms: int) -> None:
@@ -415,10 +399,6 @@ def card_text(state: dict, cfg: dict, now_ms: int) -> str | None:
         d = [x["d"] - cost for x in h + o if x.get("d") is not None]
         if d:
             lines.append(f"• 1 gün tutulsaydı: {len(d)} sinyal, ortalama {pct(avg(d))}")
-        z = [c for c in (card_cash(x, x["r"], al) for x in h) if c is not None]
-        if z:
-            lines.append(f"• Boyut hesabıyla girilseydi ({money(al['size_balance'])} bakiye): {len(z)} sinyal, toplam {money(sum(z), True)}, "
-                         f"en kötüsü {money(min(z), True)}")
         if o:
             lines.append(f"• Sürenler şu an ortalama {pct(avg([x['l'] - cost for x in o]))}")
     by = {}
@@ -446,8 +426,6 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
        (%25, %50, %75), büyütme son bildirilen boyuta göre her grow_step (%50) artışta bir kez yazılır.
     4) Güçlü sinyal (⭐): o yöndekiler ters yöndekilerin en az strong_ratio katı VE yeni açanın pozisyonu hesap değerinin en az
        strong_share'i. Bölünmüş durumlar uyarı, high_lev ve üstü kaldıraçlar not olarak yazılır.
-       Boyut hesabı (size_of): yalnızca yüksek ihtimalli ve bölünmemiş durumlarda, o yöndeki trader'ların "pozisyon / hesap değeri"
-       ortancasından (en çok size_cap), size_balance dolarlık bakiye için. Ortanca size_min'in altındaysa rakam verilmez.
     5) Bildirimi gitmiş bir sinyalde o yönde min_traders'tan az kişi kalınca "sinyal bitti" bildirimi gider. Sinyal karnesi: card_* fonksiyonları.
     Kırıntılar sayılmaz: yeni pozisyon min_usd'ye ulaşınca "açıldı", dust_usd'nin altına inince "kapandı" sayılır.
     opened: bu çalışmada açılanlar, {(adres, varlık)}.
@@ -548,22 +526,9 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         eq = lambda a: (state["snapshots"].get(a) or {}).get("equity") or 0
         return sorted(((p["value"] / eq(a), a) for a, p, _ in g if eq(a) > 0), reverse=True)
 
-    def size_of(g):
-        """(pozisyon / bakiye, kaldıraç) ya da trader'lar çok küçük girmişse None"""
-        ex = [x for x, _ in shares(g)]
-        if not ex or mid_of(ex) < al["size_min"]:
-            return None
-        return min(mid_of(ex), al["size_cap"]), max(1, min(al["size_lev"], int(mid_of([p.get("lev") or 1 for _, p, _ in g]))))
-
-    def size_text(g, size):
-        bal, ex = al["size_balance"], shares(g)
-        if size:
-            z, lev = size
-            out = [f"📐 <b>{money(bal)} bakiye için hesap</b>",
-                   f"   Teminat <b>{money(bal * z / lev)}</b> · kaldıraç <b>en fazla {lev}x</b> · pozisyon {money(bal * z)}",
-                   f"   %10 terse giderse kayıp: <b>{money(bal * z * 0.10)}</b>"]
-        else:
-            out = [f"📐 <b>Boyut hesabı yok:</b> trader'ların çoğu bakiyesinin %{al['size_min'] * 100:g}'sinden azıyla girmiş."]
+    def size_text(g):
+        """Trader'lar bakiyelerine göre ne kadar büyük girmiş; bakiyesi bilinen yoksa boş."""
+        ex, out = shares(g), []
         if ex:
             m = mid_of([x for x, _ in ex])
             big = [(x, a) for x, a in ex if x >= al["size_big"]]
@@ -655,8 +620,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
             gk = f"{coin}|{sd}"
             st["groups"][gk] = [a for a, _, _ in g]
             live[gk] = 1
-            size = None if split else size_of(g)
-            card_open(st, gk, strong, mids.get(coin), [a for a, _, _ in g], now_ms, size)
+            card_open(st, gk, strong, mids.get(coin), [a for a, _, _ in g], now_ms)
             lines = [f"⭐ <b>YÜKSEK İHTİMALLİ POZ (güçlü sinyal): {n} trader {name(coin)} {yon(sd)}</b>" if strong else
                      f"🎯 <b>YÜKSEK İHTİMALLİ POZ: {n} trader {name(coin)} {yon(sd)}</b>"]
         else:
@@ -675,8 +639,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         elif joint and not strong:
             lines.append(f"Zayıf sinyal: yeni açanın pozisyonu bakiyesine göre küçük (%{share * 100:.1f}).")
         if joint:
-            lines.append("📐 <b>Boyut hesabı yok:</b> trader'lar bölünmüş." if split else size_text(g, size))
-            lines += [x for x in (late_text(coin, sd, g, new),) if x] + ["", "<b>Trader'lar</b>"] + rows
+            lines += [x for x in (None if split else size_text(g), late_text(coin, sd, g, new)) if x] + ["", "<b>Trader'lar</b>"] + rows
         high = sorted(((p.get("lev") or 1, a) for a, p, _ in g if (p.get("lev") or 1) >= al["high_lev"]), reverse=True)
         if high:
             lines.append("📌 Not: yüksek kaldıraç: " + ", ".join(f"{e(a[:6])} {lv:g}x" for lv, a in high)
