@@ -782,25 +782,32 @@ BOARD_DAYS = (3, 7, 30)       # sıralama dönemleri (gün)
 BOARD_MIN = 1_000             # bundan küçük bakiyede yüzde anlamsız
 
 
-def board_return(portfolio, start: float, now_ms: int) -> float | None:
-    """Trader'ın start'tan bu yana kendi getirisi (açık pozisyonlar dahil). Her aralığın kârı o aralıktaki bakiyeye bölünüp
-    zincirlenir; böylece para yatırma ve çekme getiriyi bozmaz. start'ı kapsayan en sık kayıt kullanılır."""
+def period_series(portfolio, start: float) -> tuple[list, list]:
+    """start'ı kapsayan en sık (kâr, bakiye) kayıtları; yoksa ([], [])."""
     for pk, ak, slack in (("perpDay", "day", 0), ("perpWeek", "week", 6), ("perpMonth", "month", 24), ("perpAllTime", "allTime", 1e9)):
         pnl = [(int(t), float(v)) for t, v in rot_mod._period(portfolio, pk).get("pnlHistory") or []]
         av = [(int(t), float(v)) for t, v in rot_mod._period(portfolio, ak).get("accountValueHistory") or []]
         if len(pnl) > 1 and av and pnl[0][0] <= start + slack * rot_mod.HOUR_MS:
-            break
-    else:
+            return pnl, av
+    return [], []
+
+
+def value_at(xs: list, t: float) -> float:
+    if t <= xs[0][0]:
+        return xs[0][1]
+    for (t0, v0), (t1, v1) in zip(xs, xs[1:]):
+        if t <= t1:
+            return v0 + (v1 - v0) * (t - t0) / (t1 - t0) if t1 > t0 else v1
+    return xs[-1][1]
+
+
+def board_return(portfolio, start: float, now_ms: int) -> float | None:
+    """Trader'ın start'tan bu yana kendi getirisi (açık pozisyonlar dahil). Her aralığın kârı o aralıktaki bakiyeye bölünüp
+    zincirlenir; böylece para yatırma ve çekme getiriyi bozmaz. start'ı kapsayan en sık kayıt kullanılır."""
+    pnl, av = period_series(portfolio, start)
+    if not pnl:
         return None
-
-    def at(xs, t):
-        if t <= xs[0][0]:
-            return xs[0][1]
-        for (t0, v0), (t1, v1) in zip(xs, xs[1:]):
-            if t <= t1:
-                return v0 + (v1 - v0) * (t - t0) / (t1 - t0) if t1 > t0 else v1
-        return xs[-1][1]
-
+    at = value_at
     idx, seen = 1.0, False
     prev_t, prev_p = start, at(pnl, start)
     for t, v in [x for x in pnl if x[0] > start]:
@@ -812,39 +819,65 @@ def board_return(portfolio, start: float, now_ms: int) -> float | None:
     return round(idx - 1, 5) if seen else None
 
 
-def net_return(portfolio, now_ms: int, days: int) -> float | None:
-    """Son 'days' günün getirisi; para yatırma ve çekme ayıklanır (board_return). Uzun dönem kayıtları seyrek olduğu için
-    son 1 ay sık kayıtlarla değiştirilir. Geçmiş yetmiyorsa None."""
+def long_series(portfolio):
+    """Uzun dönem kayıtları seyrek olduğu için son 1 ayı sık kayıtlarla değiştirir; board_return'ün okuduğu biçimde döner."""
     get = lambda k, h: sorted((int(t), float(v)) for t, v in rot_mod._period(portfolio, k).get(h) or [])
     pnl, av = get("perpAllTime", "pnlHistory"), get("allTime", "accountValueHistory")
-    start = now_ms - days * rot_mod.DAY_MS
-    if len(pnl) < 2 or not av or pnl[0][0] > start + 14 * rot_mod.DAY_MS:
-        return None
     mp, ma = get("perpMonth", "pnlHistory"), get("month", "accountValueHistory")
-    if len(mp) > 2 and len(ma) > 2 and pnl[0][0] < mp[0][0]:
-        t0 = mp[0][0]
-        i = next((i for i, x in enumerate(pnl) if x[0] >= t0), len(pnl) - 1)
-        (ta, va), (tb, vb) = pnl[i - 1], pnl[i]
-        at0 = va + (vb - va) * (t0 - ta) / (tb - ta) if tb > ta else vb      # aylık kâr 0'dan başlar: uzun dönemin üstüne ekle
-        pnl = [x for x in pnl if x[0] < t0] + [(t, at0 + v - mp[0][1]) for t, v in mp]
+    if len(pnl) > 1 and len(mp) > 2 and len(ma) > 2 and pnl[0][0] < mp[0][0]:
+        base = value_at(pnl, mp[0][0]) - mp[0][1]        # aylık kâr 0'dan başlar: uzun dönemin üstüne ekle
+        pnl = [x for x in pnl if x[0] < mp[0][0]] + [(t, base + v) for t, v in mp]
         av = [x for x in av if x[0] < ma[0][0]] + ma
-    return board_return([["perpAllTime", {"pnlHistory": pnl}], ["allTime", {"accountValueHistory": av}]], max(start, pnl[0][0]), now_ms)
+    return [["perpAllTime", {"pnlHistory": pnl}], ["allTime", {"accountValueHistory": av}]]
+
+
+def net_return(portfolio, now_ms: int, days: int) -> float | None:
+    """Son 'days' günün getirisi; para yatırma ve çekme ayıklanır (board_return). Geçmiş yetmiyorsa None."""
+    pf = long_series(portfolio)
+    pnl, start = pf[0][1]["pnlHistory"], now_ms - days * rot_mod.DAY_MS
+    if len(pnl) < 2 or pnl[0][0] > start + 14 * rot_mod.DAY_MS:
+        return None
+    return board_return(pf, max(start, pnl[0][0]), now_ms)
+
+
+FULL_DAYS = (3, 7, 30, 90)    # Sıralama2: listeye giriş gününe bakılmaz
+
+
+def full_board(portfolio, now_ms: int) -> tuple[list, list]:
+    """Sıralama2 için ([getiri], [dolar kâr/zarar]); hesap dönemin başında yoksa None. Dolar tutarı işlemlerden gelen
+    kâr/zarardır (açık pozisyonlar dahil), para yatırma ve çekme içinde değildir."""
+    r, u, long_ = [], [], long_series(portfolio)
+    first = min((x[0] for x in long_[0][1]["pnlHistory"]), default=None)
+    for d in FULL_DAYS:
+        start = now_ms - d * rot_mod.DAY_MS
+        if first is None or first > start + d * rot_mod.DAY_MS * 0.15:
+            r.append(None)
+            u.append(None)
+            continue
+        pf = long_ if d > 30 else portfolio
+        pnl, _ = period_series(pf, start)
+        r.append(board_return(pf, start, now_ms))
+        u.append(round(pnl[-1][1] - value_at(pnl, start)) if pnl else None)
+    return r, u
 
 
 def refresh_board(state: dict, rot: dict, now_ms: int) -> None:
     """Sıralama verisi: her çalışmada birkaç trader; herkes yaklaşık saatte bir güncellenir. state["board"][adres] =
-    {"t": ölçüm anı, "r": [3 gün, 1 hafta, 1 ay]}. Dönem, trader'ın listeye girdiği andan önce başlamaz."""
+    {"t": ölçüm anı, "r": [3 gün, 1 hafta, 1 ay]}. Dönem, trader'ın listeye girdiği andan önce başlamaz.
+    "f" ve "u": listeye girişten bağımsız getiri ve dolar kâr/zarar (Sıralama2: 3 gün, 1 hafta, 1 ay, 3 ay)."""
     board = state.setdefault("board", {})
     for a in [a for a in board if a not in state["roles"]]:
         del board[a]
-    due = sorted((board.get(a, {}).get("t", 0), a) for a in actives(state))
+    due = sorted((board[a]["t"] if "f" in board.get(a, {}) else 0, a) for a in actives(state))
     for t, a in due[:15 if due and not due[0][0] else 5]:
         if now_ms - t < 50 * 60_000 or budget_left(rot) < 200:
             break
         try:
             pf = fetch_portfolio(a)
             since = dt.datetime.fromisoformat(state["roles"][a]["since"]).timestamp() * 1000
-            board[a] = {"t": now_ms, "r": [board_return(pf, max(since, now_ms - d * 86_400_000), now_ms) for d in BOARD_DAYS]}
+            full, usd_ = full_board(pf, now_ms)
+            board[a] = {"t": now_ms, "r": [board_return(pf, max(since, now_ms - d * 86_400_000), now_ms) for d in BOARD_DAYS],
+                        "f": full, "u": usd_}
         except Exception as ex:
             print(f"[uyarı] {a[:8]} sıralama verisi alınamadı: {ex}", file=sys.stderr)
             break
