@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 14400,
+  "paper_capital_usd": 13500,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 48,
+    "slots": 45,
     "bench_max": 36,
     "discovery": {
       "enabled": false
@@ -49,11 +49,6 @@
       "pin": true
     },
     {
-      "address": "0xd93db9fc95c19c1eaab854281890e9e77b18ae3f",
-      "label": "0xd93d",
-      "pin": true
-    },
-    {
       "address": "0x69b05701f8175c276ecd0138387a197948e240bb",
       "label": "0x69b0 (puan 95)",
       "pin": true
@@ -81,11 +76,6 @@
     {
       "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
       "label": "0x8bae (piyasa nötr)",
-      "pin": true
-    },
-    {
-      "address": "0x3a122449de235a40481689442271c0731b805d69",
-      "label": "0x3a12",
       "pin": true
     },
     {
@@ -222,11 +212,6 @@
     {
       "address": "0xcf5343ba750a6e30afbb1dadda08bc78f8c8ee11",
       "label": "0xcf53 (yüksek risk)",
-      "pin": true
-    },
-    {
-      "address": "0x468fe3f0e20b0bf463083a4054687cddc71a9186",
-      "label": "0x468f (yüksek risk)",
       "pin": true
     },
     {
