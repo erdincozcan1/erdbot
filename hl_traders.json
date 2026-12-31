@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 13800,
+  "paper_capital_usd": 13500,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 46,
+    "slots": 45,
     "bench_max": 36,
     "discovery": {
       "enabled": false
@@ -151,11 +151,6 @@
     {
       "address": "0x2fcb6898d5a0623de19c3691904927685014c4d8",
       "label": "0x2fcb (yüksek risk)",
-      "pin": true
-    },
-    {
-      "address": "0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315",
-      "label": "0x169b",
       "pin": true
     },
     {
