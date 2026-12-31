@@ -476,9 +476,8 @@ section > header p { max-width: 68ch; }
 .side.LONG, .side.L { background: var(--up-soft); color: var(--up); } .side.SHORT, .side.S { background: var(--down-soft); color: var(--down); }
 
 /* "Bir kişi daha" satırları */
-.near { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px; }
-.near div { display: flex; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.near b { font-family: var(--f-head); font-size: 16px; font-weight: 600; } .near span:last-child { margin-left: auto; color: var(--muted); font-size: 13px; }
+.more > summary { cursor: pointer; list-style: none; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); } .more > summary::-webkit-details-marker { display: none; }
+.more > summary h2::before { content: "▸ "; color: var(--muted); } .more[open] > summary h2::before { content: "▾ "; } .more[open] > summary { margin-bottom: 10px; }
 details.help { font-size: 14.5px; } details.help summary { cursor: pointer; color: var(--accent); }
 details.help ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 7px; max-width: 74ch; }
 
@@ -743,9 +742,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
         '<td data-l="Giriş">' + px(p.entry) + '</td><td data-l="Kaldıraç"' + (p.lev >= R.high_lev ? ' class="lev-hi"' : "") + '>' + num(p.lev, 0) + 'x</td><td data-l="Bakiye payı">' + share(p.mg) + '</td><td data-l="Büyüklük">' + usd(p.value) + '</td>' +
         '<td data-l="Girişten beri">' + col(p.ret, pct(p.ret)) + '</td><td data-l="Açılış">' + (p.nw ? '<span class="newtag">yeni</span> ' : "") + (p.t ? ago(p.t) : "daha önce") + '</td></tr>'; }).join("") + '</tbody></table>';
   }
+  function top(g) { return Math.max.apply(null, g.L.concat(g.S).map(function (p) { return p.value; })); }
   function sigs() {
     var G = groups(), R = data.signals.rules, net = G.filter(function (g) { return g.type === "net"; }), split = G.filter(function (g) { return g.type === "split"; }),
-      near = G.filter(function (g) { return g.type === "near"; }), few = filt === "xyz" ? G.filter(function (g) { return g.type === "few"; }) : [];
+      near = G.filter(function (g) { return g.type === "near"; }), few = G.filter(function (g) { return g.type === "few"; }).sort(function (a, b) { return top(b) - top(a); });
     var strong = net.filter(function (g) { return g.star; }), t = net[0];
     var h = '<div class="lead"><h1>' + (strong.length ? strong.length + ' güçlü sinyal sürüyor' : net.length ? 'Trader\'ların ' + net.length + ' paritede aynı tarafta' : 'Şu an net bir ortak yön yok') + '</h1><p>' +
       (t ? (t.star ? "" : "En belirgini ") + '<b style="color:var(--ink)">' + esc(t.coin) + ' ' + yon(t.side) + '</b>: ' + t.n + ' kişi ' + yon(t.side) + ', ' + (t.o ? t.o + ' kişi ters yönde. ' : 'ters yönde kimse yok. ') : "") +
@@ -767,9 +767,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     h += '<section><header><div><h2>Aynı taraftalar</h2><p class="note">En az ' + R.min_traders + ' kişi aynı yönde ve ters yöndekilerin en az ' + R.strong_ratio + ' katı. Ayrıntı için satıra dokun.</p></div>' + seg + '</header>' +
       (net.length ? board(net) : '<div class="empty"><b>Burada henüz bir şey yok</b>En az ' + R.min_traders + ' trader aynı yönde buluşunca parite burada görünür.</div>') + '</section>';
     if (split.length) h += '<section><header><div><h2>Bölünmüşler, uzak dur</h2><p class="note">' + R.min_traders + ' veya daha fazla kişi aynı yönde, ama ters yönde de çok kişi var.</p></div></header>' + board(split) + '</section>';
-    if (near.length) h += '<section><header><div><h2>Bir kişi daha açarsa yüksek ihtimalli olur</h2></div></header><div class="near">' + near.map(function (g) {
-      return '<div><b>' + esc(g.coin) + '</b><span class="side ' + g.side + '">' + yon(g.side) + '</span><span>' + g[g.side].map(function (p) { return id(p.a); }).join(", ") + '</span></div>'; }).join("") + '</div></section>';
-    if (few.length) h += '<section><header><div><h2>Kripto dışında diğer pozisyonlar</h2><p class="note">Hisse, endeks, emtia ve döviz.</p></div></header>' + board(few) + '</section>';
+    if (near.length) h += '<section><header><div><h2>Bir kişi daha açarsa yüksek ihtimalli olur (' + near.length + ')</h2><p class="note">Şu an aynı yönde ' + (R.min_traders - 1) + ' trader var. Pozisyonlarını görmek için pariteye dokun.</p></div></header>' + board(near) + '</section>';
+    if (few.length) h += '<section><details class="more"' + det("few") + (filt === "xyz" && open.few === undefined ? " open" : "") + '><summary><h2>Diğer pozisyonlar (' + few.length + ')</h2><p class="note">Çoğunda tek trader var. En büyük pozisyon üstte. Açmak için dokun.</p></summary>' + board(few) + '</details></section>';
     h += '<details class="help"' + det("help") + '><summary>Bu ekran nasıl okunur?</summary><ul>' +
       '<li><b>Rakamlar</b> o yönde kaç trader olduğunu gösterir. Solda short, sağda long açanlar vardır.</li>' +
       '<li><span class="chip l big">Dolu kutu</span> pozisyonu bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'i olan trader\'dır, yani ciddi girmiştir. <span class="chip l thin">Kesik çizgili</span> olanın pozisyonu küçüktür.</li>' +
