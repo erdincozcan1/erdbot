@@ -106,8 +106,8 @@ export default {
       try {
         const { cfg, state } = await loadRepo(env);
         if (!state) return json({ error: "Henüz kayıt yok. GitHub'daki bot ilk kez çalıştıktan sonra tekrar dene." }, 404);
-        const mids = await fetchMids(cfg.dexes || [""]);
-        return json(panelData(state, cfg, mids));
+        const [mids, ctx] = await Promise.all([fetchMids(cfg.dexes || [""]), fetchCtx(cfg.dexes || [""])]);
+        return json(panelData(state, cfg, mids, ctx));
       } catch (err) {
         return json({ error: "Veri alınamadı: " + String(err).slice(0, 200) }, 502);
       }
@@ -224,6 +224,23 @@ async function fetchMids(dexes) {
   return out;
 }
 
+// Paritelerin son 24 saat değişimi, yıllık funding'i ve açık pozisyon büyüklüğü ($). Alınamazsa boş döner, sayfa onsuz çalışır.
+async function fetchCtx(dexes) {
+  const out = {};
+  await Promise.all(dexes.map(async (dex) => {
+    try {
+      const r = await fetch(HL_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs", dex }) });
+      const [meta, ctx] = await r.json();
+      meta.universe.forEach((u, i) => {
+        const x = ctx[i] || {}, m = Number(x.markPx), p = Number(x.prevDayPx), f = Number(x.funding), o = Number(x.openInterest);
+        if (!(m > 0)) return;
+        out[dex && !u.name.includes(":") ? dex + ":" + u.name : u.name] = [p > 0 ? m / p - 1 : null, x.funding != null && isFinite(f) ? f * 24 * 365 : null, isFinite(o) ? o * m : null];
+      });
+    } catch (e) { console.log("piyasa verisi alınamadı", dex, String(e)); }
+  }));
+  return out;
+}
+
 // /durum: son çalışma ve süren sinyaller (hl_watcher.py status_text ile aynı)
 function statusText(state, cfg, mids) {
   const cost = (cfg.consensus || {}).card_cost ?? 0.0029, card = signalData(state, cfg, mids).card, xs = ((card || {}).open || []).sort((a, b) => b.g - a.g || b.t - a.t);
@@ -312,12 +329,14 @@ function roster(state, cfg) {
   return Object.entries(state.roles || {}).filter(([a, r]) => r.role === "active" && want.has(a));
 }
 
-function panelData(state, cfg, mids) {
+function panelData(state, cfg, mids, ctx) {
+  const signals = signalData(state, cfg, mids), market = {};
+  for (const p of signals.list) if ((ctx || {})[p.c]) market[p.c] = ctx[p.c];
   const met = (m) => m ? { ret_90: m.ret_90 ?? null, ret_365: m.ret_365, dd_30: m.dd_30 ?? null, profitable_share: m.profitable_share,
                            worst_month: m.worst_month, history_days: m.history_days, sharpe: m.sharpe ?? null } : null;
   const crowns = new Set((cfg.traders || []).filter(t => t.crown).map(t => t.address.toLowerCase()));   // elle verilen BTC tacı
   return {
-    signals: signalData(state, cfg, mids),
+    signals, market,
     meta: { last_run: state.last_run || null, now: new Date().toISOString() },
     traders: roster(state, cfg).map(([a, r]) => ({ a, label: r.label || a.slice(0, 8), metrics: met((state.metrics || {})[a]),
                                                    trader_equity: ((state.snapshots || {})[a] || {}).equity ?? null,
@@ -514,6 +533,7 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .icons { display: grid; gap: 4px; margin-bottom: 10px; }
 .hot { display: block; margin: 3px auto 0; width: fit-content; font-size: 11.5px !important; line-height: 1.25; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--gold-soft); color: var(--ink) !important; text-align: center; }
 .b-row.star .hot { background: var(--surface); }
+.hot.bad, .b-row.star .hot.bad { background: var(--warn-soft); box-shadow: inset 0 0 0 1px var(--gold-fill); } .pivot .mk { font-size: 11.5px; line-height: 1.35; white-space: nowrap; } .pivot .mk span { font-size: inherit; } @media (max-width: 640px) { .pivot { padding-inline: 2px; } .pivot .mk { font-size: 10.5px; } } .pivot .mk .up { color: var(--up); } .pivot .mk .down { color: var(--down); }
 .newtag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--gold-soft); color: var(--ink); white-space: nowrap; }
 .empty { padding: 26px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; max-width: 70ch; }
 .empty b { color: var(--ink); display: block; font: 600 17px/1.3 var(--f-head); margin-bottom: 4px; }
@@ -618,6 +638,15 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   function det(k) { return ' data-k="' + esc(k) + '"' + (open[k] ? " open" : ""); }
 
   // ---------------------------------------------------------------- Sinyaller
+  // Fiyat son 24 saatte bu yönün tersine en az AGAINST kadar gitmiş
+  var AGAINST = 0.05;
+  function against(g, s) { return g.day != null && g.day * (s === "L" ? -1 : 1) >= AGAINST; }
+  function market(g) {
+    if (g.day == null && g.fund == null) return "";
+    var f = g.fund, pays = f > 0 ? "L" : "S";
+    return '<div class="msg' + (g.against ? " warn" : "") + '">' + (g.against ? '<b>⚠️ Fiyat ters gidiyor:</b> çoğunluk ' + yon(g.side) + ', ama fiyat 24 saatte ' + pct(g.day) + '. ' : g.day == null ? "" : '<b>Son 24 saat:</b> ' + pct(g.day) + '. ') +
+      (f == null ? "" : '<b>Funding:</b> yıllık %' + (Math.abs(f) * 100).toFixed(Math.abs(f) < 0.1 ? 1 : 0).replace(".", ",") + (Math.abs(f) < 0.0005 ? '. ' : ', ' + yon(pays) + ' taraf ödüyor. ')) + (g.oi ? '<b>Açık pozisyon (OI):</b> ' + usd(g.oi) + '.' : "") + '</div>';
+  }
   function groups() {
     var R = data.signals.rules, by = {}, star = {};
     data.signals.list.forEach(function (p) {
@@ -630,6 +659,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       g.side = g.L.length >= g.S.length ? "L" : "S"; g.n = g[g.side].length; g.o = g[g.side === "L" ? "S" : "L"].length;
       g.type = g.n >= R.min_traders ? (g.n >= R.strong_ratio * g.o ? "net" : "split") : g.n === R.min_traders - 1 && g.o <= 1 ? "near" : "few";
       g.star = star[c + "|" + g.side] || null; g.one = g.n >= R.min_traders && !g.o;   // one: ters yönde kimse yok
+      var k = (data.market || {})[c]; g.day = k ? k[0] : null; g.fund = k ? k[1] : null; g.oi = k ? k[2] : null;
+      g.against = g.type === "net" && against(g, g.side);
       return g;
     }).filter(function (g) { return filt === "all" || (filt === "xyz") === g.xyz; })
       .sort(function (a, b) { return (b.star ? 1 : 0) - (a.star ? 1 : 0) || (b.n - b.o) - (a.n - a.o) || b.n - a.n || a.coin.localeCompare(b.coin); });
@@ -654,7 +685,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   }
   function board(list) {
     return '<div class="board"><div class="b-head"><span>Short açanlar</span><span>Parite</span><span>Long açanlar</span></div>' + list.map(function (g) {
-      return '<details class="b-row' + (g.star ? " star" : "") + '"' + det("g" + g.c) + '><summary>' + pan(g, "S") + '<div class="pivot"><b>' + (g.star ? "⭐ " : "") + esc(g.coin) + '</b><span>' + px(g.mark) + '</span>' + (g.one ? '<span class="hot">🎯 yüksek ihtimalli</span>' : "") + '</div>' + pan(g, "L") +
+      return '<details class="b-row' + (g.star ? " star" : "") + '"' + det("g" + g.c) + '><summary>' + pan(g, "S") + '<div class="pivot"><b>' + (g.star ? "⭐ " : "") + esc(g.coin) + '</b><span>' + px(g.mark) + '</span>' + (g.day == null ? "" : '<span class="mk">24s ' + col(g.day, pct(g.day)) + '</span>') + (g.fund == null ? "" : '<span class="mk">funding ' + (g.fund < 0 ? "−" : "") + '%' + Math.round(Math.abs(g.fund) * 100) + '</span>') +
+        (g.one ? '<span class="hot">🎯 yüksek ihtimalli</span>' : "") + (g.against ? '<span class="hot bad">⚠️ ters hareket</span>' : "") + '</div>' + pan(g, "L") +
         '</summary><div class="b-body">' + gbody(g) + '</div></details>'; }).join("") + '</div>';
   }
   function mid(v) { v = v.slice().sort(function (a, b) { return a - b; }); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; }
@@ -688,6 +720,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     var n = x.w[x.s].length, o = x.w[x.s === "L" ? "S" : "L"].length;
     return 'Fiyat, ' + g[x.s].length + ' ' + yon(x.s) + ' açandan ' + n + ' kişinin girişine yakın: ' + x.w[x.s].slice(0, 4).map(function (p) {
       var d = p.mark / p.entry - 1; return id(p.a) + ' (' + px(p.entry) + ', fiyat ' + (Math.abs(d) < 0.0005 ? 'aynı' : '%' + (Math.abs(d) * 100).toFixed(1).replace(".", ",") + (d > 0 ? ' üstünde' : ' altında')) + ')'; }).join(", ") + (n > 4 ? " …" : "") + '.' + (o ? ' Ters yönde ' + o + ' kişinin girişine yakın.' : "") +
+      (against(g, x.s) ? ' <b>⚠️ Son 24 saatte fiyat ters gitti: ' + pct(g.day) + '.</b>' : "") +
       (x.ok ? "" : ' Ama trader\'lar bölünmüş (' + g.S.length + ' short, ' + g.L.length + ' long).');
   }
   function gbody(g) {
@@ -696,6 +729,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     if (g.one) h += '<div class="msg gold"><b>🎯 Yüksek ihtimalli poz:</b> ' + g.n + ' kişi ' + yon(g.side) + ', ters yönde kimse yok.' + (g[g.side].some(function (p) { return p.tr; }) ? "" : " Hepsi eski pozisyon olduğu için Telegram bildirimi gitmedi.") + '</div>';
     var nr = nearOf(g); if (nr && !nr.tie) h += '<div class="msg"><b>📍 ' + (nr.ok ? yon(nr.s) + ' düşünülebilir.' : 'Net değil.') + '</b> ' + nearText(g, nr) + '</div>';
     if (g.type === "split") h += '<div class="msg warn"><b>Trader\'lar bölünmüş:</b> ' + g.S.length + ' short, ' + g.L.length + ' long. Geçmiş testte bu tür sinyaller kazandırmadı.</div>';
+    h += market(g);
     h += sizeBox(g);
     h += ptable(g[g.side].concat(g[g.side === "L" ? "S" : "L"]), true, g.S.length && g.L.length);
     if (hi.length) { var m = Math.max.apply(null, hi.map(function (p) { return p.lev; }));
@@ -744,6 +778,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer. Bu ekranda, en az ' + R.min_traders + ' kişi aynı yöndeyken ters yönde hiç kimse yoksa paritenin altında da görünür.</li>' +
       '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
       '<li><b>👑</b> BTC\'de 🏅 şartını sağlıyor ya da tacı sen verdin. <b>✅</b> ANT\'te başarılı: en az 5 işlem, en az %60 kazanç, net kâr. <b>🤴</b> ANT\'te başarılı ve BTC\'de de işlemlerinin yarısından fazlasını kazanıp net kârda.</li>' +
+      '<li><b>24s</b> son 24 saatteki fiyat değişimi. Çoğunluğun tersine en az %' + AGAINST * 100 + ' gittiyse ⚠️ çıkar. <b>Funding</b> yıllık orandır: artıysa long, eksiyse short taraf öder.</li>' +
       '<li><b>Bağladığı bakiye</b>, pozisyon için ayırdığı teminattır. Kaldıraçla çarpınca pozisyonun bakiyesine göre büyüklüğünü verir.</li></ul></details>';
     return h;
   }
