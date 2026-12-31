@@ -385,6 +385,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
        (%25, %50, %75), büyütme son bildirilen boyuta göre her grow_step (%50) artışta bir kez yazılır.
     4) Güçlü sinyal (⭐): o yöndekiler ters yöndekilerin en az strong_ratio katı VE yeni açanın pozisyonu hesap değerinin en az
        strong_share'i. Bölünmüş durumlar uyarı, high_lev ve üstü kaldıraçlar not olarak yazılır.
+       💎: yeni açan "nadir ama isabetli" ise (rare_ok) bildirim bu başlıkla başlar.
     5) Bildirimi gitmiş bir sinyalde o yönde min_traders'tan az kişi kalınca "sinyal bitti" bildirimi gider. Sinyal kaydı: card_* fonksiyonları.
     Kırıntılar sayılmaz: yeni pozisyon min_usd'ye ulaşınca "açıldı", dust_usd'nin altına inince "kapandı" sayılır.
     opened: bu çalışmada açılanlar, {(adres, varlık)}.
@@ -476,7 +477,7 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
     def row(a, p, t, new, coin):
         sk = skill_of(state, a, coin)
         return (f"{'🆕' if new else '•'} {link(a, label_of(state, a))} · {ago_text(t, now_ms)}\n   {terms(a, p)}"
-                + (f"\n   {skill_line(coin, sk)}" if sk else ""))
+                + (f"\n   {skill_line(coin, sk)}" if sk else "") + (f"\n   {rare_line(rr)}" if (rr := rare_of(state, a)) else ""))
 
     mid_of = lambda v: (sorted(v)[(len(v) - 1) // 2] + sorted(v)[len(v) // 2]) / 2
 
@@ -584,6 +585,9 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
                      f"🎯 <b>YÜKSEK İHTİMALLİ POZ: {n} trader {name(coin)} {yon(sd)}</b>"]
         else:
             lines = [f"🏛 <b>Kripto dışı: {name(coin)} {yon(sd)}</b>" if single(coin) else f"🆕 <b>Yeni pozisyon: {name(coin)} {yon(sd)}</b>"]
+        rare = [a for a in new if rare_of(state, a)]
+        if rare:                                   # telefonda ilk satırda görünsün
+            lines.insert(0, f"💎 <b>NADİR AMA İSABETLİ TRADER POZ AÇTI: {e(', '.join(a[:6] for a in rare))}</b>")
         for a, _, _ in g:
             if joint or a in new:
                 follow(a, coin)
@@ -939,6 +943,94 @@ def refresh_skill(state: dict, db: dict, now_ms: int, base: dict, fetch) -> list
     return out
 
 
+# --- Nadir ama isabetli trader (💎): son RARE_DAYS günde ayda ortalama en fazla RARE_MONTH pozisyon açan, kapattığı en az
+#     RARE_MIN işlemin en az RARE_RATE'ini kazanan ve net kârda olanlar (bütün pariteler birlikte, masraf düşülmüş).
+RARE_DAYS, RARE_MONTH, RARE_MIN, RARE_RATE = 90, 15, 5, 0.65
+RARE_WEIGHT = 300             # bir çalışmada bu kadar API ağırlığı harcanınca kalanlar sonraki çalışmaya kalır
+RARE_EVERY = 24 * 3_600_000   # her trader günde bir ölçülür
+
+
+def rare_count(fills: list) -> tuple[int, int, int, float]:
+    """(açılan, kapanan, kazanan, net kâr). 100 $'a hiç ulaşmayan kırıntılar sayılmaz. Dönemden önce açılıp dönemde kapananlar
+    kapananlara girer, açılanlara girmez."""
+    live, opened, closed, won, net = {}, 0, 0, 0, 0.0
+    for x in sorted(fills, key=lambda x: x["time"]):
+        c = str(x.get("coin") or "")
+        if not c or c[0] in "@#" or "/" in c:                # spot
+            continue
+        prev, sz = float(x["startPosition"]), float(x["sz"]) * (1 if x["side"] == "B" else -1)
+        now, usd_ = prev + sz, float(x.get("px") or 0)
+        tol = 1e-9 * max(1.0, abs(prev), abs(sz))
+        z0, z1 = abs(prev) <= tol, abs(now) <= tol
+        flip = not z0 and not z1 and (prev > 0) != (now > 0)
+        t = live.get(c)
+        if z0 or t is None:                                  # [yeni mi, en büyük tutar, kâr]
+            t = live[c] = [z0, abs(prev) * usd_, 0.0]
+        t[2] += float(x.get("closedPnl") or 0) - float(x.get("fee") or 0)
+        t[1] = max(t[1], (abs(prev) if flip else abs(now)) * usd_)
+        if z1 or flip:
+            del live[c]
+            if t[1] >= 100:
+                opened += t[0]
+                closed += 1
+                won += t[2] > 0
+                net += t[2]
+        if flip:
+            live[c] = [True, abs(now) * usd_, 0.0]
+    opened += sum(1 for t in live.values() if t[0] and t[1] >= 100)
+    return opened, closed, won, net
+
+
+def rare_ok(r: dict | None) -> bool:
+    return bool(r) and r["d"] >= 30 and r["n"] >= RARE_MIN and r["w"] / r["n"] >= RARE_RATE and r["p"] > 0 and r["o"] * 30 / r["d"] <= RARE_MONTH
+
+
+def rare_of(state: dict, a: str) -> dict | None:
+    r = (state.get("rare") or {}).get(a)
+    return r if rare_ok(r) else None
+
+
+def rare_line(r: dict) -> str:
+    return (f"💎 Nadir ama isabetli: son {'3 ayda' if r['d'] >= 85 else str(r['d']) + ' günde'} {r['n']} işlemde {r['w']} kazanç "
+            f"(%{round(r['w'] / r['n'] * 100)}), ayda yaklaşık {max(1, round(r['o'] * 30 / r['d']))} poz açıyor")
+
+
+def refresh_rare(state: dict, now_ms: int, fetch) -> None:
+    """Ne kadar sık pozisyon açtığını ve isabetini ölçer: state["rare"] = {adres: {"t": ms, "d": gün, "o": açılan, "n": kapanan,
+    "w": kazanan, "p": net kâr}}. fetch(adres, başlangıç ms) -> kayıtlar (eskiden yeniye, sayfalı)."""
+    out = state.setdefault("rare", {})
+    for a in [a for a in out if a not in state["roles"]]:
+        del out[a]
+    begin = WEIGHT["used"]
+    for a in sorted(actives(state), key=lambda a: (out.get(a) or {}).get("t", 0)):
+        old = out.get(a)
+        if old and now_ms - old["t"] < RARE_EVERY or WEIGHT["used"] - begin >= RARE_WEIGHT:
+            break
+        try:
+            t0, xs, seen = now_ms - RARE_DAYS * 86_400_000, [], set()
+            at = t0
+            for pages in range(1, 14):
+                page = fetch(a, at)
+                fresh = [x for x in page if (k := (x["time"], x.get("tid"), x.get("oid"), x.get("coin"), x.get("startPosition"))) not in seen and not seen.add(k)]
+                xs += fresh
+                if not fresh or rare_count(xs)[0] > RARE_MONTH * RARE_DAYS / 30:    # bitti ya da zaten sık açıyor
+                    break
+                at = max(x["time"] for x in page)            # aynı andaki kayıtlar bölünmüş olabilir: tekrar okunur, yinelenen atılır
+            else:
+                raise RuntimeError("kayıtlar bitmedi")
+            days = RARE_DAYS
+            if len(xs) >= 9000 or pages > 5:                 # Hyperliquid yalnızca son 10.000 kaydı verir: gerçek dönem daha kısa olabilir
+                days = min(days, (now_ms - min(x["time"] for x in xs)) / 86_400_000)
+            hist = (state["metrics"].get(a) or {}).get("history_days")
+            days = min(days, hist) if hist else days
+            o, n, w, p = rare_count(xs)
+            out[a] = {"t": now_ms, "d": round(days), "o": o, "n": n, "w": w, "p": round(p)}
+        except Exception as ex:
+            print(f"[uyarı] {a[:8]} pozisyon sıklığı ölçülemedi: {ex}", file=sys.stderr)
+            out[a] = {**(old or {"d": 0, "o": 0, "n": 0, "w": 0, "p": 0}), "t": now_ms - RARE_EVERY + 3_600_000}   # bir saat sonra yeniden
+            break
+
+
 def change_message(notes: list[str]) -> str:
     return "🔁 <b>Liste değişikliği</b>\n\n" + "\n\n".join(notes)
 
@@ -1042,6 +1134,10 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
                 tg.send(m + "\n\n" + DISCLAIMER)
         except Exception as ex:               # ölçüm hatası takibi durdurmasın
             print(f"[uyarı] işlem performansı: {ex}", file=sys.stderr)
+        try:
+            refresh_rare(state, now_ms, paged)
+        except Exception as ex:
+            print(f"[uyarı] pozisyon sıklığı: {ex}", file=sys.stderr)
         wapi = type("Api", (), {})()
         wapi.candles = candles
         wapi.leaderboard, wapi.portfolio, wapi.fills, wapi.fills_since = fetch_leaderboard, fetch_portfolio, fetch_fills, paged

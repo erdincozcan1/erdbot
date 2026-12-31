@@ -340,7 +340,7 @@ function panelData(state, cfg, mids, ctx) {
     meta: { last_run: state.last_run || null, now: new Date().toISOString() },
     traders: roster(state, cfg).map(([a, r]) => ({ a, label: r.label || a.slice(0, 8), metrics: met((state.metrics || {})[a]),
                                                    trader_equity: ((state.snapshots || {})[a] || {}).equity ?? null,
-                                                   since: r.since || null, board: (state.board || {})[a] || null, skill: (state.skill || {})[a] || null, crown: crowns.has(a) })),
+                                                   since: r.since || null, board: (state.board || {})[a] || null, skill: (state.skill || {})[a] || null, rare: (state.rare || {})[a] || null, crown: crowns.has(a) })),
     changes: (((state.rotation || {}).changes) || []).slice(-80).reverse().map(c => ({ t: c[0], kind: c[1], a: c[2], label: c[3] || null })),
     candidates: state.candidates || null,
   };
@@ -605,10 +605,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     }).catch(function () { if (!data) fail('<b>Bağlantı kurulamadı</b>İnterneti kontrol edip sayfayı yenile.'); });
   }
 
-  var SK = {}, CR = {};
+  var SK = {}, CR = {}, RA = {};
   var TABS = [["sig", "Sinyaller"], ["tr", "Trader'lar"], ["rank", "Sıralama"], ["new", "Adaylar"]];
   function render() {
-    SK = {}; CR = {}; data.traders.forEach(function (t) { SK[t.a] = t.skill || {}; CR[t.a] = t.crown; });
+    SK = {}; CR = {}; RA = {}; data.traders.forEach(function (t) { SK[t.a] = t.skill || {}; CR[t.a] = t.crown; RA[t.a] = rareOk(t.rare) ? t.rare : null; });
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = "sig";
     var lr = data.meta.last_run, mins = lr ? (Date.now() - Date.parse(lr)) / 60000 : 1e9, st = mins < 15 ? "" : mins < 90 ? " stale" : " dead";
     var h = '<div class="top"><div class="wrap"><div class="fresh' + st + '"><i></i>' + (lr ? "Bot " + ago(lr) + " çalıştı" : "Bot henüz çalışmadı") + '</div>' + brand() +
@@ -668,6 +668,9 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     return crown || good(b) ? "👑 " : "";
   }
   function iconOf(a) { return iconFor((SK[a] || {}).c || {}, CR[a]); }
+  // Nadir ama isabetli (hl_watcher.py rare_ok ile aynı kural): ayda en fazla 15 pozisyon, en az 5 işlem, en az %65 kazanç, net kâr
+  function rareOk(r) { return !!r && r.d >= 30 && r.n >= 5 && r.w / r.n >= 0.65 && r.p > 0 && r.o * 30 / r.d <= 15; }
+  function rareText(r) { return "son " + (r.d >= 85 ? "3 ayda " : r.d + " günde ") + r.n + " işlemde " + r.w + " kazanç (" + rate([r.n, r.w]) + "), ayda yaklaşık " + Math.max(1, Math.round(r.o * 30 / r.d)) + " poz"; }
   function rate(r) { return "%" + Math.round(r[1] / r[0] * 100); }
   function short(c) { return esc(c.split(":").pop()); }
   function yon(s) { return s === "L" ? "long" : "short"; }
@@ -750,7 +753,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     var cnt = {}; data.signals.list.forEach(function (p) { var k = p.c + p.side; cnt[k] = (cnt[k] || 0) + 1; });
     h += '<section><header><div><h2>Yeni pozisyonlar' + (rec.length ? ' (' + rec.length + ')' : "") + '</h2>' + (since ? '<p class="note">' + new Date(since).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ' sonrasında açılanlar. Telegram yalnızca bunları takip eder.</p>' : "") + '</div></header>' +
       (rec.length ? '<div class="feed">' + rec.slice(0, 5).map(function (p) {
-        return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı' + (cnt[p.c + p.side] >= R.min_traders ? ' <span class="newtag">🎯 yüksek ihtimalli</span>' : "") + (skillOf(p.a, p.c) ? ' <span class="newtag">🏅 bu paritede başarılı</span>' : "") + (p.tr ? ' <span class="newtag">Telegram takip ediyor</span>' : "") + '<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '. Bu yönde ' + cnt[p.c + p.side] + ' trader var.</p></div></div>'; }).join("") + '</div>' +
+        return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı' + (cnt[p.c + p.side] >= R.min_traders ? ' <span class="newtag">🎯 yüksek ihtimalli</span>' : "") + (skillOf(p.a, p.c) ? ' <span class="newtag">🏅 bu paritede başarılı</span>' : "") + (RA[p.a] ? ' <span class="newtag">💎 nadir ama isabetli trader</span>' : "") + (p.tr ? ' <span class="newtag">Telegram takip ediyor</span>' : "") + '<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '. Bu yönde ' + cnt[p.c + p.side] + ' trader var.</p></div></div>'; }).join("") + '</div>' +
         (rec.length > 5 ? '<p class="note">En yeni 5 tanesi gösteriliyor.</p>' : "") : '<div class="empty"><b>Henüz yeni pozisyon açan yok</b>Biri açınca burada görünür.</div>') + '</section>';
     var N = G.map(function (g) { return { g: g, x: nearOf(g) }; }).filter(function (v) { return v.x; }), T = N.filter(function (v) { return v.x.tie; });
     N = N.filter(function (v) { return !v.x.tie; }).sort(function (a, b) { return (b.x.ok ? 1 : 0) - (a.x.ok ? 1 : 0) || b.x.w[b.x.s].length - a.x.w[a.x.s].length || b.g.n - a.g.n; });
@@ -797,14 +800,14 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
       '<section><header><h2>Listedekiler</h2><label class="note">Sırala <select id="tsort">' + Object.keys(S).map(function (k) { return '<option value="' + k + '"' + (k === tsort ? " selected" : "") + '>' + S[k][0] + '</option>'; }).join("") + '</select></label></header><div class="sheet"><div class="t-head" aria-hidden="true"><span>Trader</span><span>Son 3 ay</span><span>Bakiyesi</span><span>Açık kâr/zarar</span><span>Pozisyon</span><span>Kaldıraç</span></div>' +
       L.map(function (x) {
         var t = x.t, m = x.m;
-        return '<details class="t-row"' + det("t" + t.a) + '><summary><div><span class="id">' + id(t.a) + '</span>' + (x.w.length ? '<br><span class="badge">' + x.w.map(esc).join(", ") + '</span>' : "") + (x.g.length ? '<br><span class="badge gold">🏅 ' + x.g.slice(0, 4).map(short).join(", ") + (x.g.length > 4 ? " +" + (x.g.length - 4) : "") + '</span>' : "") + '</div>' +
+        return '<details class="t-row"' + det("t" + t.a) + '><summary><div><span class="id">' + id(t.a) + '</span>' + (x.w.length ? '<br><span class="badge">' + x.w.map(esc).join(", ") + '</span>' : "") + (x.g.length ? '<br><span class="badge gold">🏅 ' + x.g.slice(0, 4).map(short).join(", ") + (x.g.length > 4 ? " +" + (x.g.length - 4) : "") + '</span>' : "") + (RA[t.a] ? '<br><span class="badge gold">💎 nadir ama isabetli</span>' : "") + '</div>' +
           '<div class="c"><small>Son 3 ay</small>' + col(m.ret_90, pct(m.ret_90, 0)) + '</div><div class="c"><small>Bakiyesi</small>' + usd(x.eq) + '</div>' +
           '<div class="c"><small>Açık kâr/zarar</small>' + (x.ps.length ? col(x.pnl, usd(x.pnl, true)) : '<span class="muted">pozisyon yok</span>') + '</div>' +
           '<div class="c hide"><small>Pozisyon</small>' + x.ps.length + '</div><div class="c hide"><small>Kaldıraç</small>' + num(x.lev, 1) + 'x</div><span class="chev" aria-hidden="true">›</span></summary><div class="in">' +
           '<dl class="facts">' + [["Sharpe", num(m.sharpe, 2)], ["En kötü ayı", pct(m.worst_month, 0)], ["Son 12 ay", pct(m.ret_365, 0)], ["Kârlı ay oranı", m.profitable_share == null ? "–" : "%" + Math.round(m.profitable_share * 100)],
             ["Geçmişi", m.history_days ? Math.round(m.history_days / 30.4) + " ay" : "–"], ["Toplam kaldıraç", num(x.lev, 1) + "x"]].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join("") + '</dl>' +
           (x.ps.length ? ptable(x.ps.slice(0, 25), false) + (x.ps.length > 25 ? '<p class="note">En büyük 25 pozisyon gösteriliyor, toplam ' + x.ps.length + '.</p>' : "") : "") +
-          perf(x.c) +
+          (RA[t.a] ? '<p class="note">💎 <b>Nadir ama isabetli:</b> ' + rareText(RA[t.a]) + '.</p>' : "") + perf(x.c) +
           '<p>' + out(t.a, "Hyperdash\'te aç") + '</p></div></details>'; }).join("") + '</div></section>' +
       (data.changes.length ? '<section><header><h2>Son liste değişiklikleri</h2></header>' + changes() + '</section>' : "");
   }
