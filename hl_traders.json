@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 15900,
+  "paper_capital_usd": 15600,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 53,
+    "slots": 52,
     "bench_max": 36,
     "discovery": {
       "enabled": false
@@ -23,11 +23,6 @@
     }
   },
   "traders": [
-    {
-      "address": "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2",
-      "label": "0x7f1e (yüksek risk)",
-      "pin": true
-    },
     {
       "address": "0x8230cf5bc3de7f18889fabdb8e649b3c45ff3650",
       "label": "0x8230 (yüksek risk)",
