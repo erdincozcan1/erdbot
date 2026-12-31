@@ -1,5 +1,5 @@
 {
-  "paper_capital_usd": 13500,
+  "paper_capital_usd": 12900,
   "max_leverage": 10,
   "fee_pct": 0.095,
   "slippage_pct": 0.05,
@@ -13,7 +13,7 @@
   "size_lev_cap": 5,
   "copy_existing": false,
   "rotation": {
-    "slots": 45,
+    "slots": 43,
     "bench_max": 36,
     "discovery": {
       "enabled": false
@@ -26,11 +26,6 @@
     {
       "address": "0x4101ce19ee81f24da894976e585f1e79119dbd93",
       "label": "0x4101",
-      "pin": true
-    },
-    {
-      "address": "0xe0afe5de6831901db80d7ca9d17475f78b1a870c",
-      "label": "0xe0af",
       "pin": true
     },
     {
@@ -126,11 +121,6 @@
     {
       "address": "0xd65ac35cd234c8718b876ab304fa56c8995e387f",
       "label": "0xd65a (yüksek risk)",
-      "pin": true
-    },
-    {
-      "address": "0x8c610485cc9543e5a09d7e7bad05af0171b9deea",
-      "label": "0x8c61 (yüksek risk)",
       "pin": true
     },
     {
