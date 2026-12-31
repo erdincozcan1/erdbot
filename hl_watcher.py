@@ -1126,9 +1126,9 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
             _throttle(80)                     # dolu sayfa yaklaşık 120 ağırlık; post() bunun 40'ını sayıyor
             return fetch_fills_since(a, t)
         def candles(coin, t0, t1):
-            _throttle(10)                     # 90 günlük 4 saatlik mum yaklaşık 30 ağırlık; post() bunun 20'sini sayıyor
+            _throttle(36)                     # 90 günlük saatlik mum yaklaşık 56 ağırlık; post() bunun 20'sini sayıyor
             return [(int(k["t"]), float(k["h"]), float(k["l"]), float(k["c"])) for k in
-                    post({"type": "candleSnapshot", "req": {"coin": coin, "interval": "4h", "startTime": int(t0), "endTime": int(t1)}})]
+                    post({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1h", "startTime": int(t0), "endTime": int(t1)}})]
         try:
             for m in refresh_skill(state, db, now_ms, load_json(SKILL_BASE_PATH, {}), paged):
                 tg.send(m + "\n\n" + DISCLAIMER)
