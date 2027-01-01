@@ -1,0 +1,25 @@
+🧪 Aylık sistem testi (15,505 hesap, sıralama listesinin %37'i)
+Botun bugünkü kuralları geçmişte 7 tarihte uygulandı, sonraki 6 ay ölçüldü.
+Uygun aday sayısı (dönem başına): 29, 38, 43, 42, 47, 55, 61 · Sharpe ≥ 2: 11, 16, 17, 15, 12, 13, 20
+
+1) Kaç trader? (örneklemdeki N, tüm piyasada yaklaşık N ÷ örneklem oranı)
+N= 5 (~14 gerçek): ort +%20.3 · en kötü dönem +%10.0 · ort düşüş −%4.4 · 7/7 dönem
+N= 8 (~22 gerçek): ort +%23.3 · en kötü dönem −%9.9 · ort düşüş −%5.7 · 7/7 dönem
+N=10 (~27 gerçek): ort +%18.9 · en kötü dönem −%13.0 · ort düşüş −%7.2 · 7/7 dönem
+N=12 (~32 gerçek): ort +%22.2 · en kötü dönem −%9.5 · ort düşüş −%6.7 · 5/7 dönem
+N=15: yeterli aday yok (3/7 dönem)
+N=20: yeterli aday yok (0/7 dönem)
+
+2) Sharpe dilimlerine göre sonraki 6 ay
+Sharpe < 1: n=58 · medyan +%2.1 · zararda %40 · %20+ kayıp %16
+Sharpe 1–2: n=153 · medyan +%0.6 · zararda %48 · %20+ kayıp %22
+Sharpe 2–3: n=72 · medyan +%11.0 · zararda %28 · %20+ kayıp %15
+Sharpe ≥ 3: n=32 · medyan +%18.4 · zararda %16 · %20+ kayıp %6
+
+3) Botun seçimi (Sharpe eşiği + sıralama), kurallardan geçen havuzdan rastgele seçilen aynı sayıda trader'a göre ortalama +%5.8 (5/7 dönem daha iyi)
+
+Öneri
+• En iyi sonuç ~22 trader'la alındı; kadro 45. Kadroyu küçültmeyi düşün (hl_traders.json → rotation.slots).
+• Sharpe ≥ 2 eşiği hâlâ ayrıştırıyor; değişiklik gerekmiyor.
+Kurallar otomatik değişmez. Geçmiş sonuç geleceği garanti etmez.
+Simülasyondur, yatırım tavsiyesi değildir.
