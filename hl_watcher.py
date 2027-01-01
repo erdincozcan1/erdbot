@@ -2,7 +2,7 @@
 """
 Astral: Hyperliquid trader takip ve sinyal botu
 -----------------------------------------------
-GitHub Actions'ta 5 dakikada bir çalışır. Hiç işlem açmaz, hiçbir cüzdana bağlanmaz.
+GitHub Actions'ta 5 dakikada bir başlar, her seferinde yaklaşık 100 saniye arayla 3 kez bakar (2 dakikadan sık). Hiç işlem açmaz, hiçbir cüzdana bağlanmaz.
 
 - hl_traders.json'daki trader'ların Hyperliquid pozisyonlarını okur (herkese açık API). Listeyi yalnızca o dosya belirler;
   bot kendiliğinden kimseyi eklemez ya da çıkarmaz.
@@ -1161,6 +1161,38 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
     state["last_run"] = iso()           # panel "son güncelleme" için
 
 
+# Bir çalışmada kaçıncı saniyelerde bakılacağı. Çalışma 5 dakikada bir başladığı için iki bakış arası yaklaşık 100 saniye olur.
+# Kayıt (commit) çalışmanın sonunda bir kez yapılır; bildirimler her bakışta hemen gider.
+CHECKS = (0, 100, 200)
+FAIL_WARN = 10                # art arda bu kadar başarısız bakışta (yaklaşık 15 dakika) Telegram'a haber verilir
+
+
+def checks_for(event: str | None, last_run: str | None) -> tuple:
+    """GitHub'ın kendi zamanlayıcısı yedektir: bot az önce çalıştıysa yalnızca bir kez bakar, gereksiz yere beklemez."""
+    try:
+        recent = now_ist() - dt.datetime.fromisoformat(last_run) < dt.timedelta(minutes=6)
+    except (TypeError, ValueError):
+        recent = False
+    return CHECKS[:1] if event == "schedule" and recent else CHECKS
+
+
+def check_once(cfg: dict, state: dict, tg, db: dict | None, deadline: float) -> None:
+    """Bir bakış: pozisyonları okur, bildirimleri gönderir, durumu dosyaya yazar. Hata takibi durdurmaz."""
+    WEIGHT["used"] = 0                                    # ölçümlerin sorgu payı her bakışta yeniden başlar
+    try:
+        run(cfg, state, tg, db, deadline)
+        if state["fail_count"] >= FAIL_WARN:
+            tg.send("✅ Hyperliquid bağlantısı yeniden kuruldu, takip sürüyor.")
+        state["fail_count"] = 0
+    except Exception as ex:
+        state["fail_count"] = state.get("fail_count", 0) + 1
+        print(f"[hata] {ex}", file=sys.stderr)
+        if state["fail_count"] == FAIL_WARN:
+            tg.send(f"⚠️ Bot yaklaşık 15 dakikadır veri okuyamıyor: {e(str(ex)[:200])}\nDenemeye devam ediyor.")
+    finally:
+        STATE_PATH.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def main() -> int:
     cfg = load_json(CONFIG_PATH, None)
     if not cfg:
@@ -1177,26 +1209,21 @@ def main() -> int:
     state = load_json(STATE_PATH, None) or init_state()
     migrate(state)
     db = scan_mod.load(DB_PATH) if scan_mod.merged(cfg["_rot"])["enabled"] or weekly_mod.merged(cfg)["enabled"] else None
-    before = json.dumps(state, sort_keys=True)
+    plan = checks_for(os.environ.get("GITHUB_EVENT_NAME"), state.get("last_run"))
     try:
-        run(cfg, state, tg, db, started + scan_mod.merged(cfg["_rot"])["run_seconds"])
-        if state["fail_count"] >= 4:
-            tg.send("✅ Hyperliquid bağlantısı yeniden kuruldu, takip sürüyor.")
-        state["fail_count"] = 0
-    except Exception as ex:
-        state["fail_count"] = state.get("fail_count", 0) + 1
-        print(f"[hata] {ex}", file=sys.stderr)
-        if state["fail_count"] == 4:
-            tg.send(f"⚠️ Son 4 çalışma başarısız oldu: {e(str(ex)[:200])}\nBot denemeye devam ediyor.")
+        for i, at in enumerate(plan):
+            late = time.time() - started
+            if i and late > CHECKS[-1] + 30:              # önceki bakış uzadı: kalanı bir sonraki çalışma yapar
+                break
+            time.sleep(max(0.0, at - late))
+            # haftalık tarama bir sonraki bakışa yer bırakır
+            check_once(cfg, state, tg, db, started + (plan[i + 1] - 5 if i + 1 < len(plan) else at + 25 if len(plan) > 1 else 170))
     finally:
         if db is not None:
             try:
                 scan_mod.save(DB_PATH, db)
             except Exception as ex:
                 print(f"[uyarı] aday veritabanı kaydedilemedi: {ex}", file=sys.stderr)
-        after = json.dumps(state, sort_keys=True)
-        if after != before:
-            STATE_PATH.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     errors = getattr(tg, "errors", [])
     print(f"Telegram: {getattr(tg, 'sent', 0)} mesaj gönderildi, {len(errors)} hata. API ağırlığı: {WEIGHT['used']}")
     if errors:
