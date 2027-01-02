@@ -2,6 +2,7 @@
  * Hyperliquid takip botu — anlık komut yanıtlayıcı (Cloudflare Worker)
  *
  * Telegram'da /durum, /siralama veya /adaylar yazınca birkaç saniye içinde cevap verir.
+ * /incele <adres> GitHub'daki "Adres incele" iş akışını başlatır; rapor 1-3 dakika içinde ayrı mesaj olarak gelir.
  * GitHub deposundaki hl_state.json ve hl_traders.json dosyalarını okur,
  * trader'ların pozisyonlarını Hyperliquid'in o anki fiyatlarıyla değerler ve siteyi (panel) sunar.
  * Hiç işlem açmaz; sadece okur ve mesaj gönderir.
@@ -121,7 +122,7 @@ export default {
       try { update = await request.json(); } catch { return new Response("ok"); }
       const msg = update.message || {};
       const chatId = String((msg.chat || {}).id || "");
-      const text = String(msg.text || "").trim().split("@")[0].toLowerCase();
+      const text = String(msg.text || "").trim().toLowerCase().replace(/^(\/[^\s@]+)@\S+/, "$1");
       if (chatId !== String(env.TELEGRAM_CHAT_ID)) {
         console.log("Başka bir sohbetten mesaj geldi, yok sayıldı. Gelen chat id:", chatId);
         return new Response("ok");
@@ -129,7 +130,9 @@ export default {
       if (!text.startsWith("/")) return new Response("ok");
 
       try {
-        if (text === "/durum" || text === "/adaylar" || text === "/siralama" || text === "/sıralama") {
+        if (/^\/incele(\s|$)/.test(text)) {
+          await send(env, await inspectCommand(env, text));
+        } else if (text === "/durum" || text === "/adaylar" || text === "/siralama" || text === "/sıralama") {
           const { cfg, state } = await loadRepo(env);
           if (!state) {
             await send(env, "Henüz kayıt yok. GitHub'daki bot ilk kez çalıştıktan sonra tekrar dene.");
@@ -139,7 +142,7 @@ export default {
             else await send(env, statusText(state, cfg, await fetchMids(cfg.dexes || [""])) + "\n\n" + DISCLAIMER);
           }
         } else {
-          await send(env, "Komutlar: /durum · /siralama · /adaylar\nCevaplar birkaç saniye içinde gelir. " +
+          await send(env, "Komutlar: /durum · /siralama · /adaylar · /incele 0x...\nCevaplar birkaç saniye içinde gelir. " +
                           "Trader hareketleri GitHub botu tarafından birkaç dakikada bir işlenir.");
         }
       } catch (err) {
@@ -154,8 +157,8 @@ export default {
 
 // ------------------------------------------------------------------ yardımcılar
 
-async function dispatchWorkflow(env) {
-  const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/hl_watch.yml/dispatches`, {
+async function dispatchWorkflow(env, file = "hl_watch.yml", inputs = undefined) {
+  const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${file}/dispatches`, {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
@@ -163,10 +166,30 @@ async function dispatchWorkflow(env) {
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "hl-watch-worker",
     },
-    body: JSON.stringify({ ref: "main" }),
+    body: JSON.stringify({ ref: "main", inputs }),
   });
   if (r.status !== 204) console.log("GitHub tetikleme başarısız:", r.status, await r.text());
   return r.status;
+}
+
+// /incele <adres>: en fazla 3 adres. Listedeki ya da aday listesindeki trader'lar kısa adla da yazılabilir (ör. 0x888e).
+async function inspectCommand(env, text) {
+  let list = [...new Set((text.match(/0x[0-9a-f]{40}(?![0-9a-f])/g) || []))];
+  if (!list.length) {
+    const short = [...new Set(text.match(/0x[0-9a-f]{4,39}(?![0-9a-f])/g) || [])];
+    if (!short.length) return "Adresi de yaz: <code>/incele 0x...</code>\nHyperdash bağlantısı da olur. Listendeki trader'lar için kısa ad yeter, ör. /incele 0x888e";
+    const { state } = await loadRepo(env), st = state || {};
+    const known = [...new Set([...Object.keys(st.roles || {}), ...(((st.candidates || {}).top) || []).map(x => x.a)])];
+    for (const k of short) {
+      const hit = known.filter(a => a.startsWith(k));
+      if (hit.length !== 1) return hit.length ? `${k} ile başlayan birden fazla trader var, tam adresi yaz.` : `${k} listende yok, tam adresi yaz (0x ile başlayan 42 karakter).`;
+      if (!list.includes(hit[0])) list.push(hit[0]);
+    }
+  }
+  const extra = list.length > 3; list = list.slice(0, 3);
+  const st = await dispatchWorkflow(env, "hl_inspect.yml", { adres: list.join(",") });
+  if (st !== 204) return `⚠️ İnceleme başlatılamadı (GitHub ${st}). Birkaç dakika sonra yeniden dene.`;
+  return `🔎 ${list.map(a => a.slice(0, 6)).join(", ")} inceleniyor. Rapor 1-3 dakika içinde gelir.` + (extra ? "\nTek seferde en fazla 3 adres incelenir, ilk 3'ü alındı." : "");
 }
 
 // Ayarlara yanlışlıkla eklenen boşluk/satır sonlarını temizler (en sık hata sebebi)
@@ -301,7 +324,7 @@ function json(obj, status = 200) {
 function signalData(state, cfg, mids) {
   const al = Object.assign({ min_traders: 3, strong_ratio: 2, strong_share: 0.05, high_lev: 10, card_cost: 0.0029, min_usd: 100,
                               size_min: 0.02, size_big: 0.10 }, cfg.consensus || {});
-  const sg = state.signals || {}, small = new Set(sg.small || []), list = [];
+  const sg = state.signals || {}, small = new Set(sg.small || []), crumbs = new Set(sg.crumbs || []), list = [];
   for (const [a, r] of Object.entries(state.roles || {})) {
     if (r.role !== "active") continue;
     const s = (state.snapshots || {})[a];
@@ -314,7 +337,7 @@ function signalData(state, cfg, mids) {
                   ret: p.entry ? (mark / p.entry - 1) * Math.sign(p.szi) : 0, pnl: p.szi * (mark - p.entry), lev: p.lev || 1,
                   mg: s.equity > 0 ? (p.margin || p.value / (p.lev || 1)) / s.equity : null, sh: s.equity > 0 ? value / s.equity : null,
                   t: mem && mem[1] ? mem[1] : null,
-                  nw: !!(sg.since && mem && mem[1] >= sg.since), tr: k in (sg.told || {}) });
+                  nw: !!(sg.since && mem && mem[1] >= sg.since), tr: k in (sg.told || {}), cr: crumbs.has(k) });   // cr: bakiyesine göre kırıntı, kişi sayımına girmez
     }
   }
   const card = sg.card || null;
@@ -643,8 +666,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   function groups() {
     var R = data.signals.rules, by = {}, star = {};
     data.signals.list.forEach(function (p) {
-      var g = by[p.c] || (by[p.c] = { c: p.c, coin: p.coin, xyz: p.xyz, mark: p.mark, L: [], S: [] });
-      g[p.side].push(p);
+      var g = by[p.c] || (by[p.c] = { c: p.c, coin: p.coin, xyz: p.xyz, mark: p.mark, L: [], S: [], cr: [] });
+      (p.cr ? g.cr : g[p.side]).push(p);
     });
     ((data.signals.card || {}).open || []).forEach(function (x) { if (x.g) star[x.k] = x; });
     return Object.keys(by).map(function (c) {
@@ -727,7 +750,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     if (g.type === "split") h += '<div class="msg warn"><b>Trader\'lar bölünmüş:</b> ' + g.S.length + ' short, ' + g.L.length + ' long. Geçmiş testte bu tür sinyaller kazandırmadı.</div>';
     h += market(g);
     h += sizeBox(g);
-    h += ptable(g[g.side].concat(g[g.side === "L" ? "S" : "L"]), true, g.S.length && g.L.length);
+    h += ptable(g[g.side].concat(g[g.side === "L" ? "S" : "L"], g.cr), true, g.S.length && g.L.length || g.cr.length);
     if (hi.length) { var m = Math.max.apply(null, hi.map(function (p) { return p.lev; }));
       h += '<p class="note">Yüksek kaldıraç kullananlar var. ' + m + 'x ile girersen fiyatın yaklaşık %' + Math.round(100 / m) + ' terse gitmesi pozisyonunu siler.</p>'; }
     return h;
@@ -735,11 +758,11 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
   function ptable(l, who, sides) {
     var R = data.signals.rules, first = who ? "Trader" : "Parite";
     return '<table class="tb"><thead><tr><th>' + first + '</th><th>Giriş fiyatı</th><th>Kaldıraç</th><th>Bağladığı bakiye</th><th>Büyüklük</th><th>Girişten beri</th><th>Ne zaman açtı</th></tr></thead><tbody>' + l.map(function (p) {
-      return '<tr><td>' + (who ? out(p.a, id(p.a)) + (sides ? ' <span class="side ' + p.side + '">' + yon(p.side) + '</span>' : "") : '<b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span>') + (skillOf(p.a, p.c) ? '<small class="medal">🏅 ' + short(p.c) + ' paritesinde başarılı</small>' : "") + '</td>' +
+      return '<tr><td>' + (who ? out(p.a, id(p.a)) + (sides ? ' <span class="side ' + p.side + '">' + yon(p.side) + '</span>' : "") : '<b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span>') + (skillOf(p.a, p.c) ? '<small class="medal">🏅 ' + short(p.c) + ' paritesinde başarılı</small>' : "") + (who && p.cr ? '<small class="medal">küçük pozisyon, sayılmadı</small>' : "") + '</td>' +
         '<td data-l="Giriş">' + px(p.entry) + '</td><td data-l="Kaldıraç"' + (p.lev >= R.high_lev ? ' class="lev-hi"' : "") + '>' + num(p.lev, 0) + 'x</td><td data-l="Bakiye payı">' + share(p.mg) + '</td><td data-l="Büyüklük">' + usd(p.value) + '</td>' +
         '<td data-l="Girişten beri">' + col(p.ret, pct(p.ret)) + '</td><td data-l="Açılış">' + (p.nw ? '<span class="newtag">yeni</span> ' : "") + (p.t ? ago(p.t) : "daha önce") + '</td></tr>'; }).join("") + '</tbody></table>';
   }
-  function top(g) { return Math.max.apply(null, g.L.concat(g.S).map(function (p) { return p.value; })); }
+  function top(g) { return Math.max.apply(null, g.L.concat(g.S, g.cr).map(function (p) { return p.value; })); }
   function sigs() {
     var G = groups(), R = data.signals.rules, net = G.filter(function (g) { return g.type === "net"; }), split = G.filter(function (g) { return g.type === "split"; }),
       near = G.filter(function (g) { return g.type === "near"; }), few = G.filter(function (g) { return g.type === "few"; }).sort(function (a, b) { return top(b) - top(a); });
@@ -750,10 +773,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     var seg = '<div class="seg" role="group" aria-label="Göster">' + [["all", "Tümü"], ["crypto", "Kripto"], ["xyz", "Kripto dışı"]].map(function (f) {
       return '<button data-f="' + f[0] + '" aria-pressed="' + (f[0] === filt) + '">' + f[1] + '</button>'; }).join("") + '</div>';
     var since = data.signals.since, rec = data.signals.list.filter(function (p) { return (since ? p.nw : p.t) && (filt === "all" || (filt === "xyz") === p.xyz); }).sort(function (a, b) { return b.t - a.t; });
-    var cnt = {}; data.signals.list.forEach(function (p) { var k = p.c + p.side; cnt[k] = (cnt[k] || 0) + 1; });
+    var cnt = {}; data.signals.list.forEach(function (p) { if (p.cr) return; var k = p.c + p.side; cnt[k] = (cnt[k] || 0) + 1; });
     h += '<section><header><div><h2>Yeni pozisyonlar' + (rec.length ? ' (' + rec.length + ')' : "") + '</h2>' + (since ? '<p class="note">' + new Date(since).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ' sonrasında açılanlar. Telegram yalnızca bunları takip eder.</p>' : "") + '</div></header>' +
       (rec.length ? '<div class="feed">' + rec.slice(0, 5).map(function (p) {
-        return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı' + (cnt[p.c + p.side] >= R.min_traders ? ' <span class="newtag">🎯 yüksek ihtimalli</span>' : "") + (skillOf(p.a, p.c) ? ' <span class="newtag">🏅 bu paritede başarılı</span>' : "") + (RA[p.a] ? ' <span class="newtag">💎 nadir ama isabetli trader</span>' : "") + (p.tr ? ' <span class="newtag">Telegram takip ediyor</span>' : "") + '<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '. Bu yönde ' + cnt[p.c + p.side] + ' trader var.</p></div></div>'; }).join("") + '</div>' +
+        return '<div class="ev"><time>' + ago(p.t) + '</time><div>' + out(p.a, id(p.a)) + ' <b>' + esc(p.coin) + '</b> <span class="side ' + p.side + '">' + yon(p.side) + '</span> açtı' + (p.cr ? ' <span class="newtag">küçük pozisyon</span>' : (cnt[p.c + p.side] || 0) >= R.min_traders && cnt[p.c + p.side] >= R.strong_ratio * (cnt[p.c + (p.side === "L" ? "S" : "L")] || 0) ? ' <span class="newtag">🎯 yüksek ihtimalli</span>' : "") + (skillOf(p.a, p.c) ? ' <span class="newtag">🏅 bu paritede başarılı</span>' : "") + (RA[p.a] ? ' <span class="newtag">💎 nadir ama isabetli trader</span>' : "") + (p.tr ? ' <span class="newtag">Telegram takip ediyor</span>' : "") + '<p>Giriş ' + px(p.entry) + ', ' + num(p.lev, 0) + 'x, ' + usd(p.value) + '. Girişten beri ' + col(p.ret, pct(p.ret)) + '. Bu yönde ' + (cnt[p.c + p.side] || 0) + ' trader var.</p></div></div>'; }).join("") + '</div>' +
         (rec.length > 5 ? '<p class="note">En yeni 5 tanesi gösteriliyor.</p>' : "") : '<div class="empty"><b>Henüz yeni pozisyon açan yok</b>Biri açınca burada görünür.</div>') + '</section>';
     var N = G.map(function (g) { return { g: g, x: nearOf(g) }; }).filter(function (v) { return v.x; }), T = N.filter(function (v) { return v.x.tie; });
     N = N.filter(function (v) { return !v.x.tie; }).sort(function (a, b) { return (b.x.ok ? 1 : 0) - (a.x.ok ? 1 : 0) || b.x.w[b.x.s].length - a.x.w[a.x.s].length || b.g.n - a.g.n; });
@@ -769,9 +792,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 30px; }
     h += '<details class="help"' + det("help") + '><summary>Bu ekran nasıl okunur?</summary><ul>' +
       '<li><b>Rakamlar</b> o yönde kaç trader olduğunu gösterir. Solda short, sağda long açanlar vardır.</li>' +
       '<li><span class="chip l big">Dolu kutu</span> pozisyonu bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'i olan trader\'dır, yani ciddi girmiştir. <span class="chip l thin">Kesik çizgili</span> olanın pozisyonu küçüktür.</li>' +
-      '<li><b>⭐ Güçlü sinyal</b>, ' + R.strong_ratio + ' kat şartı sağlanırken biri bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'iyle yeni pozisyon açtığında oluşur. O yönde ' + R.min_traders + ' kişiden az kalınca biter.</li>' +
+      '<li><b>⭐ Güçlü sinyal</b>, ' + R.strong_ratio + ' kat şartı sağlanırken biri bakiyesinin en az %' + Math.round(R.strong_share * 100) + '\'iyle yeni pozisyon açtığında oluşur. O yönde ' + R.min_traders + ' kişiden az kalınca ya da trader\'lar bölününce biter.</li>' +
       '<li><b>Telegram</b> listedeki bir trader yeni pozisyon açınca haber verir, tek kişi bile olsa. Sonra o pozisyonun büyütülmesi, küçültülmesi ve kapatılması gelir. Eski pozisyonların hareketleri bildirilmez.</li>' +
-      '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer. Bu ekranda, en az ' + R.min_traders + ' kişi aynı yöndeyken ters yönde hiç kimse yoksa paritenin altında da görünür.</li>' +
+      '<li><b>🎯 Yüksek ihtimalli poz</b>, açılışla birlikte aynı yönde en az ' + R.min_traders + ' kişi olunca ve bunlar ters yöndekilerin en az ' + R.strong_ratio + ' katıysa bildirimin başlığına yazılır. Eski pozisyonlar da sayıma girer. Bu ekranda, en az ' + R.min_traders + ' kişi aynı yöndeyken ters yönde hiç kimse yoksa paritenin altında da görünür.</li>' +
+      '<li><b>Küçük pozisyon</b>, kaldıraçla birlikte bile bakiyesinin %1\'inden küçük olandır. Ayrıntıda görünür ama kişi sayımına girmez.</li>' +
       '<li><b>🏅 Paritesinde başarılı</b>, o trader\'ın bu paritede 7\'den fazla işlem yapıp %80\'den fazlasını kazandığını ve toplamda kârda olduğunu gösterir.</li>' +
       '<li><b>👑</b> BTC\'de 🏅 şartını sağlıyor ya da tacı sen verdin. <b>✅</b> ANT\'te başarılı: en az 5 işlem, en az %60 kazanç, net kâr. <b>🤴</b> ANT\'te başarılı ve BTC\'de de işlemlerinin yarısından fazlasını kazanıp net kârda.</li>' +
       '<li><b>24s</b> son 24 saatteki fiyat değişimi. Çoğunluğun tersine en az %' + AGAINST * 100 + ' gittiyse ⚠️ çıkar. <b>Funding</b> yıllık orandır: artıysa long, eksiyse short taraf öder.</li>' +

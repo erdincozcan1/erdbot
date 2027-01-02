@@ -315,7 +315,10 @@ def actives(state: dict) -> list[str]:
 
 CONSENSUS_DEFAULTS = {"enabled": True, "min_traders": 3, "cut_steps": [0.25, 0.50, 0.75], "single_dexes": ["xyz"], "min_usd": 100, "dust_usd": 10,
                       "grow_step": 0.50, "strong_ratio": 2, "strong_share": 0.05, "high_lev": 10,
-                      "size_min": 0.02, "size_big": 0.10, "card_cost": 0.0029, "card_keep": 500}
+                      "size_min": 0.02, "size_big": 0.10, "card_cost": 0.0029, "card_keep": 500,
+                      "crumb": 0.01, "crumb_out": 0.007,          # bakiyenin bu oranından küçük pozisyon kırıntıdır, kişi sayımına girmez
+                      "end_ratio": 1.5,                           # o yöndekiler ters yöndekilerin bu katının altına inince sinyal biter
+                      "exit_hours": 24, "exit_min": 2, "exit_share": 0.25, "exit_hold_min": 60}
 
 
 def ago_text(ms: float | None, now_ms: int) -> str:
@@ -350,6 +353,12 @@ def card_result(st: dict, gk: str, mid: float | None, al: dict) -> str:
         + " (masraf dahil, kaldıraçsız)"
 
 
+def alive(groups: dict, coin: str, sd: str, al: dict) -> bool:
+    """Sinyal sürüyor mu: o yönde yeterli kişi var ve trader'lar bölünmemiş."""
+    n, o = len(groups.get((coin, sd), [])), len(groups.get((coin, "S" if sd == "L" else "L"), []))
+    return n >= al["min_traders"] and n >= al["end_ratio"] * o
+
+
 def card_update(st: dict, groups: dict, mids: dict, al: dict, now_ms: int) -> None:
     book = st.get("card")
     if not book:
@@ -361,7 +370,7 @@ def card_update(st: dict, groups: dict, mids: dict, al: dict, now_ms: int) -> No
         if mid:
             x["l"] = round(card_ret(x, mid), 5)
             x["m"] = min(x["m"], x["l"])
-        if len(groups.get((coin, sd), [])) < al["min_traders"]:
+        if not alive(groups, coin, sd, al):
             x["r"], x["e"] = x["l"], now_ms
             book["hist"].append(x)
         else:
@@ -377,17 +386,20 @@ def card_update(st: dict, groups: dict, mids: dict, al: dict, now_ms: int) -> No
 def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) -> list[str]:
     """Telegram'a giden işlem bildirimleri. Yalnızca aktif listedekilerin kendi hesaplarındaki pozisyonlara bakılır.
     1) Her açılış: bir trader pozisyon açtığında (ya da yön değiştirdiğinde) kaç kişi olduğuna bakılmadan bildirim gider.
-    2) Yüksek ihtimalli poz: açılış anında aynı varlıkta aynı yönde en az min_traders kişi varsa bildirim bu başlıkla gider;
-       4., 5. ... kişi açtıkça yinelenir. Açılışların aynı anda olması gerekmez. Aynı açılış için ayrıca tekil bildirim gitmez.
+    2) Yüksek ihtimalli poz: açılış anında aynı varlıkta aynı yönde en az min_traders kişi varsa VE bunlar ters yöndekilerin en az
+       strong_ratio katıysa bildirim bu başlıkla gider; 4., 5. ... kişi açtıkça yinelenir. Trader'lar bölünmüşse açılış normal
+       "yeni pozisyon" olarak gider. Kırıntılar (bakiyenin crumb oranından küçük pozisyonlar) kişi sayımına girmez; kırıntı olarak
+       açılıp 24 saat içinde büyüyen pozisyon, sayıma girdiği anda yeni açılmış gibi değerlendirilir.
     3) Takip: yalnızca bildirimi gitmiş YENİ pozisyonlar (told) büyütülür, küçültülür ya da kapatılırsa bildirim gider. Bu kural
        başlamadan (since) önce açılmış pozisyonlar ve listeye sonradan eklenen trader'ların o anki pozisyonları "eski"dir:
        ortak yön sayımına girerler ama kendi hareketleri bildirilmez. Küçültme en büyük boyuta göre cut_steps basamaklarında
        (%25, %50, %75), büyütme son bildirilen boyuta göre her grow_step (%50) artışta bir kez yazılır.
-    4) Güçlü sinyal (⭐): o yöndekiler ters yöndekilerin en az strong_ratio katı VE yeni açanın pozisyonu hesap değerinin en az
-       strong_share'i. Bölünmüş durumlar uyarı, high_lev ve üstü kaldıraçlar not olarak yazılır.
+    4) Güçlü sinyal (⭐): yüksek ihtimalli poz VE yeni açanın pozisyonu hesap değerinin en az strong_share'i.
        💎: yeni açan "nadir ama isabetli" ise (rare_ok) bildirim bu başlıkla başlar.
-    5) Bildirimi gitmiş bir sinyalde o yönde min_traders'tan az kişi kalınca "sinyal bitti" bildirimi gider. Sinyal kaydı: card_* fonksiyonları.
-    Kırıntılar sayılmaz: yeni pozisyon min_usd'ye ulaşınca "açıldı", dust_usd'nin altına inince "kapandı" sayılır.
+    5) Bildirimi gitmiş bir sinyal sürmüyorsa (alive: kişi azaldı ya da trader'lar bölündü) "sinyal bitti" bildirimi gider. Sinyal kaydı: card_* fonksiyonları.
+    6) Toplu çıkış: son exit_hours saatte aynı varlık ve yönden en az exit_min kişi (o yöndekilerin en az exit_share'i) çıktıysa
+       uyarı gider, her yeni çıkışta yinelenir. En az exit_hold_min dakika tutulan ve kırıntı olmayan pozisyonlar sayılır.
+    Çok küçük tutarlar yok sayılır: yeni pozisyon min_usd'ye ulaşınca "açıldı", dust_usd'nin altına inince "kapandı" sayılır.
     opened: bu çalışmada açılanlar, {(adres, varlık)}.
     state["signals"]: pos = {"adres|varlık": [yön, açılış ms, en büyük boyut, giriş, bildirilen basamak, son boyut]}, groups = {"varlık|yön": [adresler]},
     told = {"adres|varlık": son bildirilen boyut}"""
@@ -410,7 +422,8 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
     name = lambda c: e(c.split(":", 1)[-1])
     yon = lambda sd: side(1 if sd == "L" else -1)
 
-    cur, pos, groups, drops, small = {}, {}, {}, {}, set()
+    cur, pos, groups, drops, small = {}, {}, {}, {}, set()     # groups: sayıma girenler
+    every = {}                                  # kırıntılar dahil hepsi
     was_small, opened = set(st.get("small") or []), set(opened)
     for a in act:
         for coin, p in ((state["snapshots"].get(a) or {}).get("positions") or {}).items():
@@ -427,6 +440,16 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
                 opened.add((a, coin))
             cur[k] = (sd, abs(p["szi"]), p)
     st["small"] = sorted(small)
+    # kırıntı: bakiyesine göre çok küçük pozisyon. Sınırda gidip gelmesin diye sayıma girmişse daha düşük bir eşikte çıkar.
+    was_crumb, old_rule = set(st.get("crumbs") or []), "crumbs" not in st
+    crumbs = set()
+    for k, (sd, _, p) in cur.items():
+        eq_ = (state["snapshots"].get(k.split("|", 1)[0]) or {}).get("equity") or 0
+        seen_ = k in st["pos"] and st["pos"][k][0] == sd and k not in was_crumb and not old_rule
+        if eq_ > 0 and p["value"] / eq_ < (al["crumb_out"] if seen_ else al["crumb"]):
+            crumbs.add(k)
+    st["crumbs"] = sorted(crumbs)
+    left_now = {}                                         # bu bakışta çıkanlar: {(varlık, yön): [(adres, giriş, ne oldu)]}
     # kapanan, yön değiştiren ve küçülenler
     for k, (sd, t, peak, entry, step, size) in st["pos"].items():
         a, coin = k.split("|", 1)
@@ -434,6 +457,8 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
             continue
         c = cur.get(k)
         if c is None or c[0] != sd:
+            if k not in was_crumb and not old_rule and (t is None or now_ms - t >= al["exit_hold_min"] * 60_000):
+                left_now.setdefault((coin, sd), []).append((a, entry, "close" if c is None else "flip"))
             if k in told:
                 drops.setdefault((coin, sd), []).append((a, "close" if c is None else "flip", size, 0.0, entry))
             continue
@@ -454,8 +479,12 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         a, coin = k.split("|", 1)
         if k not in pos:
             pos[k] = [sd, now_ms if (a, coin) in opened else None, sz, p.get("entry"), 0, sz]
-        groups.setdefault((coin, sd), []).append((a, p, pos[k][1]))
+        every.setdefault((coin, sd), []).append((a, p, pos[k][1]))
+        if k not in crumbs:
+            groups.setdefault((coin, sd), []).append((a, p, pos[k][1]))
     st["pos"] = pos
+    # kırıntı olarak açılıp büyüyen yeni pozisyon: sayıma şimdi girdi
+    grown = {tuple(k.split("|", 1)) for k in was_crumb - crumbs if k in pos and pos[k][1] and pos[k][1] >= since and now_ms - pos[k][1] < 86_400_000}
     for k in [k for k in told if k not in pos or pos[k][1] is None or pos[k][1] == now_ms]:
         del told[k]                                       # kapandı, yön değiştirdi ya da listeden çıktı
 
@@ -516,16 +545,42 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
 
     msgs = []
     live = st.setdefault("live", {k: 1 for k in st["groups"] if len(groups.get(tuple(k.rsplit("|", 1)), [])) >= al["min_traders"]})
-    ended = {k for k in live if len(groups.get(tuple(k.rsplit("|", 1)), [])) < al["min_traders"]}
+    ended = {k for k in live if not alive(groups, *k.rsplit("|", 1), al)}
     for k in ended:
         del live[k]
+    if old_rule:                                # yeni sayım kuralına geçiş: eski kuralın sinyalleri sessizce düşer
+        ended = set()
 
     def end_text(gk):
         coin, sd = gk.rsplit("|", 1)
         n = len(groups.get((coin, sd), []))
         res = card_result(st, gk, mids.get(coin), al)
-        return (f"🏁 <b>Sinyal bitti: {name(coin)} {yon(sd)}</b> · bu yönde {n} trader kaldı"
+        o = len(groups.get((coin, "S" if sd == "L" else "L"), []))
+        why = f"trader'lar bölündü ({n} {yon(sd)}, {o} {yon('S' if sd == 'L' else 'L')})" if n >= al["min_traders"] else f"bu yönde {n} trader kaldı"
+        return (f"🏁 <b>Sinyal bitti: {name(coin)} {yon(sd)}</b> · {why}"
                 + (f"\nSinyal fiyatından bu yana: {res}" if res else ""))
+
+    # Toplu çıkış
+    exits, warn_exit = st.setdefault("exits", {}), {}
+    for gk in list(exits):
+        exits[gk] = [x for x in exits[gk] if now_ms - x[0] < al["exit_hours"] * 3_600_000 and x[1] in roster]
+        if not exits[gk]:
+            del exits[gk]
+    for (coin, sd), xs in left_now.items():
+        gk, mid = f"{coin}|{sd}", mids.get(coin)
+        for a, entry, what in xs:
+            ret = (mid / entry - 1) * (1 if sd == "L" else -1) if mid and entry else None
+            exits[gk] = [x for x in exits.get(gk, []) if x[1] != a] + [[now_ms, a, None if ret is None else round(ret, 4), what]]
+        stay = {a for a, _, _ in groups.get((coin, sd), [])}
+        gone = [x for x in exits[gk] if x[1] not in stay]           # kapatıp yeniden açan sayılmaz
+        if len(gone) >= al["exit_min"] and len(gone) >= al["exit_share"] * (len(gone) + len(stay)):
+            o = len(groups.get((coin, "S" if sd == "L" else "L"), []))
+            warn_exit[(coin, sd)] = "\n".join(
+                [f"🚪 <b>TOPLU ÇIKIŞ: {name(coin)} {yon(sd)}</b>", f"Son {al['exit_hours']} saatte {len(gone)} trader bu yönden çıktı:"]
+                + [f"• {link(a, label_of(state, a))} " + ("yön değiştirdi" if what == "flip" else "kapattı")
+                   + (" · şimdi" if now_ms - t < 600_000 else f" · {max(1, round((now_ms - t) / 3_600_000))} sa önce") + (f" · girişine göre {pct(ret)}" if ret is not None else "")
+                   for t, a, ret, what in sorted(gone, key=lambda x: -x[0])[:8]]
+                + [f"Bu yönde kalan: {len(stay)} trader, ters yönde {o}. Bu pozisyondaysan gözden geçir."])
 
     # A) kapatma / küçültme / büyütme (yalnızca bildirimi gitmiş yeni pozisyonlar)
     for (coin, sd), items in sorted(drops.items()):
@@ -556,7 +611,13 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         if gk in ended:
             lines.append(end_text(gk))
             ended.discard(gk)
+        if (coin, sd) in warn_exit:                      # aynı haber iki mesaj olmasın
+            lines = [warn_exit.pop((coin, sd)), ""] + lines
         msgs.append("\n".join(lines))
+    for (coin, sd), t in sorted(warn_exit.items()):
+        gk = f"{coin}|{sd}"
+        msgs.append(t + ("\n" + end_text(gk) if gk in ended else ""))
+        ended.discard(gk)
     msgs += [end_text(gk) for gk in sorted(ended)]      # ör. listeden trader çıkarılınca
     # grup üyeliği: pozisyonu kalmayanlar düşer
     for gk in list(st["groups"]):
@@ -566,21 +627,33 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         if not st["groups"][gk]:
             del st["groups"][gk]
     # B) açılışlar
-    for (coin, sd), g in sorted(groups.items(), key=lambda x: (len(x[1]) < al["min_traders"], x[0])):   # önce yüksek ihtimalliler
-        new = [a for a, _, _ in g if (a, coin) in opened]
-        n = len(g)
-        if not new:
+    def high_odds(coin, sd):
+        n, o = len(groups.get((coin, sd), [])), len(groups.get((coin, "S" if sd == "L" else "L"), []))
+        return n >= al["min_traders"] and n >= al["strong_ratio"] * o
+
+    for (coin, sd), ev in sorted(every.items(), key=lambda x: (not high_odds(*x[0]), x[0])):   # önce yüksek ihtimalliler
+        fresh = [a for a, _, _ in ev if (a, coin) in opened]
+        g = groups.get((coin, sd), [])
+        new = [a for a, _, _ in g if (a, coin) in opened or (a, coin) in grown]      # sayıma girenlerden yeni olanlar
+        joint = high_odds(coin, sd) and bool(new)
+        if joint:
+            new += [a for a in fresh if a not in new]
+            g = g + [x for x in ev if x[0] in fresh and x[0] not in {y[0] for y in g}]
+        elif fresh:
+            new, g = fresh, ev
+        else:
             continue
-        joint = n >= al["min_traders"]
+        n = len(groups.get((coin, sd), []))
+        tiny = {a for a in new if f"{a}|{coin}" in crumbs}
         other = len(groups.get((coin, "S" if sd == "L" else "L"), []))
         share = max(p["value"] / max((state["snapshots"].get(a) or {}).get("equity") or 0, 1e-9) for a, p, _ in g if a in new)
-        split = joint and n < al["strong_ratio"] * other
-        strong = joint and not split and share >= al["strong_share"]
+        split = not joint and n >= al["min_traders"]
+        strong = joint and share >= al["strong_share"]
         if joint:
             gk = f"{coin}|{sd}"
-            st["groups"][gk] = [a for a, _, _ in g]
+            st["groups"][gk] = [a for a, _, _ in groups[(coin, sd)]]
             live[gk] = 1
-            card_open(st, gk, strong, mids.get(coin), [a for a, _, _ in g], now_ms)
+            card_open(st, gk, strong, mids.get(coin), st["groups"][gk], now_ms)
             lines = [f"⭐ <b>YÜKSEK İHTİMALLİ POZ (güçlü sinyal): {n} trader {name(coin)} {yon(sd)}</b>" if strong else
                      f"🎯 <b>YÜKSEK İHTİMALLİ POZ: {n} trader {name(coin)} {yon(sd)}</b>"]
         else:
@@ -591,26 +664,27 @@ def signal_alerts(state: dict, cfg: dict, mids: dict, opened: set, now_ms: int) 
         for a, _, _ in g:
             if joint or a in new:
                 follow(a, coin)
-        rows = [row(a, p, t, a in new, coin) for a, p, t in sorted(g, key=lambda x: (x[0] not in new, -(x[2] or 0)))]
+        rows = [row(a, p, t, a in new, coin) for a, p, t in sorted(g, key=lambda x: (x[0] not in new, -(x[2] or 0))) if a in new or not split]
         if not joint:
             lines += rows
         lines.append((f"Şu anki fiyat {px(mids.get(coin))} · " if mids.get(coin) else "")
                      + (f"ters yönde {other} trader var" if other else "ters yönde kimse yok"))
+        if tiny:
+            lines.append(f"Küçük pozisyon: {e(', '.join(sorted(a[:6] for a in tiny)))} pozisyonu, kaldıraçla birlikte bile bakiyesinin %1'inden küçük. Kişi sayımına katılmadı.")
         if split:
-            lines.append(f"🚧 <b>UYARI: trader'lar bölünmüş</b> ({n} {yon(sd)}, {other} {yon('S' if sd == 'L' else 'L')}). "
-                         "Geçmiş testte bu tür sinyaller kazandırmadı.")
+            lines.append(f"🚧 Trader'lar bölünmüş ({n} {yon(sd)}, {other} {yon('S' if sd == 'L' else 'L')}), ortak bir yön yok.")
         elif joint and not strong:
             lines.append(f"Zayıf sinyal: yeni açanın pozisyonu bakiyesine göre küçük (%{share * 100:.1f}).")
         if joint:
-            lines += [x for x in (None if split else size_text(g), late_text(coin, sd, g, new)) if x] + ["", "<b>Trader'lar</b>"] + rows
-        high = sorted(((p.get("lev") or 1, a) for a, p, _ in g if (p.get("lev") or 1) >= al["high_lev"]), reverse=True)
+            lines += [x for x in (size_text(g), late_text(coin, sd, g, new)) if x] + ["", "<b>Trader'lar</b>"] + rows
+        high = sorted(((p.get("lev") or 1, a) for a, p, _ in g if (p.get("lev") or 1) >= al["high_lev"] and (a in new or not split)), reverse=True)
         if high:
             lines.append("📌 Not: yüksek kaldıraç: " + ", ".join(f"{e(a[:6])} {lv:g}x" for lv, a in high)
                          + f". {high[0][0]:g}x ile girersen fiyatın yaklaşık %{100 / high[0][0]:.0f} terse gitmesi pozisyonunu siler.")
         msgs.append("\n".join(lines))
     # C) ilk çalışma: zaten en az min_traders kişinin olduğu durumlar takibe alınır ve ayrıntılı özet gönderilir
     if first or overview:
-        have = sorted(((len(g), coin, sd, g) for (coin, sd), g in groups.items() if len(g) >= al["min_traders"]),
+        have = sorted(((len(g), coin, sd, g) for (coin, sd), g in groups.items() if high_odds(coin, sd)),
                       key=lambda x: (-x[0], x[1]))
         parts = [f"📋 <b>Şu an en az {al['min_traders']} trader'ın aynı yönde olduğu {len(have)} durum</b>"] if have else []
         for n, coin, sd, g in have:
@@ -997,7 +1071,7 @@ def rare_line(r: dict) -> str:
 
 def refresh_rare(state: dict, now_ms: int, fetch) -> None:
     """Ne kadar sık pozisyon açtığını ve isabetini ölçer: state["rare"] = {adres: {"t": ms, "d": gün, "o": açılan, "n": kapanan,
-    "w": kazanan, "p": net kâr}}. fetch(adres, başlangıç ms) -> kayıtlar (eskiden yeniye, sayfalı)."""
+    "w": kazanan, "p": net kâr, "lo": son pozisyon açılışı ms (90 günde yoksa 0)}}. fetch(adres, başlangıç ms) -> kayıtlar (eskiden yeniye, sayfalı)."""
     out = state.setdefault("rare", {})
     for a in [a for a in out if a not in state["roles"]]:
         del out[a]
@@ -1013,7 +1087,8 @@ def refresh_rare(state: dict, now_ms: int, fetch) -> None:
                 page = fetch(a, at)
                 fresh = [x for x in page if (k := (x["time"], x.get("tid"), x.get("oid"), x.get("coin"), x.get("startPosition"))) not in seen and not seen.add(k)]
                 xs += fresh
-                if not fresh or rare_count(xs)[0] > RARE_MONTH * RARE_DAYS / 30:    # bitti ya da zaten sık açıyor
+                often = rare_count(xs)[0] > RARE_MONTH * RARE_DAYS / 30
+                if not fresh or often:                       # bitti ya da zaten sık açıyor
                     break
                 at = max(x["time"] for x in page)            # aynı andaki kayıtlar bölünmüş olabilir: tekrar okunur, yinelenen atılır
             else:
@@ -1024,11 +1099,86 @@ def refresh_rare(state: dict, now_ms: int, fetch) -> None:
             hist = (state["metrics"].get(a) or {}).get("history_days")
             days = min(days, hist) if hist else days
             o, n, w, p = rare_count(xs)
-            out[a] = {"t": now_ms, "d": round(days), "o": o, "n": n, "w": w, "p": round(p)}
+            last = last_open(xs)
+            if often:                                        # kayıtlar sona kadar okunmadı: son 2 haftaya ayrıca bakılır
+                last = max(last, last_open(fetch(a, now_ms - HEALTH_IDLE * 86_400_000)))
+            out[a] = {"t": now_ms, "d": round(days), "o": o, "n": n, "w": w, "p": round(p), "lo": last}
         except Exception as ex:
             print(f"[uyarı] {a[:8]} pozisyon sıklığı ölçülemedi: {ex}", file=sys.stderr)
             out[a] = {**(old or {"d": 0, "o": 0, "n": 0, "w": 0, "p": 0}), "t": now_ms - RARE_EVERY + 3_600_000}   # bir saat sonra yeniden
             break
+
+
+# --- Liste sağlığı: haftada bir (pazartesi 09:00'dan sonra) "çıkarmayı düşün" listesi. Kimseyi kendiliğinden çıkarmaz.
+#     Ölçütler: HEALTH_IDLE gündür pozisyon açmamış; açık zararı HEALTH_HOURS saattir bakiyesinin HEALTH_LOSS'undan büyük;
+#     hesabında HEALTH_HOURS saattir HEALTH_EMPTY dolardan az var.
+HEALTH_IDLE, HEALTH_LOSS, HEALTH_EMPTY, HEALTH_HOURS = 14, 0.10, 1_000, 24
+
+
+def last_open(fills: list) -> int:
+    """En son pozisyon açılışı (ms); yoksa 0."""
+    return max((q["t0"] for xs in weekly_mod.trades(fills) for q in xs if q["t0"] is not None), default=0)
+
+
+def open_loss(snap: dict) -> float:
+    """Açık kâr/zararın bakiyeye oranı."""
+    up = sum((q["value"] - abs(q["szi"]) * q["entry"]) * (1 if q["szi"] > 0 else -1)
+             for q in (snap.get("positions") or {}).values() if q.get("szi") and q.get("entry"))
+    return up / max(snap.get("equity") or 0, 1.0)
+
+
+def track_health(state: dict, now_ms: int) -> None:
+    """Her bakışta: derin zarar ve boş hesap ne zamandır sürüyor. state["health"] = {"deep": {adres: ms}, "low": {adres: ms}, "sent": tarih}"""
+    h = state.setdefault("health", {"deep": {}, "low": {}, "sent": None})
+    for a, snap in state["snapshots"].items():
+        low, loss = (snap.get("equity") or 0) < HEALTH_EMPTY, open_loss(snap)
+        for key, on in (("low", low), ("deep", not low and loss <= -(HEALTH_LOSS * 0.8 if a in h["deep"] else HEALTH_LOSS))):
+            if on:
+                h[key].setdefault(a, now_ms)
+            else:
+                h[key].pop(a, None)
+    for key in ("deep", "low"):
+        h[key] = {a: t for a, t in h[key].items() if a in state["roles"]}
+
+
+def health_list(state: dict, now_ms: int) -> list:
+    """[(adres, [nedenler])], en çok nedeni olan önce."""
+    h, out = state.get("health") or {}, []
+    seen = {}                                                # botun kendi gördüğü açılışlar, günlük ölçümden daha yeni olabilir
+    for k, v in ((state.get("signals") or {}).get("pos") or {}).items():
+        a = k.split("|", 1)[0]
+        seen[a] = max(seen.get(a, 0), v[1] or 0)
+    for a in actives(state):
+        snap, why = state["snapshots"].get(a) or {}, []
+        since = lambda key: (now_ms - (h.get(key) or {}).get(a, now_ms)) / 3_600_000
+        if since("low") >= HEALTH_HOURS:
+            why.append(f"hesabında yalnızca {usd(snap.get('equity') or 0)} kaldı")
+        if since("deep") >= HEALTH_HOURS:
+            d = since("deep") / 24
+            why.append(f"{'1 günden uzun süredir' if d < 2 else f'{d:.0f} gündür'} derin zararda, şu an açık zararı bakiyesinin %{-open_loss(snap) * 100:.0f} kadarı")
+        r = (state.get("rare") or {}).get(a) or {}
+        if "lo" in r:
+            last = max(r["lo"], seen.get(a, 0))
+            idle = (now_ms - last) / 86_400_000
+            if idle >= HEALTH_IDLE:
+                why.append(f"{idle:.0f} gündür yeni pozisyon açmadı" if last else f"{max(r.get('d') or 0, HEALTH_IDLE)} gündür hiç pozisyon açmadı")
+        if why:
+            out.append((a, why, idle if "lo" in r else 0))
+    return [(a, why) for a, why, i in sorted(out, key=lambda x: (-len(x[1]), -x[2]))]
+
+
+def health_message(state: dict, now_ms: int, now: dt.datetime) -> str | None:
+    h = state["health"]
+    day = now.date().isoformat()
+    if now.weekday() != 0 or now.hour < 9 or h.get("sent") == day:
+        return None
+    h["sent"] = day
+    xs, n = health_list(state, now_ms), len(actives(state))
+    if not xs:
+        return f"🩺 <b>Haftalık liste kontrolü</b>\n{n} trader'ın hepsi iyi durumda, çıkarmanı önereceğim kimse yok."
+    return "\n".join(["🩺 <b>Haftalık liste kontrolü</b>", f"{n} trader içinde çıkarmayı düşünebileceğin {len(xs)} kişi var:"]
+                     + [f"• {link(a, label_of(state, a))} {e(', '.join(why))}" for a, why in xs[:25]]
+                     + ["", "Kimse çıkarılmadı, karar senin. Ayrıntı için: /incele adres"])
 
 
 def change_message(notes: list[str]) -> str:
@@ -1098,7 +1248,7 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
 
     if first_run:
         tg.send(f"🤖 <b>Hyperliquid takip botu başladı</b>\n{len(addrs)} trader izleniyor. Şu an açık olan pozisyonlar bildirilmez; "
-                "yalnızca bundan sonra açılanlar bildirilir.\n\nKomutlar: /durum · /adaylar")
+                "yalnızca bundan sonra açılanlar bildirilir.\n\nKomutlar: /durum · /adaylar · /incele")
         state["snapshots"] = snaps
         state["last_run"] = iso()
         return
@@ -1115,6 +1265,13 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
             tg.send(m + "\n\n" + DISCLAIMER)
     except Exception as ex:                   # bildirim hatası takibi durdurmasın
         print(f"[uyarı] işlem bildirimleri hesaplanamadı: {ex}", file=sys.stderr)
+    try:
+        track_health(state, now_ms)
+        m = health_message(state, now_ms, now_ist())
+        if m:
+            tg.send(m)
+    except Exception as ex:
+        print(f"[uyarı] liste kontrolü: {ex}", file=sys.stderr)
     refresh_board(state, rot, now_ms)         # trader sıralaması (site ve /siralama)
     refresh_metrics(state, rot, now_ms)       # sitedeki trader ölçümleri
     if notes:
@@ -1156,7 +1313,7 @@ def run(cfg: dict, state: dict, tg: Telegram, db: dict | None = None, deadline: 
         elif c == "/adaylar":
             tg.send(candidates_text(state))
         elif c in {"/start", "/yardim", "/help"}:
-            tg.send("Komutlar: /durum · /adaylar")
+            tg.send("Komutlar: /durum · /adaylar · /incele")
 
     state["last_run"] = iso()           # panel "son güncelleme" için
 
