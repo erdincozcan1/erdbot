@@ -1,0 +1,248 @@
+{
+  "paper_capital_usd": 13200,
+  "max_leverage": 10,
+  "fee_pct": 0.095,
+  "slippage_pct": 0.05,
+  "min_order_usd": 0,
+  "dexes": [
+    "",
+    "xyz"
+  ],
+  "size_target_vol": 0.5,
+  "size_max_mult": 3,
+  "size_lev_cap": 5,
+  "copy_existing": false,
+  "rotation": {
+    "slots": 44,
+    "bench_max": 36,
+    "discovery": {
+      "enabled": false
+    },
+    "scanner": {
+      "enabled": false
+    }
+  },
+  "traders": [
+    {
+      "address": "0x4101ce19ee81f24da894976e585f1e79119dbd93",
+      "label": "0x4101",
+      "pin": true
+    },
+    {
+      "address": "0xae58db322be15464c1831b29540e42264cff2b23",
+      "label": "0xae58",
+      "pin": true
+    },
+    {
+      "address": "0x3e25caacf141ac3d4b063404ec8a3ffdc8ad8957",
+      "label": "0x3e25",
+      "pin": true
+    },
+    {
+      "address": "0x7aa0a0da5b17b5528b33d63fa0965b2f1cec7f86",
+      "label": "0x7aa0",
+      "pin": true
+    },
+    {
+      "address": "0x69b05701f8175c276ecd0138387a197948e240bb",
+      "label": "0x69b0 (puan 95)",
+      "pin": true
+    },
+    {
+      "address": "0x3f96c4df1e76902985d3dbd979af54b487f29671",
+      "label": "0x3f96",
+      "pin": true
+    },
+    {
+      "address": "0xac5c66fbad98b49979cd1cbaa800ace76e947866",
+      "label": "0xac5c",
+      "pin": true
+    },
+    {
+      "address": "0x353bd2e5da5f01707dfad0dd86907561ac66cc38",
+      "label": "0x353b",
+      "pin": true
+    },
+    {
+      "address": "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c",
+      "label": "0xa1d4",
+      "pin": true
+    },
+    {
+      "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
+      "label": "0x8bae (piyasa nötr)",
+      "pin": true
+    },
+    {
+      "address": "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1",
+      "label": "0x1e5c",
+      "pin": true
+    },
+    {
+      "address": "0xf83858e57d9f804f5ca1603bce82558119aeac7b",
+      "label": "0xf838",
+      "pin": true
+    },
+    {
+      "address": "0xdd73867db0b7cf9e5b075a6f98bd260e2389a538",
+      "label": "0xdd73",
+      "pin": true
+    },
+    {
+      "address": "0x45d5d5c077550fbe5de3bc261e3dd1a4a5d1aba1",
+      "label": "0x45d5 (yalnızca BTC)",
+      "pin": true
+    },
+    {
+      "address": "0x06099985a803013201a28e8e378c5aeb31a47507",
+      "label": "0x0609",
+      "pin": true
+    },
+    {
+      "address": "0xc84b3f4b3fa29d38e60b318e5d8a84802ef7cbeb",
+      "label": "0xc84b (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0x94b227df8fe384dfa9273334c72e5efbf934599e",
+      "label": "0x94b2 (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0xd65ac35cd234c8718b876ab304fa56c8995e387f",
+      "label": "0xd65a (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0xd70ad66866845fee4fc9cc0ebe7fa1875c288fe0",
+      "label": "0xd70a (çok yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0xaf6f7a06f7bfb3bdf7bcd2c751564f4990d1efc7",
+      "label": "0xaf6f",
+      "pin": true
+    },
+    {
+      "address": "0xdb11df3c623e5da9377e92801f6207285dfb3edb",
+      "label": "0xdb11",
+      "pin": true
+    },
+    {
+      "address": "0x5661a070eb13c7c55ac3210b2447d4bea426cbf5",
+      "label": "0x5661 (yalnızca BTC)",
+      "pin": true
+    },
+    {
+      "address": "0x000461a73d3985eef4923655782aa5d0de75c111",
+      "label": "0x0004",
+      "pin": true
+    },
+    {
+      "address": "0x5bdd2a75e66153634ab14f938ebcfa3695f30460",
+      "label": "0x5bdd",
+      "pin": true
+    },
+    {
+      "address": "0x2fcb6898d5a0623de19c3691904927685014c4d8",
+      "label": "0x2fcb (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0xf36f6c7e3021377a7df6843504e15bfd19384b9f",
+      "label": "0xf36f",
+      "pin": true
+    },
+    {
+      "address": "0x29754d7a9f9f344327158e2d01508efa415bd558",
+      "label": "0x2975",
+      "pin": true
+    },
+    {
+      "address": "0x1e26d6667fc72ead63af9b5ba870208bed4640e2",
+      "label": "0x1e26",
+      "pin": true,
+      "crown": true
+    },
+    {
+      "address": "0x4b563051258ade30122940b80f575363baa4445b",
+      "label": "0x4b56 (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0xcf5343ba750a6e30afbb1dadda08bc78f8c8ee11",
+      "label": "0xcf53 (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0x68a82030ee49af0dd0d1880da1aa18e0e97f003c",
+      "label": "0x68a8",
+      "pin": true
+    },
+    {
+      "address": "0x801ef3bf0883b1fdc72669c7d2f368d8c3845d6e",
+      "label": "0x801e",
+      "pin": true
+    },
+    {
+      "address": "0x1f887fd93c17a970819895978da55628d7658609",
+      "label": "0x1f88 (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0x77fa904ad309759ce8fd24436cb90ec6ad1cb99d",
+      "label": "0x77fa",
+      "pin": true
+    },
+    {
+      "address": "0x8c610485cc9543e5a09d7e7bad05af0171b9deea",
+      "label": "0x8c61 (yüksek risk)",
+      "pin": true
+    },
+    {
+      "address": "0x984425ed5af89d93ed2f11b6b86020e3457bae21",
+      "label": "0x9844",
+      "pin": true
+    },
+    {
+      "address": "0x015354106478dda69c4aae3c0cf801290b738052",
+      "label": "0x0153",
+      "pin": true
+    },
+    {
+      "address": "0xdd9e35c8cd79b886d969c8573f6ae09e85fd9112",
+      "label": "0xdd9e",
+      "pin": true
+    },
+    {
+      "address": "0x888e000c78b8f1aada5b3c99f880794907b76d77",
+      "label": "0x888e",
+      "pin": true
+    },
+    {
+      "address": "0xb798aef79972ce8f73d47b9ebbcda6bbb7ec4fbf",
+      "label": "0xb798",
+      "pin": true
+    },
+    {
+      "address": "0x56cd86d6ef24a3f51ce6992b7f1db751b0a0276a",
+      "label": "0x56cd",
+      "pin": true
+    },
+    {
+      "address": "0x643430283b19fa5bd70a1138b495c2b43523cdd5",
+      "label": "0x6434",
+      "pin": true
+    },
+    {
+      "address": "0xf5a523b171032c060d49c39fbf2e9bec473e1286",
+      "label": "0xf5a5",
+      "pin": true
+    },
+    {
+      "address": "0x6adc6084b9765e0130a3cbff02af6f11edb0072d",
+      "label": "0x6adc",
+      "pin": true
+    }
+  ]
+}
